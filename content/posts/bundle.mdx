@@ -1,16 +1,16 @@
 ---
 title: "How We Cut Our React App's Bundle Size in Half"
 publishedAt: "2025-02-20"
-summary: "How we cut a React app's bundle from 1.54MB gzipped roughly in half — code-splitting, lazy loading, and dependency audits that actually moved the needle."
+summary: "How we cut a React app's bundle from 1.54MB gzipped roughly in half: code-splitting, lazy loading, and dependency audits that actually moved the needle."
 ---
 
 # How We Cut Our React App's Bundle Size in Half
 
-Our React application's bundle size had reached 1.54MB (gzipped). The app worked fine, but loading times kept increasing. This post explains the steps we took to reduce the bundle size in half and its impact on performance.
+Our React app's bundle hit 1.54MB gzipped, and loading times kept creeping up. Profiling showed why: users parsed code they didn't need.
 
 ## Understanding the Problem
 
-Lighthouse and Chrome DevTools painted a clear picture:
+Lighthouse and Chrome DevTools showed it clearly:
 
 - Pages took too long to become interactive
 - Mobile users faced significant load delays
@@ -42,7 +42,7 @@ const router = createBrowserRouter([
 
 ### 2. Strategic Library Loading
 
-Heavy dependencies don't need to load immediately. The key is to move imports inside the functions that use them:
+Move the import inside the function that uses it, and the dependency only loads when needed:
 
 ```javascript
 // Before - importing at the top level
@@ -74,7 +74,7 @@ Other common libraries worth deferring in React apps:
 - Complex UI components (`@mui/x-data-grid`, `ag-grid`) → load when data tables mount
 - Image manipulation (`sharp`, `jimp`) → load when editing starts
 
-The pattern remains consistent: identify when users need the functionality, and load it at that moment. This approach is particularly helpful during initial page loads.
+The pattern is the same: identify when users need the functionality, and load it at that moment. This matters most during initial page loads.
 
 ### 3. Measurement-Driven Optimization
 
@@ -86,12 +86,12 @@ Three tools drove our decisions:
 
 ## The Results
 
-| Metric                 | Improvement |
-| ---------------------- | ----------- |
-| Main Bundle Size       | -49.5%      |
-| First Contentful Paint | +28.5%      |
-| Total Blocking Time    | +20%        |
-| Speed Index            | +46.4%      |
+| Metric                 | Change  |
+| ---------------------- | ------- |
+| Main Bundle Size       | −49.5%  |
+| First Contentful Paint | −28.5%  |
+| Total Blocking Time    | −20%    |
+| Speed Index            | −46.4%  |
 
 ## Key Learnings
 
@@ -99,7 +99,7 @@ Three tools drove our decisions:
 
 2. Performance tools reveal opportunities you might miss otherwise. Regular bundle analysis became essential to our process.
 
-3. Performance optimization doesn't stop. Each improvement reveals new opportunities.
+3. Each improvement reveals the next one.
 
 ## Maintaining Performance
 
@@ -127,12 +127,6 @@ Three practices keep our bundle size in check:
 
 ## Conclusion
 
-Performance optimization delivers real user value. We reduced our bundle size by carefully analyzing and making targeted improvements, improving every key performance indicator.
+Performance optimization delivers real user value. We cut the bundle by measuring first and splitting the heavy libraries out. The bundle now loads at about 777KB gzipped instead of 1.54MB.
 
-Three steps can start your optimization journey:
-
-1. Measure your current state
-2. Split code strategically
-3. Monitor consistently
-
-Every kilobyte impacts user experience. Start measuring yours today.
+Every kilobyte shows up in loading time.
