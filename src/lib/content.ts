@@ -15,7 +15,7 @@ export const CONTENT = {
   },
 
   nav: {
-    label: "Position — Evidence — Decisions — Writing — Contact",
+    label: "Position · Evidence · Decisions · Writing · Contact",
     items: [
       { href: "/#position", label: "Position" },
       { href: "/#evidence", label: "Evidence" },
@@ -46,9 +46,9 @@ export const CONTENT = {
     question: "How do you think?",
     body: [
       "I care less about frameworks than the decisions behind them.",
-      "Most frontend problems aren't visual problems. They're problems of ownership, complexity, changing requirements, and keeping a product understandable as it grows.",
+      "Most frontend problems are ownership, complexity, and changing requirements. The work is keeping a product understandable as it grows.",
       "That's why I spend more time thinking about architecture, state boundaries, constraints, and tradeoffs than collecting libraries.",
-      "Complex systems don't have to look complicated — the taste and care that go into small details are part of the work, not decoration on top of it.",
+      "The taste in small details is part of the work. That's what keeps complex systems from looking complicated.",
     ],
     // Back to 4 lines, matching the original "2-4 sentences" spec (§6). The systems-thinking/
     // commit-insights bridge line was removed entirely, not folded elsewhere — the connection
@@ -72,25 +72,25 @@ export const CONTENT = {
         thesis:
           "Building healthcare operations software means correctness matters more than elegance.",
         context:
-          "MedX is a multi-role healthcare operations platform coordinating medical service orders between providers, patients, and administrators: handling onboarding, scheduling, escrow-style payments, claims/remits, notifications, and real-time operational workflows in a highly dynamic environment.",
+          "MedX is a multi-role healthcare operations platform coordinating medical service orders between providers, patients, and administrators. It handles onboarding, scheduling, escrow-style payments, claims/remits, notifications, and real-time operational workflows in a fast-changing environment.",
         theProblem: [
-          "The platform needed a dynamic service builder letting healthcare practices define their own service types, pricing, intake forms, and conditional workflow logic at runtime — plus strict role-based access across every protected operational area, layered on top of a legacy frontend that had accumulated inconsistent patterns under rapidly changing requirements.",
+          "The platform needed a configurable service builder letting healthcare practices define their own service types, pricing, intake forms, and conditional workflow logic at runtime, plus strict role-based access across every protected operational area, layered on top of a legacy frontend that had accumulated inconsistent patterns under rapidly changing requirements.",
           "Requirements themselves were refined collaboratively with stakeholders rather than handed down as a fixed spec, which meant frontend decisions doubled as part of the requirements-definition process, not just its implementation.",
         ],
         whyThisWasDifficult:
-          'The service builder needed real runtime "if-this-then-that" logic — implemented as a custom formula and rules engine supporting variable bindings, nCalc-compatible operators, and live expression testing — so the UI had to interpret configuration as behavior, not just render static forms. That had to work alongside RBAC-gated workflows, long-lived authenticated sessions, and live SignalR updates synchronized against Stripe-powered escrow payments, without disrupting a system already handling real financial and medical operations.',
+          'The service builder needed real runtime "if-this-then-that" logic, so I built a custom formula and rules engine supporting variable bindings, nCalc-compatible operators, and live expression testing. The UI had to interpret configuration as behavior, not just render static forms. That had to work alongside RBAC-gated workflows, long-lived authenticated sessions, and live SignalR updates synchronized against Stripe-powered escrow payments, without disrupting a system already handling real financial and medical operations.',
         whatWeChanged: [
           "Organized the frontend around feature domains to isolate workflow-heavy business logic, implemented layered state management (Zustand, React Context, React Hook Form, React Query), and built a centralized auth/network layer handling token refresh, retry flows, and cross-tab synchronization.",
-          "The service configuration wizard — question types, conditions, rule actions, JSON schema migration — became the architectural backbone the rest of the platform built on, with several dependent workstreams branching off it in parallel; I planned and coordinated that workload across five developers by task type and dependency, which kept parallel branches mergeable instead of colliding.",
-          "We improved performance through route-based code splitting and lazy loading, particularly for export and reporting workflows — contributing to a ~49.5% reduction in main bundle size, improved First Contentful Paint, and lower Total Blocking Time.",
+          "The service configuration wizard (question types, conditions, rule actions, JSON schema migration) became the backbone the rest of the platform built on. Several workstreams branched off it in parallel. I planned and coordinated that workload across five developers by task type and dependency, so parallel branches stayed mergeable.",
+          "We improved performance through route-based code splitting and lazy loading, particularly for export and reporting workflows. That drove a ~49.5% reduction in main bundle size, improved First Contentful Paint, and lower Total Blocking Time.",
         ],
         tradeoffs: {
           annotation: "// tradeoff: one centralized network layer over per-feature handling",
           detail:
-            "Invested in a single centralized auth/network layer rather than letting each feature handle its own token refresh and retry logic — more upfront architecture work in exchange for not duplicating fragile synchronization logic across a dozen different screens.",
+            "Invested in a single centralized auth/network layer rather than letting each feature handle its own token refresh and retry logic. More upfront architecture work in exchange for not duplicating fragile synchronization logic across a dozen different screens.",
         },
         whatIdDoDifferently:
-          "Push for the feature-domain organization earlier — some of the legacy inconsistency I inherited could have been avoided if domain boundaries had been established before the codebase grew past a certain size.",
+          "Push for the feature-domain organization earlier. Some of the legacy inconsistency I inherited could have been avoided if domain boundaries had been established before the codebase grew past a certain size.",
       },
       {
         title: "Revixir",
@@ -101,22 +101,22 @@ export const CONTENT = {
         decisionSurface: ["Next.js 14", "Zod", "Framer Motion", "RBAC (420+ permissions)"],
         thesis: "Fast iteration only works when the architecture expects change.",
         context:
-          "Revixir is a multi-tenant healthcare credentialing platform for organizations managing provider verification, onboarding, compliance, and administration — supporting three application contexts: a central admin portal, tenant-specific client environments, and impersonation sessions for support operations.",
+          "Revixir is a multi-tenant healthcare credentialing platform for organizations managing provider verification, onboarding, compliance, and administration, supporting three application contexts: a central admin portal, tenant-specific client environments, and impersonation sessions for support operations.",
         theProblem:
-          "The platform needed subdomain-based tenant isolation, JWT auth with middleware-level token rotation and impersonation handling, and a granular RBAC system — 420+ permissions — governing what every user could see and do across three distinct application contexts.",
+          "The platform needed subdomain-based tenant isolation, JWT auth with middleware-level token rotation and impersonation handling, and a granular RBAC system (420+ permissions) governing what every user could see and do across three distinct application contexts.",
         whyThisWasDifficult:
-          "Navigation, layouts, and permissions all needed to change dynamically depending on whether someone was in the admin portal, a tenant environment, or an impersonation session — while credentialing records carried large amounts of operational and compliance data that had to stay usable rather than overwhelming, and requirements kept evolving in parallel with backend contract changes.",
+          "Navigation, layouts, and permissions all needed to change at runtime depending on whether someone was in the admin portal, a tenant environment, or an impersonation session. Credentialing records carried large amounts of operational and compliance data that had to stay usable rather than overwhelming, and requirements kept evolving in parallel with backend contract changes.",
         whatWeChanged: [
-          "Built the frontend on Next.js 14 App Router with middleware-level tenant resolution and auth, implemented the 420+ permission RBAC system, and built reusable infrastructure — form layouts, modal flows, toast notifications, loading skeletons, permission-aware rendering — used across onboarding, provider management, and entity administration instead of building each module in isolation.",
-          "Used Zod-based schema validation with React Hook Form so validation logic lived with the form, not scattered across API error handling.",
+          "Built the frontend on Next.js 14 App Router with middleware-level tenant resolution and auth, implemented the 420+ permission RBAC system, and built reusable infrastructure (form layouts, modal flows, toast notifications, loading skeletons, permission-aware rendering) used across onboarding, provider management, and entity administration instead of building each module in isolation.",
+          "Used Zod-based schema validation with React Hook Form so validation logic lived with the form, where users see errors before the API rejects them.",
         ],
         tradeoffs: {
           annotation: "// tradeoff: shared infrastructure over shipping isolated pages",
           detail:
-            "Spent time building reusable form, modal, and table infrastructure instead of shipping each workflow as its own isolated page — slower to the first module, faster for every module after it, since onboarding, provider management, and entity administration all reused the same underlying patterns.",
+            "Spent time building reusable form, modal, and table infrastructure instead of shipping each workflow as its own isolated page. Slower to the first module, faster for every module after it, since onboarding, provider management, and entity administration all reused the same underlying patterns.",
         },
         whatIdDoDifferently:
-          "Document the tenant-resolution and impersonation-session logic earlier — it's the part of the system where getting it wrong is easy and expensive, and it deserved a written reference sooner than it got one.",
+          "Document the tenant-resolution and impersonation-session logic earlier. It's the part of the system where getting it wrong is easy and expensive, and it deserved a written reference sooner than it got one.",
       },
       {
         title: "SupplyTech",
@@ -136,16 +136,16 @@ export const CONTENT = {
         theProblem:
           "The platform needed multi-role dashboards, warehouse onboarding, and operational tooling built during the MVP and product-definition stage, as a freelance engagement with a three-person dev team and intersecting responsibilities, while product direction and stakeholder requirements were still actively changing.",
         whyThisWasDifficult:
-          "Every architectural choice had to earn its complexity in a greenfield codebase with evolving requirements — balancing reusable component architecture against the risk of over-engineering before the product direction had settled, while still supporting role-based rendering, localization (Arabic and English), and data-heavy operational views across desktop and mobile.",
+          "Every architectural choice had to earn its complexity in a greenfield codebase with evolving requirements, balancing reusable component architecture against the risk of over-engineering before the product direction had settled, while still supporting role-based rendering, localization (Arabic and English), and data-heavy operational views across desktop and mobile.",
         whatWeChanged:
           "Built on Next.js and TypeScript with Zustand for state, Radix UI and TanStack Table for the component layer, and React Hook Form for forms. Implemented JWT authentication with protected routes and persistent sessions, SSR for public-facing SEO pages, and reusable UI primitives shared across onboarding, warehouse management, and admin tooling.",
         tradeoffs: {
           annotation: "// tradeoff: reusable primitives over one-off screens",
           detail:
-            "Built shared component primitives — tables, forms, loading states — even at MVP stage rather than one-off screens per workflow. Slightly more setup cost early, but it meant new operational views could be assembled instead of rebuilt as requirements kept shifting.",
+            "Built shared component primitives (tables, forms, loading states) even at MVP stage rather than one-off screens per workflow. Slightly more setup cost early, but it meant new operational views could be assembled instead of rebuilt as requirements kept shifting.",
         },
         whatIdDoDifferently:
-          "Instrument usage earlier — decisions about what to build next were made on stakeholder intuition rather than actual discovery-flow data, because analytics weren't wired in from day one.",
+          "Instrument usage earlier. We decided what to build on stakeholder intuition rather than discovery-flow data, because analytics weren't wired in from day one.",
       },
     ],
   },
@@ -158,7 +158,7 @@ export const CONTENT = {
     // purpose, per Ahmed's own framing: "if I only want a visitor to remember three ideas after
     // leaving my portfolio, I'd make them these" — the other two are the Performance and
     // Architecture row statements below, not separate content.
-    epigraph: "Every technical decision optimizes something — and taxes something else.",
+    epigraph: "Every technical decision buys something, and taxes something else.",
     // Rendered as a table, not a list — see PORTFOLIO.md §12.
     // Each row now has THREE parts, not one: category (mono label), statement (the headline
     // claim), and explanation (1-2 sentences of reasoning). State also carries an optional
@@ -173,17 +173,17 @@ export const CONTENT = {
     items: [
       {
         category: "Performance",
-        statement: "Measure first. Optimize second.",
+        statement: "Measure, then change.",
         explanation:
-          "Performance work starts with evidence, not intuition. Profiling comes before optimization, and every change should improve a metric — not just satisfy a hunch.",
+          "Performance work starts with evidence. Profile before you tune, and every change should move a metric.",
         evidenceRefs: ["MedX"],
         weight: 5,
       },
       {
         category: "Architecture",
-        statement: "Architecture should absorb change, not predict it.",
+        statement: "Architecture should absorb change.",
         explanation:
-          "I don't design for every possible future. I design for the next likely one, so the system can evolve without being rewritten.",
+          "I design for the next likely future, so the system can evolve without being rewritten.",
         evidenceRefs: ["Revixir", "SupplyTech"],
         weight: 5,
       },
@@ -197,7 +197,7 @@ export const CONTENT = {
       },
       {
         category: "Requirements",
-        statement: "Ambiguous requirements aren't a blocker — they're the design input.",
+        statement: "Ambiguous requirements are the design input.",
         explanation:
           "Most product work begins with uncertainty. The job is to expose assumptions, reduce ambiguity, and turn vague requirements into decisions.",
         evidenceRefs: ["MedX"],
@@ -232,21 +232,21 @@ export const CONTENT = {
         category: "APIs",
         statement: "Cross-cutting concerns should have one home.",
         explanation:
-          "Authentication, retries, token refresh, and error handling belong in shared infrastructure — not scattered across the application.",
+          "Authentication, retries, token refresh, and error handling belong in shared infrastructure.",
         evidenceRefs: ["MedX"],
         weight: 4.5,
       },
       {
         category: "Components",
-        statement: "Optimize for change before reuse.",
+        statement: "Design for change before reuse.",
         explanation:
-          "Reusable components are the result of recurring problems, not the starting point. I prefer small, adaptable building blocks over premature abstraction.",
+          "Reusable components are the result of recurring problems. I prefer small, adaptable building blocks over premature abstraction.",
         evidenceRefs: ["Revixir", "MedX"],
         weight: 4,
       },
       {
         category: "Forms",
-        statement: "Validation belongs where users make mistakes, not where APIs reject them.",
+        statement: "Validation belongs where users make mistakes.",
         explanation:
           "The best validation prevents errors before they become requests. Backend validation remains the source of truth, but good UX catches problems earlier.",
         evidenceRefs: ["Revixir"],
@@ -302,21 +302,21 @@ export const CONTENT = {
         slug: "best-practices",
         title: "The Hidden Cost of \u201cBest Practices\u201d in Frontend Systems",
         publishedAt: "2026-01-27",
-        summary: "Why practices optimized for code review often break under real product change",
+        summary: "Why practices tuned for code review often break under real product change",
       },
       {
         slug: "bundle",
         title: "How We Cut Our React App's Bundle Size in Half",
         publishedAt: "2025-02-20",
         summary:
-          "How we cut a React app's bundle from 1.54MB gzipped roughly in half — code-splitting, lazy loading, and dependency audits that actually moved the needle.",
+          "How we cut a React app's bundle from 1.54MB gzipped roughly in half: code-splitting, lazy loading, and dependency audits that actually moved the needle.",
       },
       {
         slug: "cookies",
         title: "HTTP Cookies Demystified: A Web Developer's Guide",
         publishedAt: "2024-09-08",
         summary:
-          "A practical guide to HTTP cookies — how Set-Cookie and Cookie headers work, the security attributes that matter, and when to reach for localStorage instead.",
+          "A practical guide to HTTP cookies: how Set-Cookie and Cookie headers work, the security attributes that matter, and when to reach for localStorage instead.",
       },
     ],
   },
@@ -328,7 +328,7 @@ export const CONTENT = {
       {
         title: "commit-insights",
         description:
-          "Studying how repositories evolve over time — not to measure productivity, but to surface architectural change, ownership boundaries, and development patterns conventional metrics miss.",
+          "Studying how repositories evolve over time to surface architectural change and ownership boundaries conventional metrics miss.",
         meta: [
           { label: "artifact", value: "commit-insights" },
           { label: "category", value: "engineering research" },
