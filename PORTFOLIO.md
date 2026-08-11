@@ -108,8 +108,9 @@ All copy lives in `src/lib/content.ts` under the `CONTENT` const.
 ### 01 / POSITION
 
 Four lines of body prose (`position.body: string[]`). Framing question:
-"How do you think?" No links, no lists, no annotation. If a fifth line is
-ever added, cut one first — four is the shape.
+"How do you think?" One annotation chip (`position.annotation` = "manifesto")
+labels the section, sitting in the aside column left of the body. No links,
+no lists. If a fifth line is ever added, cut one first — four is the shape.
 
 ### 02 / EVIDENCE
 

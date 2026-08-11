@@ -10,7 +10,7 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const { hero, position, evidence, decisions, signal, writing, lab, contact } = CONTENT;
+const { hero, position, evidence, decisions, signal, writing, lab, contact, microcopy } = CONTENT;
 
 /* Shared page frame — a 12-col grid site with visible outer rules,
    mono-labeled section breaks, no rounded corners, no card chrome. */
@@ -36,7 +36,7 @@ function Hero() {
         <div className="@container min-w-0 flex flex-col gap-10 [@media(max-height:900px)]:gap-6">
           <div className="section-label">00 / Hero — spec sheet v2</div>
           <h1 className="font-display leading-[0.95] text-ink text-[clamp(3.5rem,12cqi,10rem)]">
-            Software gets complicated long before it gets big.
+            {hero.headline}
           </h1>
           <p className="max-w-xl text-lg md:text-xl leading-snug text-ink/85 self-start">
             {hero.sub}
@@ -87,7 +87,7 @@ function Position() {
       <SectionHeader label={position.sectionLabel} question={position.question} />
       <div className="grid grid-cols-12 gap-x-6 pb-24 md:pb-32">
         <div className="col-span-12 md:col-span-3 mb-6 md:mb-0">
-          <Annotation>manifesto</Annotation>
+          <Annotation>{position.annotation}</Annotation>
         </div>
         <div className="col-span-12 md:col-span-9 space-y-6">
           {position.body.map((p, i) => (
@@ -147,9 +147,9 @@ function CaseStudy({
           {cs.title}
         </div>
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-          <dt>owned</dt>
+          <dt>{microcopy.role}</dt>
           <dd className="text-ink normal-case tracking-normal break-words min-w-0">{cs.owned}</dd>
-          <dt>surface</dt>
+          <dt>{microcopy.tech}</dt>
           <dd className="text-ink normal-case tracking-normal break-words min-w-0">
             {cs.decisionSurface.join(", ")}
           </dd>
@@ -523,7 +523,10 @@ function Contact() {
             <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-2">
               Direct
             </div>
-            <a href={`tel:${contact.tel}`} className="text-ink hover:text-accent transition-colors underline-offset-2 hover:underline font-mono">
+            <a
+              href={`tel:${contact.tel}`}
+              className="text-ink hover:text-accent transition-colors underline-offset-2 hover:underline font-mono"
+            >
               {contact.tel}
             </a>
           </div>

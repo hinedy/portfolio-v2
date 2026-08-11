@@ -44,6 +44,7 @@ export const CONTENT = {
   position: {
     sectionLabel: "01 / POSITION",
     question: "How do you think?",
+    annotation: "manifesto",
     body: [
       "I care less about frameworks than the decisions behind them.",
       "Most frontend problems are ownership, complexity, and changing requirements. The work is keeping a product understandable as it grows.",
@@ -82,7 +83,7 @@ export const CONTENT = {
         whatWeChanged: [
           "Organized the frontend around feature domains to isolate workflow-heavy business logic, implemented layered state management (Zustand, React Context, React Hook Form, React Query), and built a centralized auth/network layer handling token refresh, retry flows, and cross-tab synchronization.",
           "The service configuration wizard (question types, conditions, rule actions, JSON schema migration) became the backbone the rest of the platform built on. Several workstreams branched off it in parallel. I planned and coordinated that workload across five developers by task type and dependency, so parallel branches stayed mergeable.",
-          "We improved performance through route-based code splitting and lazy loading, particularly for export and reporting workflows. That drove a ~49.5% reduction in main bundle size, improved First Contentful Paint, and lower Total Blocking Time.",
+          "We improved performance with route-level code splitting and lazy loading. react-pdf, xlsx, and Microsoft's auth SDK now load only on the screens that use them: export/reporting, the spreadsheet tool, and sign-in. Main bundle dropped from 1.4 MB to 777 kB, about 49.5% off the original baseline. Unused-JS roughly halved on every page we measured, from about 2.4 MiB to 1.5 MiB. First Contentful Paint went from 0.7 s to 0.5 s, and Speed Index from 5.6 s to 3.0 s.",
         ],
         tradeoffs: {
           annotation: "// tradeoff: one centralized network layer over per-feature handling",
