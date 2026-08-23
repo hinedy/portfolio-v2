@@ -143,9 +143,9 @@ function CaseStudy({
         <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
           Case {num} / {cs.category}
         </div>
-        <div className="font-display text-6xl md:text-5xl lg:text-6xl xl:text-7xl text-ink break-words hyphens-auto">
+        <h3 className="font-display text-6xl md:text-5xl lg:text-6xl xl:text-7xl text-ink break-words hyphens-auto">
           {cs.title}
-        </div>
+        </h3>
         <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
           <dt>{microcopy.role}</dt>
           <dd className="text-ink normal-case tracking-normal break-words min-w-0">{cs.owned}</dd>
@@ -410,9 +410,9 @@ function Writing() {
                   {y}.{m}.{d}
                 </div>
                 <div className="col-span-9 md:col-span-7">
-                  <div className="font-display text-2xl md:text-4xl text-ink group-hover:text-accent transition-colors leading-[1.05]">
+                  <h3 className="font-display text-2xl md:text-4xl text-ink group-hover:text-accent transition-colors leading-[1.05]">
                     {p.title}
-                  </div>
+                  </h3>
                   <div className="mt-3 text-sm md:text-base text-ink/75 max-w-2xl">{p.summary}</div>
                 </div>
                 <div className="hidden md:block col-span-2 text-right font-mono text-[11px] uppercase tracking-widest text-muted-foreground group-hover:text-accent transition-colors">
@@ -448,9 +448,9 @@ function Lab() {
               </dl>
             </div>
             <div className="col-span-12 md:col-span-9 min-w-0">
-              <div className="font-display text-3xl md:text-5xl text-ink leading-[1.05] break-words">
+              <h3 className="font-display text-3xl md:text-5xl text-ink leading-[1.05] break-words">
                 {item.title}
-              </div>
+              </h3>
               <p className="mt-4 text-base md:text-lg leading-relaxed text-ink/85 max-w-3xl break-words text-pretty">
                 {item.description}
               </p>
