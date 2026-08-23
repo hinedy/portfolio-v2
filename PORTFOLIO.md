@@ -358,3 +358,41 @@ the affected §N, don't quietly diverge.
 
 Agents working on this project should read `PORTFOLIO.md` before touching
 content or the Decisions/Evidence/Lab sections. `AGENTS.md` points here.
+
+---
+
+## §15 — Machine-readable surfaces
+
+Agent-facing layers over the locked content. They add no copy of their own
+beyond structural glue; all substantive text is serialized from
+`content.ts` / the MDX files. If §6 content changes, these update
+automatically because they derive from the same sources.
+
+### llms.txt
+
+`public/llms.txt` — static agent guide following the llmstxt.org shape:
+identity blockquote, "when to use / when not to use", reading instructions,
+page list, contact. Keep it in sync with slugs and section names when they
+change.
+
+### Markdown content negotiation
+
+Requests sending `Accept: text/markdown` are answered by
+`src/lib/markdown.ts` via the server entry (`src/server.ts`) before SSR:
+
+- `/` → full portfolio serialized from `CONTENT`.
+- `/blog` → essay index.
+- `/blog/{slug}` → post title/date + raw MDX body.
+- Anything else → real 404 with a markdown body listing available pages.
+- `/api/*` is excluded from negotiation.
+
+All responses carry `Vary: Accept, Accept-Encoding`. Markdown variants are
+derived views — do not edit them to change content; change the source and
+per §14.
+
+### JSON-LD
+
+Root head ships `Person` + `WebSite` blocks derived from `content.ts`
+(`name`, `description`, `sameAs` from `contact.social`, `knowsAbout`).
+Blog posts ship `Article`. Fields must stay derived from `content.ts`, not
+hardcoded duplicates.
