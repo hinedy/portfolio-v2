@@ -2,6 +2,37 @@ import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+import { renderMarkdownRoute } from "./lib/markdown";
+
+// ponytail: exact "text/markdown" match only; add q-value parsing if agents send exotic Accept headers
+function wantsMarkdown(accept: string | null): boolean {
+  return accept !== null && /text\/markdown/i.test(accept);
+}
+
+function withVary(response: Response): Response {
+  const parts = new Set(
+    (response.headers.get("vary") ?? "")
+      .split(",")
+      .map((v) => v.trim())
+      .filter(Boolean),
+  );
+  parts.add("Accept");
+  parts.add("Accept-Encoding");
+  const vary = [...parts].join(", ");
+  try {
+    response.headers.set("vary", vary);
+    return response;
+  } catch {
+    // immutable headers (redirects, cached responses) — rebuild
+    const headers = new Headers(response.headers);
+    headers.set("vary", vary);
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
+  }
+}
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -47,9 +78,20 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      if (!url.pathname.startsWith("/api") && wantsMarkdown(request.headers.get("accept"))) {
+        const { status, body } = await renderMarkdownRoute(url.pathname);
+        return new Response(body, {
+          status,
+          headers: {
+            "content-type": "text/markdown; charset=utf-8",
+            vary: "Accept, Accept-Encoding",
+          },
+        });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return await normalizeCatastrophicSsrResponse(withVary(response));
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {
