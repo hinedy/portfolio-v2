@@ -13,6 +13,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CONTENT } from "@/lib/content";
 import { PageShell } from "@/components/PageShell";
 import { Annotation } from "@/components/Annotation";
 
@@ -214,9 +215,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Person",
-          name: "Ahmed Hinedy",
-          jobTitle: "Product Frontend Engineer",
-          url: "https://hinedy.vercel.app",
+          name: CONTENT.meta.name,
+          description:
+            "Product frontend engineer designing interfaces around constraints, tradeoffs, and the people who maintain them.",
+          jobTitle: CONTENT.meta.role,
+          url: CONTENT.meta.url,
+          email: `mailto:${CONTENT.contact.email}`,
+          address: { "@type": "PostalAddress", addressLocality: CONTENT.meta.location },
+          sameAs: Object.values(CONTENT.contact.social),
+          knowsAbout: [
+            "Frontend architecture",
+            "State management",
+            "Web performance",
+            "Design systems",
+            "React",
+          ],
         }),
       },
       {
@@ -224,8 +237,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "Ahmed Hinedy",
-          url: "https://hinedy.vercel.app",
+          name: CONTENT.meta.name,
+          description:
+            "Spec sheet portfolio — case studies, decision principles, and writing from a product frontend engineer.",
+          url: CONTENT.meta.url,
         }),
       },
     ],
