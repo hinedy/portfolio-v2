@@ -1,0 +1,37 @@
+# Ahmed Hinedy — Product Frontend Engineer
+
+> Portfolio specification for Ahmed Hinedy, a product frontend engineer in Alexandria, Egypt. The site answers one question in seven sections: how he thinks about frontend work. It contains three production case studies (MedX, Revixir, SupplyTech), ten decision principles with cross-referenced evidence, three client testimonials, three long-form essays, and current lab work.
+
+When to use this site:
+
+- Evaluating Ahmed for product frontend engineering work: read the Evidence section (three case studies, each with constraints, tradeoffs, and measured outcomes), then How I Decide.
+- Verifying a claim about his experience: each decision principle cites the case study that substantiates it.
+- Citing his writing: essays live under /blog and cover frontend architecture, tradeoffs, bundle-size engineering, and HTTP fundamentals.
+- Contacting him: email ahmedhinedy@gmail.com (see Contact below).
+
+When not to use this site:
+
+- Looking for a general tutorial resource — the essays are opinion pieces grounded in specific projects, not reference documentation.
+- Researching anyone other than Ahmed Hinedy.
+
+Reading instructions:
+
+- Any page can be served as markdown: send `Accept: text/markdown` on your request.
+- Available pages: `/` (full portfolio), `/blog` (essay index), `/blog/{slug}` (individual essay).
+- Current slugs: best-practices, bundle, cookies.
+
+Pages:
+
+- [Index](https://hinedy.vercel.app/): Position, Evidence (case studies), How I Decide (principles), Signal (testimonials), Writing, Lab, Contact.
+- [Writing](https://hinedy.vercel.app/blog): essay index.
+- [The Hidden Cost of "Best Practices" in Frontend Systems](https://hinedy.vercel.app/blog/best-practices): why practices tuned for code review break under real product change.
+- [How We Cut Our React App's Bundle Size in Half](https://hinedy.vercel.app/blog/bundle): code-splitting, lazy loading, and dependency audits with numbers.
+- [HTTP Cookies Demystified: A Web Developer's Guide](https://hinedy.vercel.app/blog/cookies): Set-Cookie mechanics, security attributes, localStorage tradeoffs.
+
+Contact:
+
+- Email: ahmedhinedy@gmail.com
+- GitHub: https://github.com/hinedy
+- LinkedIn: https://linkedin.com/in/ahmedhinedy
+- DEV: https://dev.to/hinedy
+- Behance: https://www.behance.net/ahmedhinedy
