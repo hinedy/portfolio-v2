@@ -490,7 +490,7 @@ function Lab() {
                     rel="noreferrer"
                     className="text-ink hover:text-accent transition-colors underline-offset-4 hover:underline"
                   >
-                    21st.dev ↗
+                    {("showcaseLabel" in item && item.showcaseLabel) || "21st.dev"} ↗
                   </a>
                 )}
               </div>

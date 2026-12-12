@@ -351,6 +351,21 @@ export const CONTENT = {
         demoUrl: "https://image-wave-reveal.vercel.app/",
         showcaseUrl: "https://21st.dev/@hinedy/components/reveal-wave-image",
       },
+      {
+        title: "codebase-guardrails",
+        description:
+          "When a bug keeps coming back, fix the decision that allows it, not the bug. This skill turns that habit into an audit an agent can run, tested on six open-source repos and graded independently.",
+        meta: [
+          { label: "artifact", value: "hinedy/skills" },
+          { label: "category", value: "agent skill" },
+          { label: "state", value: "active · v0.2.0" },
+        ],
+        url: "https://github.com/hinedy/skills/blob/main/docs/codebase-guardrails/README.md",
+        showcaseUrl:
+          "https://github.com/hinedy/skills/blob/main/docs/codebase-guardrails/sample-audit.md",
+        // The sample audit is fictional, so its link text must say "sample".
+        showcaseLabel: "Sample audit",
+      },
     ],
   },
 

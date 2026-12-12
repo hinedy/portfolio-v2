@@ -330,10 +330,14 @@ Row schema per item:
 - `title` — artifact name.
 - `description` — 1–2 sentences.
 - `meta` — array of `{ label, value }` pairs (artifact, category, state).
-  `state` is one of "active", "published", "archived".
+  `state` is one of "active", "published", "archived", optionally
+  followed by a version (e.g. "active · v0.2.0").
 - `url` — canonical link (usually GitHub).
 - Optional `npmUrl`, `demoUrl`, `showcaseUrl` — rendered as separate
   small links, not merged into one.
+- Optional `showcaseLabel` — link text for `showcaseUrl` (defaults to
+  "21st.dev"). Set it whenever the showcase lives elsewhere, and say
+  "sample" when the linked artifact is illustrative rather than real.
 
 No screenshots, no cards, no status badges beyond the `state` value.
 The layout must support N items but ships with only the ones that
