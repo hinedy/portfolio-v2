@@ -68,22 +68,23 @@ random UI chrome.
 
 ## §3 — Information architecture
 
-Seven sections on the index route. Nav exposes five; two (Signal, Lab) are
-scroll-only.
+Seven sections on the index route. Nav exposes six; Signal is scroll-only.
 
-| #   | Section      | Anchor       | In nav                      |
-| --- | ------------ | ------------ | --------------------------- |
-| 01  | POSITION     | `#position`  | Yes                         |
-| 02  | EVIDENCE     | `#evidence`  | Yes                         |
-| 03  | HOW I DECIDE | `#decisions` | Yes (label: "How I Decide") |
-| 04  | SIGNAL       | `#signal`    | No                          |
-| 05  | WRITING      | `/blog`      | Yes (routes to blog index)  |
-| 06  | LAB          | `#lab`       | No                          |
-| 07  | CONTACT      | `#contact`   | Yes                         |
+| #   | Section      | Anchor       | Nav label                        |
+| --- | ------------ | ------------ | -------------------------------- |
+| 01  | POSITION     | `#position`  | "About"                          |
+| 02  | EVIDENCE     | `#evidence`  | "Work"                           |
+| 03  | HOW I DECIDE | `#decisions` | "How I decide"                   |
+| 04  | SIGNAL       | `#signal`    | — (not in nav)                   |
+| 05  | WRITING      | `/blog`      | "Writing" (routes to blog index) |
+| 06  | LAB          | `#lab`       | "Lab"                            |
+| 07  | CONTACT      | `#contact`   | "Contact"                        |
 
-The anchor id `#decisions` is intentionally kept even though the visible
-label is "How I Decide" — external links and prior conversation reference
-`#decisions`. Only the label changed.
+Nav labels are plain words a visitor doesn't have to decode. Section
+headings on the page keep their own names (POSITION, EVIDENCE, …); only the
+menu wording differs. Anchor ids never change with the label — external
+links and prior conversation reference them (e.g. `#decisions`, which
+predates the "How I decide" label).
 
 Blog lives at `/blog` and `/blog/:slug`, MDX-backed via `src/lib/posts.ts`.
 
@@ -343,7 +344,7 @@ No screenshots, no cards, no status badges beyond the `state` value.
 The layout must support N items but ships with only the ones that
 genuinely exist — no placeholders.
 
-Not in the top nav. Reached by scroll only, same treatment as Signal.
+In the top nav as "Lab" (anchor `#lab`). Signal stays scroll-only.
 
 ---
 
