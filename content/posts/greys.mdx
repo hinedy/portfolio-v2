@@ -1,0 +1,77 @@
+---
+title: "Why the greys felt off"
+publishedAt: "2026-12-12"
+summary: "How I traced a design system that felt slightly wrong back to its colors, rebuilt the palette as one family of shade ladders, and moved the checks so the fix stays fixed."
+---
+
+# Why the greys felt off
+
+A design system can pass every review and still feel slightly wrong. This is how I traced that feeling back to the colors, rebuilt the palette so every color belongs to one family, and made sure the fix stays fixed.
+
+## Trust the feeling, then find the cause
+
+Nothing was broken, and every screen passed review. But click from a tab list into a table, or hover over a row, and the page seemed to shift a little, like two rooms painted from different tins of grey.
+
+**[Drawing placeholder: Text, borders, tab background and page in the old palette]**
+
+When I lined the greys up, the reason was plain. Most of them leaned slightly violet, the same tint as the text. Two didn't. The tab background leaned teal, and the page underneath was plain white with no tint at all. Each one looked fine on its own. Side by side, they disagreed. Dark mode had the same problem, with flat grey cards sitting on a violet background.
+
+The brand green had its own trouble.
+
+**[Drawing placeholder: The primary button, before and after]**
+
+**[Placeholder: Hinedy to update the button drawing above so it matches the text below.]**
+
+Every primary button put white text on that green, and white on a light green has about half the contrast that readable text needs. Moving the label to dark text would have fixed the contrast, but it still asked one light green to do every job.
+
+**[Drawing placeholder: Status colors in the old palette]**
+
+The colors for success and warnings didn't come from the brand at all. The success green was a different green from the brand's, and three slightly different ambers shared what was nearly one job. Five pale greens also lived in the palette with no rule for which to use when.
+
+None of this is dramatic on its own. Together, it's why the product felt put together piece by piece.
+
+## Give every shade one job
+
+So I rebuilt the palette as a set of ladders. Each color gets twelve shades, from nearly white to nearly black, and each shade has one job.
+
+**[Drawing placeholder: The green ladder]**
+
+**[Placeholder: Hinedy to update the brand label on the ladder above.]**
+
+The lightest shades fill backgrounds, the middle ones draw borders, the strong ones fill buttons, and the darkest ones are for text. Learn one ladder and you know them all: a hover is one shade up, and a border always comes from the border shades. Text fields now take a darker border than cards, so a box you can type in looks different from a box that just holds things. Before, both shared one grey. The brand green got a little calmer too, slightly less loud than before, and sits at shade 9 like every other color.
+
+Then the greys. Every grey now comes from one ladder, tinted with the same violet as the text.
+
+**[Drawing placeholder: Greys in the old palette and the new one]**
+
+Which row would you rather look at all day?
+
+With every grey sharing that cool tint, the brand green is the only warm color on the page, which is exactly what a brand color is for.
+
+The status colors became siblings of the brand green. Each keeps its own color, but they all share the same brightness, so a success badge and a warning badge carry the same weight. Delete buttons got quieter too: a light red tint with red text, instead of a solid red block.
+
+**[Drawing placeholder: Shade 9 of each ladder]**
+
+Primary buttons moved to dark with a white label, so the green no longer has to carry text. It became the accent instead, for checkboxes, selected days and chart bars, where a light, bright color works best. And the five pale greens became three, each tied to a moment: a light tint, a hover tint and a pressed tint. That's the palette the product ships with today.
+
+As a rule of thumb, ladders like these pay off once several people build screens every week. For a one-page site with five colors, they're more system than you need.
+
+## Put each check where it's cheap
+
+A palette like this wears down easily. One color typed in by hand, instead of picked from the palette, and the drift starts again.
+
+Some protection was already there. Automatic checks flagged any color typed by hand before a change could merge. The strictest of them went in only after every screen had moved to the new palette, so it passed on its first day and still caught one real mistake. But two checks the team's own docs called required, one for the palette and one for code formatting, only ran on people's own laptops. A change could skip them and still look ready.
+
+So when I reviewed how changes get checked, I moved those two into the shared checks, and put each check where it costs the least time.
+
+**[Drawing placeholder: Where each check runs · 3 stages]**
+
+The wait before a change could merge went from about eleven minutes to about three.
+
+Speed matters for one reason. Slow checks get skipped. Fast checks in the right place get trusted, and then the design system stays the design system.
+
+## Fix the decision behind the problem
+
+Every fix here follows the same idea: when a problem keeps coming back, fix the decision that allows it. A stray grey is an instance. A token system where every grey shares one hue, checked automatically, is the decision. That matters more now that agents write some of the code. An agent can skim past a rule in a doc, but it can't merge past a check that fails.
+
+I've been turning that habit into an audit an agent can run. It's called [codebase-guardrails](https://github.com/hinedy/skills/blob/main/docs/codebase-guardrails/README.md), and it lives in my [skills repo](https://github.com/hinedy/skills).

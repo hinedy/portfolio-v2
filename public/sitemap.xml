@@ -28,4 +28,10 @@
     <changefreq>monthly</changefreq>
     <lastmod>2024-09-08</lastmod>
   </url>
+  <url>
+    <loc>https://hinedy.vercel.app/blog/greys</loc>
+    <priority>0.8</priority>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-12</lastmod>
+  </url>
 </urlset>

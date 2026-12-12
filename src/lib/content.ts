@@ -300,6 +300,13 @@ export const CONTENT = {
     note: "Content unchanged — restyle presentation only to match the spec-sheet system (PORTFOLIO.md §6).",
     posts: [
       {
+        slug: "greys",
+        title: "Why the greys felt off",
+        publishedAt: "2026-12-12",
+        summary:
+          "How I traced a design system that felt slightly wrong back to its colors, rebuilt the palette as one family of shade ladders, and moved the checks so the fix stays fixed.",
+      },
+      {
         slug: "best-practices",
         title: "The Hidden Cost of \u201cBest Practices\u201d in Frontend Systems",
         publishedAt: "2026-01-27",
