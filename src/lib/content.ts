@@ -15,12 +15,14 @@ export const CONTENT = {
   },
 
   nav: {
-    label: "Position · Evidence · Decisions · Writing · Contact",
+    label: "About · Work · How I decide · Writing · Lab · Contact",
+    // Plain menu labels. Section headings and anchor ids stay as they are — see PORTFOLIO.md §3.
     items: [
-      { href: "/#position", label: "Position" },
-      { href: "/#evidence", label: "Evidence" },
-      { href: "/#decisions", label: "How I Decide" }, // anchor id kept stable on purpose — only the visible label changed
+      { href: "/#position", label: "About" },
+      { href: "/#evidence", label: "Work" },
+      { href: "/#decisions", label: "How I decide" },
       { href: "/blog", label: "Writing" },
+      { href: "/#lab", label: "Lab" },
       { href: "/#contact", label: "Contact" },
     ],
     // Annotation motif intentionally NOT used here — see PORTFOLIO.md §4.
