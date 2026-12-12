@@ -19,7 +19,7 @@ function SectionHeader({ label, question }: { label: string; question: string })
   return (
     <header className="grid grid-cols-12 gap-x-6 border-t border-rule pt-8 pb-14 md:pt-12 md:pb-20">
       <div className="col-span-12 md:col-span-3 mb-6 md:mb-0">
-        <div className="section-label">{label}</div>
+        <div className="section-label section-grain">{label}</div>
       </div>
       <h2 className="col-span-12 md:col-span-9 font-display text-[clamp(2.75rem,7vw,6rem)] text-ink">
         {question}
@@ -34,7 +34,7 @@ function Hero() {
     <section id="top" className="scroll-mt-12">
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 scroll-mt-12 grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12 lg:items-start pt-16 pb-20 lg:pt-24 lg:pb-28 [@media(max-height:900px)]:lg:pt-14 [@media(max-height:900px)]:lg:pb-16">
         <div className="@container min-w-0 flex flex-col gap-10 [@media(max-height:900px)]:gap-6">
-          <div className="section-label">00 / Hero — spec sheet v2</div>
+          <div className="section-label section-grain">00 / Hero — spec sheet v2</div>
           <h1 className="font-display leading-[0.95] text-ink text-[clamp(3.5rem,12cqi,10rem)]">
             {hero.headline}
           </h1>

@@ -105,6 +105,13 @@ See §2 for the allow/deny list. Additional rules:
 
 All copy lives in `src/lib/content.ts` under the `CONTENT` const.
 
+Section-number labels on the index (`00 / Hero` and every `SectionHeader`
+label, `01`–`07`) sit on a quiet print texture: the `section-grain` utility
+in `src/styles.css`, a Bayer 4x4 dither ramp (5/16 → 0 over ~80px) in
+`--rule` over `--background`. Two colours, 2px cells, CSS mask only, never
+animated. It is print texture, not an annotation (§2) — don't spread it to
+other labels or the blog.
+
 ### 01 / POSITION
 
 Four lines of body prose (`position.body: string[]`). Framing question:

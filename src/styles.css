@@ -147,6 +147,38 @@
   text-transform: uppercase;
 }
 
+/* Section-number grain — a printed halftone tint under the "01 / …" labels.
+   Bayer 4x4 ordered dither, thresholded against a left-to-right ramp
+   (5/16 → 0 over 80px), baked into a 48x4-cell SVG used ONLY as an alpha
+   mask so the ink comes from --rule and follows .dark for free. Exactly two
+   colours (--rule dots on --background); no gradient, no opacity, no motion.
+   Cells are 2 CSS px so they land on whole device pixels at 1x/1.5x/2x. */
+@utility section-grain {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -6px 0 -6px -4px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--color-rule);
+    -webkit-mask-image: var(--grain-ramp);
+    mask-image: var(--grain-ramp);
+    -webkit-mask-size: 96px 8px;
+    mask-size: 96px 8px;
+    -webkit-mask-repeat: repeat-y;
+    mask-repeat: repeat-y;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+    image-rendering: pixelated;
+  }
+}
+:root {
+  --grain-ramp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='4' viewBox='0 0 48 4' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM18 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM24 0h1v1h-1zM28 0h1v1h-1zM32 0h1v1h-1zM36 0h1v1h-1zM1 1h1v1h-1zM5 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM26 2h1v1h-1zM30 2h1v1h-1z'/%3E%3C/svg%3E");
+}
+
 /* ASCII portrait — locked mono, tight leading, no wrap.
    Font-size scales off the portrait frame's own inline size so the 175-char
    render always fits the container without cropping. Cap prevents runaway
