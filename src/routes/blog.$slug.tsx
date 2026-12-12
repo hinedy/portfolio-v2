@@ -93,7 +93,7 @@ export const Route = createFileRoute("/blog/$slug")({
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 py-24">
         <div className="section-label mb-6">Error</div>
         <h1 className="font-display text-4xl text-ink">This post didn't render.</h1>
-        <p className="mt-4 font-mono text-xs text-muted-foreground">{error.message}</p>
+        <p className="mt-4 font-mono text-xs text-muted-foreground">{error instanceof Error ? error.message : String(error)}</p>
       </div>
     </BlogShell>
   ),
