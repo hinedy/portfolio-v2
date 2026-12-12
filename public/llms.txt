@@ -27,6 +27,7 @@ Pages:
 - [The Hidden Cost of "Best Practices" in Frontend Systems](https://hinedy.vercel.app/blog/best-practices): why practices tuned for code review break under real product change.
 - [How We Cut Our React App's Bundle Size in Half](https://hinedy.vercel.app/blog/bundle): code-splitting, lazy loading, and dependency audits with numbers.
 - [HTTP Cookies Demystified: A Web Developer's Guide](https://hinedy.vercel.app/blog/cookies): Set-Cookie mechanics, security attributes, localStorage tradeoffs.
+- [hinedy/skills](https://github.com/hinedy/skills): agent skills for Claude Code, starting with codebase-guardrails, an audit for the architecture decisions that stop recurring bug classes.
 
 Contact:
 
