@@ -93,6 +93,21 @@ keyed by the case study's `slug` in `content.ts`: `/work/medx`,
 `/work/revixir`, `/work/supplytech`. There is no `/work` index; the Evidence
 section on `/` is the index. Case pages are not in the nav.
 
+### Section rail (home only)
+
+At ≥1280px (Tailwind `xl`) the index route pins the section numbers 00–07
+in a thin mono rail, fixed and vertically centred in the left gutter
+(`src/components/SectionRail.tsx`). 00 is the hero (`#top`, label
+`hero.sectionLabel`); 01–07 are the sections in the table above. Numbers
+and names are split from each section's `sectionLabel` in `content.ts` —
+never duplicated as strings. The current section (IntersectionObserver on
+a band ~40% down the viewport) is accent-coloured with a short leading
+rule and `aria-current="location"`; others are muted. Hover or focus
+reveals the section name; click is a plain in-page anchor jump. The only
+motion is the colour/opacity change on hover/active, and none under
+`prefers-reduced-motion`. Hidden below 1280px, where the gutter is too
+narrow; the top bar and mobile menu remain the primary navigation.
+
 ---
 
 ## §4 — Annotation motif (detail)

@@ -29,6 +29,9 @@ export const CONTENT = {
   },
 
   hero: {
+    // Rendered in the hero as "00 / HERO — spec sheet v2"; also the 00 entry
+    // of the section rail (PORTFOLIO.md §3).
+    sectionLabel: "00 / HERO",
     headline: "Software gets complicated long before it gets big.",
     sub: "I design interfaces around constraints, tradeoffs, and the people who have to maintain them.",
     // Full layout/motion/portrait spec: PORTFOLIO.md §11.

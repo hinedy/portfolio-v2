@@ -7,12 +7,26 @@ import { HeroPlate } from "@/components/HeroPlate";
 import { Annotation } from "@/components/Annotation";
 import { CaseStudyCard } from "@/components/CaseStudy";
 import { WHAT_WE_CHANGED_ID, caseSlugForTitle } from "@/lib/case-studies";
+import { SectionRail, type RailSection } from "@/components/SectionRail";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
 const { hero, position, evidence, decisions, signal, writing, lab, contact } = CONTENT;
+
+/* Section rail entries: ids are the section anchors below, labels come from
+   CONTENT (PORTFOLIO.md §3). */
+const RAIL_SECTIONS: readonly RailSection[] = [
+  { id: "top", label: hero.sectionLabel },
+  { id: "position", label: position.sectionLabel },
+  { id: "evidence", label: evidence.sectionLabel },
+  { id: "decisions", label: decisions.sectionLabel },
+  { id: "signal", label: signal.sectionLabel },
+  { id: "writing", label: writing.sectionLabel },
+  { id: "lab", label: lab.sectionLabel },
+  { id: "contact", label: contact.sectionLabel },
+];
 
 /* Shared page frame — a 12-col grid site with visible outer rules,
    mono-labeled section breaks, no rounded corners, no card chrome. */
@@ -36,7 +50,7 @@ function Hero() {
     <section id="top" className="scroll-mt-12">
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 scroll-mt-12 grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12 lg:items-start pt-16 pb-20 lg:pt-24 lg:pb-28 [@media(max-height:900px)]:lg:pt-14 [@media(max-height:900px)]:lg:pb-16">
         <div className="@container min-w-0 flex flex-col gap-10 [@media(max-height:900px)]:gap-6">
-          <div className="section-label section-grain">00 / Hero — spec sheet v2</div>
+          <div className="section-label section-grain">{hero.sectionLabel} — spec sheet v2</div>
           <h1 className="font-display leading-[0.95] text-ink text-[clamp(3.5rem,12cqi,10rem)]">
             {hero.headline}
           </h1>
@@ -449,6 +463,7 @@ function Contact() {
 function HomePage() {
   return (
     <PageShell>
+      <SectionRail sections={RAIL_SECTIONS} />
       <Hero />
       <Position />
       <Evidence />
