@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { CONTENT } from "@/lib/content";
+import { CONTENT, caseStudyAnchor } from "@/lib/content";
 import { PageShell } from "@/components/PageShell";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { Annotation } from "@/components/Annotation";
@@ -132,7 +132,10 @@ function CaseStudy({
   }, [pulse, cs.title]);
 
   return (
-    <article className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20">
+    <article
+      id={caseStudyAnchor(cs.title)}
+      className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20 scroll-mt-12"
+    >
       <aside className="col-span-12 lg:col-span-3 min-w-0 space-y-5 mb-8 lg:mb-0">
         {cs.mark && MARKS[cs.mark as MarkKey]
           ? (() => {

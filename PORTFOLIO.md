@@ -87,6 +87,33 @@ label is "How I Decide" — external links and prior conversation reference
 
 Blog lives at `/blog` and `/blog/:slug`, MDX-backed via `src/lib/posts.ts`.
 
+Each case study's `<article>` carries an anchor from `caseStudyAnchor()` in
+`content.ts`: `#case-medx`, `#case-revixir`, `#case-supplytech`.
+
+### Command menu (⌘K)
+
+An extra way in, not a replacement for the nav. `⌘K` / `Ctrl+K` toggles it
+on every page; `/` opens it when focus isn't in a text field. On desktop a
+`[ ⌘K ]` hint (`[ CTRL K ]` off Apple platforms) sits after the role line in
+the top bar; mobile has no trigger, since the `[ menu ]` sheet already lists
+every destination.
+
+- Built from scratch in `src/components/CommandMenu.tsx` (hotkey and label
+  hooks in `src/lib/command-menu.ts`). No palette library.
+- Every entry is derived from `CONTENT`, never retyped: Sections (nav items
+  plus Lab, in the order above; Signal stays out, matching the nav), Case
+  studies, Writing posts, Lab items (external), and Actions (copy email, open
+  each `contact.social` profile).
+- Filter: substring on the label first, then hidden keywords (slug, decision
+  surface, thesis, Lab meta), then a tight in-order fuzzy match. With a query,
+  the best-matching group moves to the top.
+- Combobox + listbox pattern: `aria-activedescendant`, arrow keys and Enter,
+  Esc closes, focus trapped and returned to the trigger, body scroll locked.
+- Same spec-sheet chrome as the rest of the site: one ink rule border, mono
+  group labels, no radius, no shadow, no transitions. The caret is a static
+  accent block, so nothing animates while idle.
+- No `//` annotation inside it: it's UI chrome (§2).
+
 ---
 
 ## §4 — Annotation motif (detail)
@@ -343,7 +370,8 @@ No screenshots, no cards, no status badges beyond the `state` value.
 The layout must support N items but ships with only the ones that
 genuinely exist — no placeholders.
 
-Not in the top nav. Reached by scroll only, same treatment as Signal.
+Not in the top nav. Reached by scroll, or from the command menu (§3), which
+lists Lab as a section and each Lab item as an external link.
 
 ---
 
