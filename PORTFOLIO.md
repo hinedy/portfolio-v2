@@ -215,6 +215,21 @@ Also locked:
   `// rendered, not photographed`.
 - Motion: subtle only. No parallax, no auto-playing video, no scroll-jacking.
   The portrait may animate on mount; nothing else in the hero should.
+- Companion plate: a 3:1 dithered strip directly under the portrait, the
+  same width, in a `border-rule` / `bg-paper` frame, captioned like a
+  spec-sheet figure (`hero.plateCaption`, "Fig. 02 — Calibration chart,
+  2-tone Bayer 4×4"). It is a figure caption, not the annotation motif.
+  Rendered by `src/components/HeroPlate.tsx` through `DitherReveal`: two
+  tones, `--ink` on `--paper`, so it follows `.dark`. It is still on mount
+  and at idle. The cursor brings the ripple and the colour flashlight, and
+  under reduced motion hover swaps to full colour with no wave. Without
+  WebGL the plate is not rendered.
+- Plate source: `src/lib/hero-plate.ts`, the one place the picture comes
+  from. `HERO_PLATE_SOURCE = null` draws an abstract calibration chart on
+  a canvas: a graded disc, an off-axis slab, colour bars and a grey wedge
+  on a gridded sheet. Set it to a same-origin path in `/public` to use a
+  real image instead (wide images suit the 3:1 crop). Never client
+  screenshots.
 - Typography: headline in `Big Shoulders Display`, body in `Inter`,
   annotations in `Space Mono`. This trio is the entire type system.
 
