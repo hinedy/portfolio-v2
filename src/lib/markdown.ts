@@ -1,5 +1,6 @@
 import { CONTENT } from "./content";
 import { listPosts, getPost } from "./posts";
+import { getPostLinks } from "./related";
 
 // Machine-readable markdown variants of the site, served when a request
 // sends `Accept: text/markdown` (see server.ts). Content is serialized
@@ -159,9 +160,24 @@ export async function renderMarkdownRoute(
         `Published ${post.publishedAt} by Ahmed Hinedy.`,
         "",
         post.body.trim(),
+        ...relatedMarkdown(post.slug),
       ].join("\n"),
     };
   }
   // ponytail: exact-match routing only; add per-section routes if agents ask
   return { status: 404, body: notFoundMarkdown(pathname) };
+}
+
+// Same two rows the post page ends with (PORTFOLIO.md §6, 05 / WRITING).
+function relatedMarkdown(slug: string): string[] {
+  const { related, next } = getPostLinks(slug);
+  const out: string[] = [];
+  if (related) {
+    const kind = related.kind === "case" ? "Case study" : "Lab";
+    out.push(
+      `- Related work: [${related.title}](${SITE}${related.href}) (${kind}). ${related.why}`,
+    );
+  }
+  if (next) out.push(`- Next post: [${next.title}](${SITE}/blog/${next.slug})`);
+  return out.length ? ["", "---", "", ...out] : [];
 }

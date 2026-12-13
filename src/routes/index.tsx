@@ -5,6 +5,7 @@ import { PageShell } from "@/components/PageShell";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { Annotation } from "@/components/Annotation";
 import { MARKS, type MarkKey } from "@/components/marks";
+import { itemAnchorId } from "@/lib/related";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -132,7 +133,10 @@ function CaseStudy({
   }, [pulse, cs.title]);
 
   return (
-    <article className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20">
+    <article
+      id={itemAnchorId("case", cs.title)}
+      className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20 scroll-mt-12"
+    >
       <aside className="col-span-12 lg:col-span-3 min-w-0 space-y-5 mb-8 lg:mb-0">
         {cs.mark && MARKS[cs.mark as MarkKey]
           ? (() => {
@@ -435,7 +439,8 @@ function Lab() {
         {lab.items.map((item) => (
           <li
             key={item.title}
-            className="grid grid-cols-12 gap-x-6 border-b border-rule py-8 md:py-10 items-baseline"
+            id={itemAnchorId("lab", item.title)}
+            className="grid grid-cols-12 gap-x-6 border-b border-rule py-8 md:py-10 items-baseline scroll-mt-12"
           >
             <div className="col-span-12 md:col-span-3 mb-3 md:mb-0">
               <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

@@ -4,6 +4,7 @@ import { BlogShell } from "@/components/BlogShell";
 import { BlogPostSkeleton } from "@/components/skeletons";
 import { getPost } from "@/lib/posts";
 import { highlightCode } from "@/lib/highlight";
+import { getPostLinks, type PostLinks } from "@/lib/related";
 
 const marked = new Marked({ gfm: true, breaks: false, async: true });
 marked.use({
@@ -28,7 +29,7 @@ export const Route = createFileRoute("/blog/$slug")({
     const post = getPost(params.slug);
     if (!post) throw notFound();
     const html = (await marked.parse(post.body)) as string;
-    return { post, html };
+    return { post, html, links: getPostLinks(post.slug) };
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
@@ -113,7 +114,7 @@ function formatDate(iso: string) {
 }
 
 function BlogPost() {
-  const { post, html } = Route.useLoaderData();
+  const { post, html, links } = Route.useLoaderData();
   return (
     <BlogShell>
       <article className="mx-auto max-w-[1440px] px-6 md:px-10">
@@ -140,6 +141,8 @@ function BlogPost() {
           />
         </div>
 
+        <RelatedTable links={links} />
+
         <div className="border-t border-rule py-10">
           <Link
             to="/blog"
@@ -150,5 +153,54 @@ function BlogPost() {
         </div>
       </article>
     </BlogShell>
+  );
+}
+
+/* Ruled two-row spec table that closes each post — PORTFOLIO.md §6, 05 / WRITING.
+   Row labels sit in the same 3/12 column as the header metadata above. */
+function RelatedTable({ links }: { links: PostLinks }) {
+  const { related, next } = links;
+  if (!related && !next) return null;
+  const label =
+    "w-[7.5rem] md:w-1/4 py-6 md:py-8 pr-4 md:pr-6 text-left align-baseline font-mono text-[11px] font-normal uppercase tracking-widest text-muted-foreground";
+  const title =
+    "font-display text-2xl md:text-3xl leading-[1.05] text-ink group-hover:text-accent transition-colors";
+  return (
+    <table className="w-full border-collapse">
+      <caption className="sr-only">Related to this post</caption>
+      <tbody>
+        {related && (
+          <tr className="border-t border-rule">
+            <th scope="row" className={label}>
+              Related work
+            </th>
+            <td className="py-6 md:py-8 align-baseline">
+              <Link to="/" hash={related.anchor} className="group inline-block">
+                <span className="block font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  {related.kind === "case" ? "Case study" : "Lab"}
+                </span>
+                <span className={`mt-1 block ${title}`}>{related.title} →</span>
+              </Link>
+              <p className="mt-3 max-w-2xl text-base text-ink/80 text-pretty">{related.why}</p>
+            </td>
+          </tr>
+        )}
+        {next && (
+          <tr className="border-t border-rule">
+            <th scope="row" className={label}>
+              Next post
+            </th>
+            <td className="py-6 md:py-8 align-baseline">
+              <Link to="/blog/$slug" params={{ slug: next.slug }} className="group inline-block">
+                <span className="block font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                  <time dateTime={next.publishedAt}>{formatDate(next.publishedAt)}</time>
+                </span>
+                <span className={`mt-1 block ${title}`}>{next.title} →</span>
+              </Link>
+            </td>
+          </tr>
+        )}
+      </tbody>
+    </table>
   );
 }
