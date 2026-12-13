@@ -345,6 +345,31 @@ portrait) for stacked layouts.
 
 ---
 
+## §11b — Hero index
+
+A compact table of contents closes the hero: a `nav` (accessible name
+`hero.indexLabel`, "Index") spanning both hero columns under a `border-rule`
+top rule. It has three groups, each headed by its section label:
+
+| Group          | Rows                     | Link target                          | Right tag        |
+| -------------- | ------------------------ | ------------------------------------ | ---------------- |
+| `02 / EVIDENCE` | `evidence.caseStudies`  | `#case-{slug(title)}` on `/`         | `category`       |
+| `05 / WRITING`  | `writing.posts`         | `/blog/{slug}`                       | date, `YYYY.MM.DD` |
+| `06 / LAB`      | `lab.items`             | `#lab-{slug(title)}` on `/`          | `state` meta value |
+
+- Each row is a number from the section prefix (`02.1`, `05.3`, …), the
+  title, a dotted leader and a right-aligned mono tag. Real links, visible
+  focus ring, accent colour on hover. No other motion.
+- Three columns from `lg` up (titles truncate there), stacked below `lg`.
+  It must keep the hero holding the fold at 1440×900 and 1280×800.
+- Every string comes from `content.ts`. The only new copy is
+  `hero.indexLabel`. Case-study `article`s and Lab `li`s carry the matching
+  stable ids (`case-medx`, `lab-…`), shared with the index through one
+  helper in `src/routes/index.tsx`.
+- Lab rows stay on the site (on-page anchor), not the item's external URL.
+
+---
+
 ## §12 — Decisions table (03 / HOW I DECIDE)
 
 The most opinionated section on the site. Everything here is load-bearing.
