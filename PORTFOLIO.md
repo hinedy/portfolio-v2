@@ -87,6 +87,11 @@ label is "How I Decide" — external links and prior conversation reference
 
 Blog lives at `/blog` and `/blog/:slug`, MDX-backed via `src/lib/posts.ts`.
 
+Each case study has its own page at `/work/:slug` (`src/routes/work.$slug.tsx`),
+keyed by the case study's `slug` in `content.ts`: `/work/medx`,
+`/work/revixir`, `/work/supplytech`. There is no `/work` index; the Evidence
+section on `/` is the index. Case pages are not in the nav.
+
 ---
 
 ## §4 — Annotation motif (detail)
@@ -125,11 +130,28 @@ the same six-part structure:
    `detail` paragraph explaining the choice made and what was traded.
 6. `whatIdDoDifferently` — one paragraph, honest and specific.
 
-Plus metadata: `title`, `category` ("Production" | "Discontinued" | "MVP"),
-`url`, `image`, `owned` (role), `decisionSurface` (tech list), `thesis`
-(one-line claim the case study substantiates).
+Plus metadata: `title`, `slug` (URL segment for `/work/:slug`), `category`
+("Production" | "Discontinued" | "MVP"), `url`, `image`, `owned` (role),
+`decisionSurface` (tech list), `thesis` (one-line claim the case study
+substantiates).
 
-Three case studies, in this order: MedX, Revixir, SupplyTech.
+Three case studies, in this order: MedX, Revixir, SupplyTech. Order sets the
+`Case NN` number on both the home card and the case page.
+
+#### Home card vs. case page
+
+- **Home (`#evidence`)** renders a short card per case study
+  (`CaseStudyCard` in `src/components/CaseStudy.tsx`): mark, `Case NN /
+  Category`, title, `owned`, `decision surface`, the `thesis`, and a
+  `read the case →` link to `/work/:slug`. No external `url` on the card.
+- **Case page (`/work/:slug`)** renders the full six-part write-up
+  (`CaseStudyFull`, same file) in the same spec-sheet layout, with the title
+  as the page `<h1>`, the external `url`, a back link to `/#evidence`, and
+  a link to the next case study (wrapping from the last to the first). Its
+  own `<title>` (`{title} — {meta.name}`), description (`thesis`), og/twitter
+  tags and canonical are derived from `content.ts`.
+- The "What We Changed" block carries `id="what-we-changed"` — the target
+  of the Decisions cross-reference (§12).
 
 #### Case-study mark (optional)
 
@@ -311,7 +333,11 @@ consulting-speak.
 - Rows with `evidenceRefs.length > 0` render as `<button>`, hover with
   `bg-paper`, and reveal an annotation callout
   `// evidence: {evidenceRefs.join(", ")}`.
-- Clicking scrolls to and highlights the relevant Evidence case study.
+- Clicking navigates to the first referenced case study's page at
+  `/work/{slug}#what-we-changed` (titles resolve to slugs via
+  `src/lib/case-studies.ts`). On arrival that block is centered and
+  briefly highlighted. Rows with more than one ref still go to the first;
+  the callout lists all of them.
 - Rows with `evidenceRefs: []` render as `<div>` — no hover, no callout,
   standard weight. Do NOT add placeholder or fake references to
   "activate" a row visually.
@@ -387,6 +413,8 @@ Requests sending `Accept: text/markdown` are answered by
 - `/` → full portfolio serialized from `CONTENT`.
 - `/blog` → essay index.
 - `/blog/{slug}` → post title/date + raw MDX body.
+- `/work/{slug}` → that case study in full (same serializer as `/`).
+  `/` keeps every case study in full and adds each one's page URL.
 - Anything else → real 404 with a markdown body listing available pages.
 - `/api/*` is excluded from negotiation.
 
@@ -398,5 +426,13 @@ per §14.
 
 Root head ships `Person` + `WebSite` blocks derived from `content.ts`
 (`name`, `description`, `sameAs` from `contact.social`, `knowsAbout`).
-Blog posts ship `Article`. Fields must stay derived from `content.ts`, not
-hardcoded duplicates.
+Blog posts ship `Article`. Case pages (`/work/{slug}`) ship `Article` too
+(headline from `title` + `thesis`, description from `context`, keywords from
+`decisionSurface`, author from `meta`). Fields must stay derived from
+`content.ts`, not hardcoded duplicates.
+
+### Sitemap
+
+`scripts/generate-sitemap.mjs` (runs before `vite build`) lists `/`, `/blog`,
+every `/blog/{slug}`, and every `/work/{slug}`. Case slugs are read from the
+`evidence.caseStudies` block of `content.ts`.

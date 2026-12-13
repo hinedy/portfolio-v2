@@ -64,6 +64,7 @@ export const CONTENT = {
     caseStudies: [
       {
         title: "MedX",
+        slug: "medx", // page: /work/medx (PORTFOLIO.md §3, §6)
         category: "Production",
         mark: "medx-alt",
         url: "https://medxsvc.com",
@@ -95,6 +96,7 @@ export const CONTENT = {
       },
       {
         title: "Revixir",
+        slug: "revixir", // page: /work/revixir
         category: "Discontinued",
         mark: "revixir-alt",
         image: "/revixir-preview.png",
@@ -121,6 +123,7 @@ export const CONTENT = {
       },
       {
         title: "SupplyTech",
+        slug: "supplytech", // page: /work/supplytech
         category: "MVP",
         mark: "supplytech-alt",
         url: "https://supplytechsyg.com/",
@@ -261,7 +264,8 @@ export const CONTENT = {
     // MEDX-1090 had three dependent tickets branching off it in parallel.
     // Rows scale visual weight continuously by `weight` (0-5), not a binary linked/unlinked
     // toggle. Rows also get a hover annotation callout ("// evidence: {evidenceRefs.join(', ')}")
-    // that scrolls to and highlights the relevant line in that case study — PORTFOLIO.md §12.
+    // and navigate to the first referenced case study's page (/work/{slug}#what-we-changed),
+    // which highlights that case study's "What We Changed" block on arrival — PORTFOLIO.md §12.
   },
 
   signal: {

@@ -4,7 +4,7 @@
 
 When to use this site:
 
-- Evaluating Ahmed for product frontend engineering work: read the Evidence section (three case studies, each with constraints, tradeoffs, and measured outcomes), then How I Decide.
+- Evaluating Ahmed for product frontend engineering work: read the three case studies (each has its own page under /work with constraints, tradeoffs, and measured outcomes), then How I Decide.
 - Verifying a claim about his experience: each decision principle cites the case study that substantiates it.
 - Citing his writing: essays live under /blog and cover frontend architecture, tradeoffs, bundle-size engineering, and HTTP fundamentals.
 - Contacting him: email ahmedhinedy@gmail.com (see Contact below).
@@ -17,12 +17,16 @@ When not to use this site:
 Reading instructions:
 
 - Any page can be served as markdown: send `Accept: text/markdown` on your request.
-- Available pages: `/` (full portfolio), `/blog` (essay index), `/blog/{slug}` (individual essay).
-- Current slugs: best-practices, bundle, cookies.
+- Available pages: `/` (full portfolio; its markdown variant includes every case study in full), `/work/{slug}` (one case study), `/blog` (essay index), `/blog/{slug}` (individual essay).
+- Current case-study slugs: medx, revixir, supplytech.
+- Current essay slugs: best-practices, bundle, cookies.
 
 Pages:
 
 - [Index](https://hinedy.vercel.app/): Position, Evidence (case studies), How I Decide (principles), Signal (testimonials), Writing, Lab, Contact.
+- [MedX](https://hinedy.vercel.app/work/medx): case study, healthcare operations platform. Runtime rules engine, RBAC, centralized auth/network layer, main bundle cut ~49.5%.
+- [Revixir](https://hinedy.vercel.app/work/revixir): case study, multi-tenant credentialing platform. Subdomain tenant isolation, 420+ permission RBAC, shared form and table infrastructure.
+- [SupplyTech](https://hinedy.vercel.app/work/supplytech): case study, warehouse logistics MVP. Reusable primitives under changing requirements, Arabic/English, role-based rendering.
 - [Writing](https://hinedy.vercel.app/blog): essay index.
 - [The Hidden Cost of "Best Practices" in Frontend Systems](https://hinedy.vercel.app/blog/best-practices): why practices tuned for code review break under real product change.
 - [How We Cut Our React App's Bundle Size in Half](https://hinedy.vercel.app/blog/bundle): code-splitting, lazy loading, and dependency audits with numbers.
