@@ -87,6 +87,11 @@ label is "How I Decide" — external links and prior conversation reference
 
 Blog lives at `/blog` and `/blog/:slug`, MDX-backed via `src/lib/posts.ts`.
 
+Each case study has its own page at `/work/:slug` (`src/routes/work.$slug.tsx`),
+keyed by the case study's `slug` in `content.ts`: `/work/medx`,
+`/work/revixir`, `/work/supplytech`. There is no `/work` index; the Evidence
+section on `/` is the index. Case pages are not in the nav.
+
 ---
 
 ## §4 — Annotation motif (detail)
@@ -125,11 +130,28 @@ the same six-part structure:
    `detail` paragraph explaining the choice made and what was traded.
 6. `whatIdDoDifferently` — one paragraph, honest and specific.
 
-Plus metadata: `title`, `category` ("Production" | "Discontinued" | "MVP"),
-`url`, `image`, `owned` (role), `decisionSurface` (tech list), `thesis`
-(one-line claim the case study substantiates).
+Plus metadata: `title`, `slug` (URL segment for `/work/:slug`), `category`
+("Production" | "Discontinued" | "MVP"), `url`, `image`, `owned` (role),
+`decisionSurface` (tech list), `thesis` (one-line claim the case study
+substantiates).
 
-Three case studies, in this order: MedX, Revixir, SupplyTech.
+Three case studies, in this order: MedX, Revixir, SupplyTech. Order sets the
+`Case NN` number on both the home card and the case page.
+
+#### Home card vs. case page
+
+- **Home (`#evidence`)** renders a short card per case study
+  (`CaseStudyCard` in `src/components/CaseStudy.tsx`): mark, `Case NN /
+  Category`, title, `owned`, `decision surface`, the cover (two-tone), the `thesis`, and a
+  `read the case →` link to `/work/:slug`. No external `url` on the card.
+- **Case page (`/work/:slug`)** renders the full six-part write-up
+  (`CaseStudyFull`, same file) in the same spec-sheet layout, with the cover in full colour, the title
+  as the page `<h1>`, the external `url`, a back link to `/#evidence`, and
+  a link to the next case study (wrapping from the last to the first). Its
+  own `<title>` (`{title} — {meta.name}`), description (`thesis`), og/twitter
+  tags and canonical are derived from `content.ts`.
+- The "What We Changed" block carries `id="what-we-changed"` — the target
+  of the Decisions cross-reference (§12).
 
 #### Case-study mark (optional)
 
@@ -150,6 +172,38 @@ as an inline monochrome SVG at the top of the left aside (above the
   - **SupplyTech** — a row of 4–5 shapes joined by arrows, one node
     visibly constricted to signal a bottleneck.
 - If `mark` is omitted, render nothing — no placeholder box.
+
+#### Case-study cover (optional)
+
+Each case study may set `cover: { field, bloom, ink, signal }` in
+`content.ts`. It renders as a full-width plate at the top of the right
+column, above the `thesis`, on both the home card and the case page
+(`CaseFigure` in `src/components/CaseStudy.tsx`): 16:9 on mobile, 12:5 from
+`md` up, with a 1px `border-rule` frame and a mono caption row below it,
+`Fig. NN / {title}`. Rules:
+
+- **Home card (`#evidence`):** two-tone, colour under the cursor. The
+  caption has a `hover for colour` hint on the right, shown on
+  hover-capable devices only.
+- **Case page (`/work/:slug`):** full colour on open (`revealed`), no hover
+  ripple, no hint. Opening the case is what reveals the colour.
+
+- The source is painted in code on a canvas (`src/components/CaseCover.tsx`).
+  It is the case study's mark geometry, ported 1:1 from
+  `src/components/marks/`, on a per-client colour field: a light-to-mid
+  gradient (`field`), one soft `bloom`, a hairline spec grid, the mark body
+  in a deep `ink` and its one highlighted element in `signal`. It is never
+  a screenshot and never shows client data.
+- It renders through `DitherReveal`: a two-tone Bayer 4×4 dither in
+  `--ink` on `--paper`, so it follows `.dark`. The field stays light and
+  the mark stays deep, so luminance carries the dithered state and hue only
+  shows under the cursor.
+- On the home card it is still until the pointer arrives. Hover gives the
+  ripple and colour flashlight. Reduced motion keeps the still frame and swaps to full colour
+  on hover with no wave.
+- Client-only: SSR and the first client render get an empty `bg-paper`
+  plate of the same size, so nothing shifts on hydrate.
+- If `cover` (or `mark`) is omitted, render nothing — no placeholder plate.
 
 ### 03 / HOW I DECIDE
 
@@ -311,7 +365,11 @@ consulting-speak.
 - Rows with `evidenceRefs.length > 0` render as `<button>`, hover with
   `bg-paper`, and reveal an annotation callout
   `// evidence: {evidenceRefs.join(", ")}`.
-- Clicking scrolls to and highlights the relevant Evidence case study.
+- Clicking navigates to the first referenced case study's page at
+  `/work/{slug}#what-we-changed` (titles resolve to slugs via
+  `src/lib/case-studies.ts`). On arrival that block is centered and
+  briefly highlighted. Rows with more than one ref still go to the first;
+  the callout lists all of them.
 - Rows with `evidenceRefs: []` render as `<div>` — no hover, no callout,
   standard weight. Do NOT add placeholder or fake references to
   "activate" a row visually.
@@ -387,6 +445,8 @@ Requests sending `Accept: text/markdown` are answered by
 - `/` → full portfolio serialized from `CONTENT`.
 - `/blog` → essay index.
 - `/blog/{slug}` → post title/date + raw MDX body.
+- `/work/{slug}` → that case study in full (same serializer as `/`).
+  `/` keeps every case study in full and adds each one's page URL.
 - Anything else → real 404 with a markdown body listing available pages.
 - `/api/*` is excluded from negotiation.
 
@@ -398,5 +458,13 @@ per §14.
 
 Root head ships `Person` + `WebSite` blocks derived from `content.ts`
 (`name`, `description`, `sameAs` from `contact.social`, `knowsAbout`).
-Blog posts ship `Article`. Fields must stay derived from `content.ts`, not
-hardcoded duplicates.
+Blog posts ship `Article`. Case pages (`/work/{slug}`) ship `Article` too
+(headline from `title` + `thesis`, description from `context`, keywords from
+`decisionSurface`, author from `meta`). Fields must stay derived from
+`content.ts`, not hardcoded duplicates.
+
+### Sitemap
+
+`scripts/generate-sitemap.mjs` (runs before `vite build`) lists `/`, `/blog`,
+every `/blog/{slug}`, and every `/work/{slug}`. Case slugs are read from the
+`evidence.caseStudies` block of `content.ts`.

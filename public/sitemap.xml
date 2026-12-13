@@ -11,6 +11,21 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://hinedy.vercel.app/work/medx</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hinedy.vercel.app/work/revixir</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://hinedy.vercel.app/work/supplytech</loc>
+    <priority>0.9</priority>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://hinedy.vercel.app/blog/best-practices</loc>
     <priority>0.8</priority>
     <changefreq>monthly</changefreq>
