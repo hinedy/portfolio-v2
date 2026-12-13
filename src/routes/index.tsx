@@ -8,6 +8,7 @@ import { Annotation } from "@/components/Annotation";
 import { CaseStudyCard } from "@/components/CaseStudy";
 import { WHAT_WE_CHANGED_ID, caseSlugForTitle } from "@/lib/case-studies";
 import { SectionRail, type RailSection } from "@/components/SectionRail";
+import { itemAnchorId } from "@/lib/related";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -334,7 +335,8 @@ function Lab() {
         {lab.items.map((item) => (
           <li
             key={item.title}
-            className="grid grid-cols-12 gap-x-6 border-b border-rule py-8 md:py-10 items-baseline"
+            id={itemAnchorId("lab", item.title)}
+            className="grid grid-cols-12 gap-x-6 border-b border-rule py-8 md:py-10 items-baseline scroll-mt-12"
           >
             <div className="col-span-12 md:col-span-3 mb-3 md:mb-0">
               <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">

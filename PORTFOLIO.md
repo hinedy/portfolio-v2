@@ -290,6 +290,26 @@ is a bitten cookie with a trail of crumbs. No client data, no photos.
   and commit the PNGs it writes. The build doesn't run it. Unknown slugs
   fall back to the grid motif.
 
+#### Related block (end of each post)
+
+Every `/blog/:slug` page ends with a ruled two-row table, mono row
+labels, no card chrome, placed above "← all writing":
+
+- **Related work** — one case study or Lab item. Stored per post in
+  `writing.posts[].related` as `{ kind: "case" | "lab", ref, why }`.
+  `ref` is the item's `title` (same convention as `evidenceRefs`); `why`
+  is one line in Ahmed's voice. Only claim a connection that both the
+  post and the case/Lab text support. An unknown `ref` throws.
+- **Next post** — derived, not stored: the next post in publish order
+  (oldest → newest), the newest wrapping back to the oldest.
+
+Links target home-page anchors: case studies are `#case-{slug}` (e.g.
+`#case-medx`) on their `<article>`, Lab items are `#lab-{slug}` (e.g.
+`#lab-codebase-guardrails`) on their row. Slugs come from
+`itemAnchorId()` in `src/lib/related.ts`; don't rename a title without
+expecting its anchor to change. If case studies get their own pages,
+retarget Related work there.
+
 ### 06 / LAB
 
 Framing question: "What are you exploring now?" See §13.
@@ -553,7 +573,8 @@ Requests sending `Accept: text/markdown` are answered by
 
 - `/` → full portfolio serialized from `CONTENT`.
 - `/blog` → essay index.
-- `/blog/{slug}` → post title/date + raw MDX body.
+- `/blog/{slug}` → post title/date + raw MDX body, then the Related
+  work and Next post lines (§6, 05 / WRITING).
 - `/work/{slug}` → that case study in full (same serializer as `/`).
   `/` keeps every case study in full and adds each one's page URL.
 - Anything else → real 404 with a markdown body listing available pages.
