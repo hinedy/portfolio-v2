@@ -298,12 +298,21 @@ export const CONTENT = {
     sectionLabel: "05 / WRITING",
     question: "Can you articulate your reasoning?",
     note: "Content unchanged — restyle presentation only to match the spec-sheet system (PORTFOLIO.md §6).",
+    // `related` closes each post with one case study or Lab item (PORTFOLIO.md \u00a76, 05 / WRITING).
+    // `ref` is that item's `title`, same convention as decisions.evidenceRefs. `why` is one
+    // line in Ahmed's voice: only claim what both the post and the case/Lab text support.
+    // The "Next post" row is derived from publishedAt order, not stored here.
     posts: [
       {
         slug: "best-practices",
         title: "The Hidden Cost of \u201cBest Practices\u201d in Frontend Systems",
         publishedAt: "2026-01-27",
         summary: "Why practices tuned for code review often break under real product change",
+        related: {
+          kind: "lab",
+          ref: "codebase-guardrails",
+          why: "Same habit, different target. The post says keep renegotiating your practices; this skill goes looking for the decision that keeps letting a bug back in.",
+        },
       },
       {
         slug: "bundle",
@@ -311,6 +320,11 @@ export const CONTENT = {
         publishedAt: "2025-02-20",
         summary:
           "How we cut a React app's bundle from 1.54MB gzipped roughly in half: code-splitting, lazy loading, and dependency audits that actually moved the needle.",
+        related: {
+          kind: "case",
+          ref: "MedX",
+          why: "This is the MedX work. Same 49.5% cut, same react-pdf and xlsx pulled off the main bundle.",
+        },
       },
       {
         slug: "cookies",
@@ -318,6 +332,11 @@ export const CONTENT = {
         publishedAt: "2024-09-08",
         summary:
           "A practical guide to HTTP cookies: how Set-Cookie and Cookie headers work, the security attributes that matter, and when to reach for localStorage instead.",
+        related: {
+          kind: "case",
+          ref: "Revixir",
+          why: "The post is the browser half of auth. Revixir is where I built the other half: JWT rotation and impersonation sessions in Next.js middleware.",
+        },
       },
     ],
   },
