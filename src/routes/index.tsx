@@ -5,6 +5,7 @@ import { PageShell } from "@/components/PageShell";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { Annotation } from "@/components/Annotation";
 import { MARKS, type MarkKey } from "@/components/marks";
+import { CaseCover } from "@/components/CaseCover";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
@@ -172,6 +173,21 @@ function CaseStudy({
       </aside>
 
       <div className="col-span-12 lg:col-span-9 min-w-0 space-y-10">
+        {"cover" in cs && cs.cover && cs.mark in MARKS && (
+          <figure className="min-w-0">
+            <CaseCover
+              mark={cs.mark as MarkKey}
+              cover={cs.cover}
+              className="aspect-[16/9] md:aspect-[12/5] w-full border border-rule"
+            />
+            <figcaption className="mt-3 flex justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+              <span>
+                Fig. {num} / {cs.title}
+              </span>
+              <span className="hidden [@media(hover:hover)]:inline">hover for colour</span>
+            </figcaption>
+          </figure>
+        )}
         <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] text-ink break-words hyphens-auto text-pretty">
           {cs.thesis}
         </p>
