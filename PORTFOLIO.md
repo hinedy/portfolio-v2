@@ -151,6 +151,32 @@ as an inline monochrome SVG at the top of the left aside (above the
     visibly constricted to signal a bottleneck.
 - If `mark` is omitted, render nothing — no placeholder box.
 
+#### Case-study cover (optional)
+
+Each case study may set `cover: { field, bloom, ink, signal }` in
+`content.ts`. It renders as a full-width plate at the top of the right
+column, above the `thesis`: 16:9 on mobile, 12:5 from `md` up, with a 1px
+`border-rule` frame and a mono caption row below it, `Fig. NN / {title}`.
+The caption has a `hover for colour` hint on the right, shown on hover-capable
+devices only. Rules:
+
+- The source is painted in code on a canvas (`src/components/CaseCover.tsx`).
+  It is the case study's mark geometry, ported 1:1 from
+  `src/components/marks/`, on a per-client colour field: a light-to-mid
+  gradient (`field`), one soft `bloom`, a hairline spec grid, the mark body
+  in a deep `ink` and its one highlighted element in `signal`. It is never
+  a screenshot and never shows client data.
+- It renders through `DitherReveal`: a two-tone Bayer 4×4 dither in
+  `--ink` on `--paper`, so it follows `.dark`. The field stays light and
+  the mark stays deep, so luminance carries the dithered state and hue only
+  shows under the cursor.
+- Still until the pointer arrives. Hover gives the ripple and colour
+  flashlight. Reduced motion keeps the still frame and swaps to full colour
+  on hover with no wave.
+- Client-only: SSR and the first client render get an empty `bg-paper`
+  plate of the same size, so nothing shifts on hydrate.
+- If `cover` (or `mark`) is omitted, render nothing — no placeholder plate.
+
 ### 03 / HOW I DECIDE
 
 See §12 for the full spec — table layout is load-bearing here.
