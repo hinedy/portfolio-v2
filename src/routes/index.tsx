@@ -12,6 +12,25 @@ export const Route = createFileRoute("/")({
 
 const { hero, position, evidence, decisions, signal, writing, lab, contact, microcopy } = CONTENT;
 
+/* Stable on-page anchors, shared by the sections that own them and the hero
+   index that links to them (PORTFOLIO.md §3, §11b). */
+const slug = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const caseStudyId = (title: string) => `case-${slug(title)}`;
+const labItemId = (title: string) => `lab-${slug(title)}`;
+
+/* "2026-01-27" -> "2026.01.27", the format the Writing list uses. */
+function formatPostDate(publishedAt: string) {
+  const date = new Date(publishedAt);
+  const y = date.getUTCFullYear();
+  const m = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(date.getUTCDate()).padStart(2, "0");
+  return `${y}.${m}.${d}`;
+}
+
 /* Shared page frame — a 12-col grid site with visible outer rules,
    mono-labeled section breaks, no rounded corners, no card chrome. */
 
@@ -32,7 +51,7 @@ function Hero() {
   const [portraitDone, setPortraitDone] = useState(false);
   return (
     <section id="top" className="scroll-mt-12">
-      <div className="mx-auto max-w-[1440px] px-6 md:px-10 scroll-mt-12 grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12 lg:items-start pt-16 pb-20 lg:pt-24 lg:pb-28 [@media(max-height:900px)]:lg:pt-14 [@media(max-height:900px)]:lg:pb-16">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-10 scroll-mt-12 grid grid-cols-1 gap-y-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-12 lg:items-start pt-16 pb-20 lg:pt-24 lg:pb-28 [@media(max-height:900px)]:lg:pt-14 [@media(max-height:900px)]:lg:pb-16 [@media(max-height:900px)]:lg:gap-y-8">
         <div className="@container min-w-0 flex flex-col gap-10 [@media(max-height:900px)]:gap-6">
           <div className="section-label">00 / Hero — spec sheet v2</div>
           <h1 className="font-display leading-[0.95] text-ink text-[clamp(3.5rem,12cqi,10rem)]">
@@ -76,8 +95,85 @@ function Hero() {
             </Fragment>
           ))}
         </dl>
+        <HeroIndex />
       </div>
     </section>
+  );
+}
+
+/* Hero index (PORTFOLIO.md §11b): a spec-sheet table of contents for the
+   three lists further down. Every string comes from CONTENT; the group label
+   is the section label and the row number is its prefix ("02" -> "02.1"). */
+type IndexRow = { href: string; title: string; tag: string };
+
+const sectionNumber = (sectionLabel: string) => sectionLabel.split(" / ")[0];
+
+const INDEX_GROUPS: { label: string; rows: IndexRow[] }[] = [
+  {
+    label: evidence.sectionLabel,
+    rows: evidence.caseStudies.map((cs) => ({
+      href: `#${caseStudyId(cs.title)}`,
+      title: cs.title,
+      tag: cs.category,
+    })),
+  },
+  {
+    label: writing.sectionLabel,
+    rows: writing.posts.map((p) => ({
+      href: `/blog/${p.slug}`,
+      title: p.title,
+      tag: formatPostDate(p.publishedAt),
+    })),
+  },
+  {
+    label: lab.sectionLabel,
+    rows: lab.items.map((item) => ({
+      href: `#${labItemId(item.title)}`,
+      title: item.title,
+      tag: item.meta.find((m) => m.label === "state")?.value ?? "",
+    })),
+  },
+];
+
+function HeroIndex() {
+  return (
+    <nav
+      aria-label={hero.indexLabel}
+      className="lg:col-span-2 grid grid-cols-1 gap-y-8 gap-x-8 border-t border-rule pt-6 lg:grid-cols-[minmax(max-content,0.6fr)_minmax(0,1.6fr)_minmax(max-content,0.9fr)] xl:gap-x-10 [@media(max-height:900px)]:lg:pt-4"
+    >
+      {INDEX_GROUPS.map((group) => {
+        const num = sectionNumber(group.label);
+        return (
+          <div key={group.label} className="min-w-0">
+            <div className="section-label mb-2">{group.label}</div>
+            <ol>
+              {group.rows.map((row, i) => (
+                <li key={row.href}>
+                  <a
+                    href={row.href}
+                    className="group flex items-baseline gap-x-3 py-1 text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
+                      {num}.{i + 1}
+                    </span>
+                    <span className="min-w-0 text-sm leading-snug transition-colors group-hover:text-accent lg:truncate">
+                      {row.title}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="min-w-4 flex-1 border-b border-dotted border-muted-foreground/60"
+                    />
+                    <span className="shrink-0 font-mono text-[11px] uppercase tracking-wider text-muted-foreground transition-colors group-hover:text-accent">
+                      {row.tag}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        );
+      })}
+    </nav>
   );
 }
 
@@ -132,7 +228,10 @@ function CaseStudy({
   }, [pulse, cs.title]);
 
   return (
-    <article className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20">
+    <article
+      id={caseStudyId(cs.title)}
+      className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20 scroll-mt-12"
+    >
       <aside className="col-span-12 lg:col-span-3 min-w-0 space-y-5 mb-8 lg:mb-0">
         {cs.mark && MARKS[cs.mark as MarkKey]
           ? (() => {
@@ -396,10 +495,6 @@ function Writing() {
       <SectionHeader label={writing.sectionLabel} question={writing.question} />
       <ul className="border-t border-rule pb-24 md:pb-32">
         {writing.posts.map((p) => {
-          const date = new Date(p.publishedAt);
-          const y = date.getUTCFullYear();
-          const m = String(date.getUTCMonth() + 1).padStart(2, "0");
-          const d = String(date.getUTCDate()).padStart(2, "0");
           return (
             <li key={p.slug} className="border-b border-rule">
               <a
@@ -407,7 +502,7 @@ function Writing() {
                 className="group grid grid-cols-12 gap-x-6 py-8 md:py-10 items-baseline hover:bg-paper transition-colors -mx-6 md:-mx-10 px-6 md:px-10"
               >
                 <div className="col-span-3 md:col-span-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                  {y}.{m}.{d}
+                  {formatPostDate(p.publishedAt)}
                 </div>
                 <div className="col-span-9 md:col-span-7">
                   <h3 className="font-display text-2xl md:text-4xl text-ink group-hover:text-accent transition-colors leading-[1.05]">
@@ -435,7 +530,8 @@ function Lab() {
         {lab.items.map((item) => (
           <li
             key={item.title}
-            className="grid grid-cols-12 gap-x-6 border-b border-rule py-8 md:py-10 items-baseline"
+            id={labItemId(item.title)}
+            className="grid grid-cols-12 gap-x-6 border-b border-rule py-8 md:py-10 items-baseline scroll-mt-12"
           >
             <div className="col-span-12 md:col-span-3 mb-3 md:mb-0">
               <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
