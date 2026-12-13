@@ -4,6 +4,8 @@ import { BlogShell } from "@/components/BlogShell";
 import { BlogPostSkeleton } from "@/components/skeletons";
 import { getPost } from "@/lib/posts";
 import { highlightCode } from "@/lib/highlight";
+import { PostArt } from "@/components/PostArt";
+import { postOgImage } from "@/lib/post-art";
 
 const marked = new Marked({ gfm: true, breaks: false, async: true });
 marked.use({
@@ -43,14 +45,11 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:description", content: post.summary },
         { property: "og:type", content: "article" },
         { property: "article:published_time", content: post.publishedAt },
-        {
-          property: "og:image",
-          content: `https://hinedy.vercel.app/api/og?title=${encodeURIComponent(post.title)}`,
-        },
-        {
-          name: "twitter:image",
-          content: `https://hinedy.vercel.app/api/og?title=${encodeURIComponent(post.title)}`,
-        },
+        { property: "og:image", content: postOgImage(post.slug) },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
+        { property: "og:image:alt", content: post.title },
+        { name: "twitter:image", content: postOgImage(post.slug) },
         { name: "twitter:title", content: post.title },
         { name: "twitter:description", content: post.summary },
         { property: "og:site_name", content: "Ahmed Hinedy" },
@@ -93,7 +92,9 @@ export const Route = createFileRoute("/blog/$slug")({
       <div className="mx-auto max-w-[1440px] px-6 md:px-10 py-24">
         <div className="section-label mb-6">Error</div>
         <h1 className="font-display text-4xl text-ink">This post didn't render.</h1>
-        <p className="mt-4 font-mono text-xs text-muted-foreground">{error instanceof Error ? error.message : String(error)}</p>
+        <p className="mt-4 font-mono text-xs text-muted-foreground">
+          {error instanceof Error ? error.message : String(error)}
+        </p>
       </div>
     </BlogShell>
   ),
@@ -123,6 +124,7 @@ function BlogPost() {
             <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
               <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
             </div>
+            <PostArt slug={post.slug} className="w-28 md:w-full md:max-w-[280px] mt-4 md:mt-8" />
           </div>
           <div className="col-span-12 md:col-span-9">
             <h1 className="font-display text-[clamp(2.5rem,7vw,6rem)] leading-[0.98] text-ink">
