@@ -1,16 +1,17 @@
-import { Fragment, useEffect, useRef, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { Fragment, useState } from "react";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { CONTENT } from "@/lib/content";
 import { PageShell } from "@/components/PageShell";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { Annotation } from "@/components/Annotation";
-import { MARKS, type MarkKey } from "@/components/marks";
+import { CaseStudyCard } from "@/components/CaseStudy";
+import { WHAT_WE_CHANGED_ID, caseSlugForTitle } from "@/lib/case-studies";
 
 export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const { hero, position, evidence, decisions, signal, writing, lab, contact, microcopy } = CONTENT;
+const { hero, position, evidence, decisions, signal, writing, lab, contact } = CONTENT;
 
 /* Shared page frame — a 12-col grid site with visible outer rules,
    mono-labeled section breaks, no rounded corners, no card chrome. */
@@ -108,153 +109,33 @@ function Position() {
   );
 }
 
-function CaseStudy({
-  cs,
-  index,
-  pulse,
-}: {
-  cs: (typeof evidence.caseStudies)[number];
-  index: number;
-  pulse: { title: string; nonce: number } | null;
-}) {
-  const num = String(index + 1).padStart(2, "0");
-  const whatWeChangedRef = useRef<HTMLDivElement | null>(null);
-  const [flash, setFlash] = useState(false);
-
-  useEffect(() => {
-    if (!pulse || pulse.title !== cs.title) return;
-    const el = whatWeChangedRef.current;
-    if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "center" });
-    setFlash(true);
-    const t = setTimeout(() => setFlash(false), 1800);
-    return () => clearTimeout(t);
-  }, [pulse, cs.title]);
-
-  return (
-    <article className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20">
-      <aside className="col-span-12 lg:col-span-3 min-w-0 space-y-5 mb-8 lg:mb-0">
-        {cs.mark && MARKS[cs.mark as MarkKey]
-          ? (() => {
-              const Mark = MARKS[cs.mark as MarkKey];
-              return <Mark className="h-12 w-12 lg:h-16 lg:w-16 text-ink opacity-70" />;
-            })()
-          : null}
-        <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-          Case {num} / {cs.category}
-        </div>
-        <h3 className="font-display text-6xl md:text-5xl lg:text-6xl xl:text-7xl text-ink break-words hyphens-auto">
-          {cs.title}
-        </h3>
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-          <dt>{microcopy.role}</dt>
-          <dd className="text-ink normal-case tracking-normal break-words min-w-0">{cs.owned}</dd>
-          <dt>{microcopy.tech}</dt>
-          <dd className="text-ink normal-case tracking-normal break-words min-w-0">
-            {cs.decisionSurface.join(", ")}
-          </dd>
-          {"url" in cs && cs.url && (
-            <>
-              <dt>link</dt>
-              <dd className="min-w-0">
-                <a
-                  href={cs.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-accent hover:underline underline-offset-4 normal-case tracking-normal break-all"
-                >
-                  {cs.url.replace(/^https?:\/\//, "")}
-                </a>
-              </dd>
-            </>
-          )}
-        </dl>
-      </aside>
-
-      <div className="col-span-12 lg:col-span-9 min-w-0 space-y-10">
-        <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] text-ink break-words hyphens-auto text-pretty">
-          {cs.thesis}
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
-          <Field label="Context" body={cs.context} />
-          <Field label="The Problem" body={cs.theProblem} />
-          <Field label="Why This Was Difficult" body={cs.whyThisWasDifficult} />
-          <div
-            ref={whatWeChangedRef}
-            className={
-              "min-w-0 -m-2 p-2 transition-colors duration-500 " +
-              (flash ? "bg-accent/15 outline outline-2 outline-accent" : "")
-            }
-          >
-            <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-2">
-              What We Changed
-            </div>
-            <div className="space-y-3">
-              {(
-                (Array.isArray(cs.whatWeChanged)
-                  ? cs.whatWeChanged
-                  : [cs.whatWeChanged]) as readonly string[]
-              ).map((para: string, i: number) => (
-                <p
-                  key={i}
-                  className="text-[15px] md:text-base leading-relaxed text-ink/90 break-words text-pretty max-w-3xl"
-                >
-                  {para}
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="border-l-2 border-accent pl-5 py-1">
-          <Annotation>{cs.tradeoffs.annotation}</Annotation>
-          <p className="mt-3 text-base md:text-lg text-ink/90 max-w-3xl break-words text-pretty">
-            {cs.tradeoffs.detail}
-          </p>
-        </div>
-
-        <Field label="What I'd Do Differently" body={cs.whatIdDoDifferently} />
-      </div>
-    </article>
-  );
-}
-
-function Field({ label, body }: { label: string; body: string | readonly string[] }) {
-  const paragraphs = Array.isArray(body) ? body : [body];
-  return (
-    <div className="min-w-0">
-      <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-2">
-        {label}
-      </div>
-      <div className="space-y-3">
-        {paragraphs.map((para, i) => (
-          <p
-            key={i}
-            className="text-[15px] md:text-base leading-relaxed text-ink/90 break-words text-pretty"
-          >
-            {para}
-          </p>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Evidence({ pulse }: { pulse: { title: string; nonce: number } | null }) {
+function Evidence() {
   return (
     <section id="evidence" className="mx-auto max-w-[1440px] px-6 md:px-10 scroll-mt-12">
       <SectionHeader label={evidence.sectionLabel} question={evidence.question} />
       <div className="pb-20">
-        {evidence.caseStudies.map((cs, i) => (
-          <CaseStudy key={cs.title} cs={cs} index={i} pulse={pulse} />
+        {evidence.caseStudies.map((cs) => (
+          <CaseStudyCard key={cs.slug} cs={cs} />
         ))}
       </div>
     </section>
   );
 }
 
-function Decisions({ onEvidenceRef }: { onEvidenceRef: (title: string) => void }) {
+function Decisions() {
+  const navigate = useNavigate();
+  // §12: a row with evidence opens its first referenced case study at "What We Changed",
+  // which highlights on arrival (CaseStudyFull).
+  const onEvidenceRef = (title: string) => {
+    const slug = caseSlugForTitle(title);
+    if (!slug) return;
+    void navigate({
+      to: "/work/$slug",
+      params: { slug },
+      hash: WHAT_WE_CHANGED_ID,
+      hashScrollIntoView: { block: "center" },
+    });
+  };
   return (
     <section id="decisions" className="mx-auto max-w-[1440px] px-6 md:px-10 scroll-mt-12">
       <SectionHeader label={decisions.sectionLabel} question={decisions.question} />
@@ -562,16 +443,12 @@ function Contact() {
 }
 
 function HomePage() {
-  const [pulse, setPulse] = useState<{ title: string; nonce: number } | null>(null);
-  const handleEvidenceRef = (title: string) => {
-    setPulse({ title, nonce: Date.now() });
-  };
   return (
     <PageShell>
       <Hero />
       <Position />
-      <Evidence pulse={pulse} />
-      <Decisions onEvidenceRef={handleEvidenceRef} />
+      <Evidence />
+      <Decisions />
       <Signal />
       <Writing />
       <Lab />

@@ -6,6 +6,22 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const SITE = "https://hinedy.vercel.app";
 const POSTS_DIR = join(ROOT, "..", "content", "posts");
 const OUT = join(ROOT, "..", "public", "sitemap.xml");
+const CONTENT_TS = join(ROOT, "..", "src", "lib", "content.ts");
+
+// Case-study slugs live in src/lib/content.ts (a TS module this script can't
+// import). Read them from the evidence block only, so writing.posts slugs
+// aren't picked up. Pages render at /work/{slug} — PORTFOLIO.md §3, §15.
+function caseStudySlugs() {
+  const src = readFileSync(CONTENT_TS, "utf-8");
+  const start = src.indexOf("caseStudies:");
+  const end = src.indexOf("decisions:", start);
+  if (start < 0 || end < 0) throw new Error("could not find evidence.caseStudies in content.ts");
+  const slugs = [...src.slice(start, end).matchAll(/^\s*slug:\s*"([a-z0-9-]+)"/gm)].map(
+    (m) => m[1],
+  );
+  if (slugs.length === 0) throw new Error("no case-study slugs found in content.ts");
+  return slugs;
+}
 
 function frontmatterField(raw, key) {
   const re = new RegExp(`^${key}\\s*:\\s*(.+)$`, "m");
@@ -24,6 +40,10 @@ try {
     { loc: "/", priority: "1.0", changefreq: "monthly" },
     { loc: "/blog", priority: "0.9", changefreq: "weekly" },
   ];
+
+  for (const slug of caseStudySlugs()) {
+    urls.push({ loc: `/work/${slug}`, priority: "0.9", changefreq: "monthly" });
+  }
 
   for (const f of files) {
     const slug = f.replace(/\.mdx$/, "");
