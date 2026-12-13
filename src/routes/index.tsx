@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CONTENT } from "@/lib/content";
 import { PageShell } from "@/components/PageShell";
 import { AsciiPortrait } from "@/components/AsciiPortrait";
+import { HeroPlate } from "@/components/HeroPlate";
 import { Annotation } from "@/components/Annotation";
 import { MARKS, type MarkKey } from "@/components/marks";
 
@@ -67,6 +68,9 @@ function Hero() {
               </div>
             </div>
           </div>
+          {/* Companion plate: Fig. 02, a dithered strip under the portrait.
+              Still until hover; the cursor reveals colour (§11). */}
+          <HeroPlate caption={hero.plateCaption} className="mt-3" />
         </div>
         <dl className="lg:hidden grid grid-cols-[max-content_max-content] gap-x-6 gap-y-2 border-t border-rule pt-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground w-fit max-w-full">
           {hero.metadata.map((m) => (

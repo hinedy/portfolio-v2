@@ -32,6 +32,9 @@ export const CONTENT = {
     // Full layout/motion/portrait spec: PORTFOLIO.md §11.
     // Portrait asset: ascii-portrait.ts (ASCII_PORTRAIT export).
     portraitAnnotation: "// rendered, not photographed",
+    // Companion plate caption (§11). Figure caption, NOT the annotation motif.
+    // Plate source: hero-plate.ts (HERO_PLATE_SOURCE / drawHeroPlateSource).
+    plateCaption: "Fig. 02 — Calibration chart, 2-tone Bayer 4×4",
     metadata: [
       { label: "DOCUMENT", value: "Portfolio Specification" },
       { label: "SYSTEMS", value: "Operational • Multi-tenant • Data-heavy" },
