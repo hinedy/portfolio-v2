@@ -39,6 +39,10 @@ export const CONTENT = {
       { label: "EVIDENCE", value: "3 production case studies" },
       { label: "AUTHOR", value: "Ahmed Hinedy" },
     ],
+    // Hero index (PORTFOLIO.md §11b): a table of contents built entirely from
+    // evidence / writing / lab below. This label is the only string it adds,
+    // used as the nav's accessible name (group labels are the section labels).
+    indexLabel: "Index",
   },
 
   position: {
