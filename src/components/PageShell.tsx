@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { MobileNav } from "@/components/MobileNav";
+import { CommandMenu } from "@/components/CommandMenu";
+import { useCommandMenuHotkey, useShortcutLabel } from "@/lib/command-menu";
 import { Annotation } from "@/components/Annotation";
 import { CONTENT } from "@/lib/content";
 
@@ -28,6 +30,17 @@ function DesktopNav() {
 
 function TopBar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
+  const shortcut = useShortcutLabel();
+  const toggleCommand = useCallback((fn: (open: boolean) => boolean) => {
+    setCommandOpen((o) => {
+      const next = fn(o);
+      if (next) setMenuOpen(false);
+      return next;
+    });
+  }, []);
+  const closeCommand = useCallback(() => setCommandOpen(false), []);
+  useCommandMenuHotkey(toggleCommand);
   return (
     <>
       <div className="sticky top-0 z-50 border-b border-rule bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 h-12">
@@ -39,8 +52,19 @@ function TopBar() {
           >
             Ahmed Hinedy
           </Link>
-          <div className="hidden lg:block lg:col-span-6 font-mono text-[11px] tracking-wider uppercase text-muted-foreground">
-            {CONTENT.meta.role} · Alexandria, EG
+          <div className="hidden lg:flex lg:col-span-6 min-w-0 items-baseline gap-6 font-mono text-[11px] tracking-wider uppercase text-muted-foreground">
+            <span className="truncate">{CONTENT.meta.role} · Alexandria, EG</span>
+            <button
+              type="button"
+              onClick={() => toggleCommand(() => true)}
+              aria-label={`Open command menu (${shortcut})`}
+              aria-haspopup="dialog"
+              aria-expanded={commandOpen}
+              aria-keyshortcuts="Meta+K Control+K /"
+              className="whitespace-nowrap uppercase tracking-widest hover:text-accent transition-colors"
+            >
+              [ {shortcut} ]
+            </button>
           </div>
           <DesktopNav />
           <div className="lg:hidden justify-self-end">
@@ -61,6 +85,7 @@ function TopBar() {
         onClose={() => setMenuOpen(false)}
         items={NAV_ITEMS.map((it) => ({ label: it.label, href: it.href }))}
       />
+      {commandOpen && <CommandMenu onClose={closeCommand} />}
     </>
   );
 }
