@@ -168,6 +168,27 @@ Framing question: "Can you articulate your reasoning?" References blog
 posts by `slug`; actual content lives in `content/posts/*.mdx`. Do not
 duplicate post content into `content.ts`.
 
+#### Post plates
+
+Each post has a generative image seeded from its slug, one motif per essay:
+`best-practices` is a tidy grid that drifts and fades further down,
+`bundle` is a treemap cut in half (dense top, pale bottom), and `cookies`
+is a bitten cookie with a trail of crumbs. No client data, no photos.
+
+- Source: `public/post-art/{slug}.png` (full colour, portrait 456:630).
+- On the post page it sits in the left meta column under the date. In the
+  /blog index it's a small thumbnail per row. Both render through
+  `src/components/PostArt.tsx`, which wraps `DitherReveal`.
+- Two tones only, `--ink` on `--paper`, so it inverts under `.dark`.
+  Still until the pointer arrives. The post plate gets the colour
+  flashlight on hover. The index thumbnail switches to full colour while
+  its row is hovered or focused. Reduced motion keeps the still frame and
+  swaps colour with no wave.
+- Not on the home Writing list.
+- Adding or retitling a post: run `node scripts/generate-post-art.mjs`
+  and commit the PNGs it writes. The build doesn't run it. Unknown slugs
+  fall back to the grid motif.
+
 ### 06 / LAB
 
 Framing question: "What are you exploring now?" See §13.
@@ -400,3 +421,17 @@ Root head ships `Person` + `WebSite` blocks derived from `content.ts`
 (`name`, `description`, `sameAs` from `contact.social`, `knowsAbout`).
 Blog posts ship `Article`. Fields must stay derived from `content.ts`, not
 hardcoded duplicates.
+
+### Share images
+
+- Site, home and /blog: `public/og-default.png`.
+- Each post: `public/og/{slug}.png`, a 1200x630 card baked by
+  `scripts/generate-post-art.mjs`. The card has the title and date in the
+  og-card layout (Big Shoulders and Space Mono, rendered with
+  `@vercel/og`), with the post's plate as a Bayer-dithered panel on the
+  right. It's a 1-bit PNG whose palette has exactly two entries, `--ink`
+  #17110d and `--paper` #f4f0e7. The accent bar is drawn in ink, so the
+  card stays two-colour.
+- `blog.$slug.tsx` points `og:image` and `twitter:image` at the post's
+  card and sets width, height and alt. `/api/og?title=` still works as
+  a generic card but no page references it.
