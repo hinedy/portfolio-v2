@@ -3,6 +3,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { CONTENT } from "@/lib/content";
 import { Annotation } from "@/components/Annotation";
 import { MARKS, type MarkKey } from "@/components/marks";
+import { CaseCover } from "@/components/CaseCover";
 import { WHAT_WE_CHANGED_ID, caseNumber, type CaseStudy } from "@/lib/case-studies";
 
 // Case-study rendering shared by the home Evidence section (CaseStudyCard) and
@@ -62,6 +63,30 @@ function CaseAside({
   );
 }
 
+/**
+ * Dithered cover plate (PORTFOLIO.md §6 02, "Case-study cover"). Two-tone with a
+ * colour flashlight on the home card; full colour on the case page.
+ */
+function CaseFigure({ cs, revealed }: { cs: CaseStudy; revealed: boolean }) {
+  if (!("cover" in cs) || !cs.cover || !(cs.mark in MARKS)) return null;
+  return (
+    <figure className="min-w-0">
+      <CaseCover
+        mark={cs.mark as MarkKey}
+        cover={cs.cover}
+        revealed={revealed}
+        className="aspect-[16/9] md:aspect-[12/5] w-full border border-rule"
+      />
+      <figcaption className="mt-3 flex justify-between gap-6 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+        <span>
+          Fig. {caseNumber(cs)} / {cs.title}
+        </span>
+        {!revealed && <span className="hidden [@media(hover:hover)]:inline">hover for colour</span>}
+      </figcaption>
+    </figure>
+  );
+}
+
 function Field({ label, body }: { label: string; body: string | readonly string[] }) {
   const paragraphs = Array.isArray(body) ? body : [body];
   return (
@@ -89,6 +114,7 @@ export function CaseStudyCard({ cs }: { cs: CaseStudy }) {
     <article className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20">
       <CaseAside cs={cs} headingAs="h3" showUrl={false} />
       <div className="col-span-12 lg:col-span-9 min-w-0 space-y-8">
+        <CaseFigure cs={cs} revealed={false} />
         <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] text-ink break-words hyphens-auto text-pretty">
           {cs.thesis}
         </p>
@@ -134,6 +160,7 @@ export function CaseStudyFull({
       <CaseAside cs={cs} headingAs={headingAs} showUrl />
 
       <div className="col-span-12 lg:col-span-9 min-w-0 space-y-10">
+        <CaseFigure cs={cs} revealed />
         <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] text-ink break-words hyphens-auto text-pretty">
           {cs.thesis}
         </p>
