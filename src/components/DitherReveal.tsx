@@ -320,7 +320,9 @@ export function DitherReveal({
       wrap.removeEventListener("pointerenter", onEnter);
       wrap.removeEventListener("pointermove", onMove);
       wrap.removeEventListener("pointerleave", onLeave);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      // No loseContext() here: the canvas element outlives this effect when it
+      // re-runs (StrictMode in dev, a prop change), and getContext() would hand
+      // the next run the same, now-dead context. The browser frees it with the canvas.
     };
   }, [src, dark, light, pixelSize, revealRadius, threshold, interactive]);
 
