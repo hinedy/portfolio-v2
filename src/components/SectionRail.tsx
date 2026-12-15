@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 /* Section rail — the 00–07 section numbers pinned to the left gutter of the
    home page (PORTFOLIO.md §3). Active section comes from an
    IntersectionObserver watching a thin band across the viewport, so there is
-   no scroll listener and no layout reads on scroll. Only rendered at ≥1280px
-   (Tailwind `xl`), where the container's outer padding leaves room for it. */
+   no scroll listener and no layout reads on scroll. Only rendered at ≥1536px
+   (Tailwind `2xl`): below that the gutter is too narrow to keep the rail
+   clear of the content and its halftone bands. It sits 72px left of the
+   content column's edge, leaving about 44px of clear space. */
 
 export type RailSection = {
   /** DOM id of the section on the page. */
@@ -46,7 +48,7 @@ export function SectionRail({ sections }: { sections: readonly RailSection[] }) 
   return (
     <nav
       aria-label="Sections"
-      className="hidden xl:block fixed z-40 top-1/2 -translate-y-1/2 left-[max(0.5rem,calc((100vw-1440px)/2-3rem))]"
+      className="hidden 2xl:block fixed z-40 top-1/2 -translate-y-1/2 left-[calc((100vw-1440px)/2-2rem)]"
     >
       <ol className="flex flex-col gap-3 font-mono text-[11px] tracking-wider uppercase">
         {sections.map((s) => {
