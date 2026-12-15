@@ -177,12 +177,21 @@ function RelatedTable({ links }: { links: PostLinks }) {
               Related work
             </th>
             <td className="py-6 md:py-8 align-baseline">
-              <Link to="/" hash={related.anchor} className="group inline-block">
-                <span className="block font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
-                  {related.kind === "case" ? "Case study" : "Lab"}
-                </span>
-                <span className={`mt-1 block ${title}`}>{related.title} →</span>
-              </Link>
+              {related.kind === "case" ? (
+                <Link to="/work/$slug" params={{ slug: related.slug }} className="group inline-block">
+                  <span className="block font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                    Case study
+                  </span>
+                  <span className={`mt-1 block ${title}`}>{related.title} →</span>
+                </Link>
+              ) : (
+                <Link to="/" hash={related.anchor} className="group inline-block">
+                  <span className="block font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+                    Lab
+                  </span>
+                  <span className={`mt-1 block ${title}`}>{related.title} →</span>
+                </Link>
+              )}
               <p className="mt-3 max-w-2xl text-base text-ink/80 text-pretty">{related.why}</p>
             </td>
           </tr>

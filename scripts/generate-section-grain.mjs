@@ -1,6 +1,6 @@
 // Generates the mask for the `section-grain` utility in src/styles.css
 // (PORTFOLIO.md, section labels): a Bayer 4x4 ordered-dither ramp that starts
-// at 5/16 coverage and fades to 0 over 40 cells, as a tiny SVG data URI.
+// at 5/16 coverage and fades to 0 over 120 cells, as a tiny SVG data URI.
 //
 // Usage: node scripts/generate-section-grain.mjs
 // Paste the printed url(...) into `mask-image` in the section-grain utility.
@@ -12,10 +12,10 @@ const BAYER = [
   [3, 11, 1, 9],
   [15, 7, 13, 5],
 ];
-const W = 48; // cells wide (the ramp ends at END, the rest is empty)
+const W = 128; // cells wide (the ramp ends at END, the rest is empty)
 const H = 4; // one Bayer period tall; the mask repeats vertically
 const START = 5; // coverage at the left edge, in sixteenths
-const END = 40; // cell where coverage reaches 0
+const END = 120; // cell where coverage reaches 0
 
 let d = "";
 for (let y = 0; y < H; y++) {

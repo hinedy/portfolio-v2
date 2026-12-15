@@ -453,8 +453,3 @@ export const CONTENT = {
     outcome: "what changed",
   },
 } as const;
-
-/** Anchor id for a case study on the index route, e.g. "case-medx". Used by
-    the case-study <article> and the ⌘K command menu (PORTFOLIO.md §3). */
-export const caseStudyAnchor = (title: string) =>
-  `case-${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;

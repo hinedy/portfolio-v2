@@ -120,7 +120,8 @@ every destination.
   hooks in `src/lib/command-menu.ts`). No palette library.
 - Every entry is derived from `CONTENT`, never retyped: Sections (nav items
   plus Lab, in the order above; Signal stays out, matching the nav), Case
-  studies, Writing posts, Lab items (external), and Actions (copy email, open
+  studies (each opens its page, `/work/{slug}`), Writing posts, Lab items
+  (external), and Actions (copy email, open
   each `contact.social` profile).
 - Filter: substring on the label first, then hidden keywords (slug, decision
   surface, thesis, Lab meta), then a tight in-order fuzzy match. With a query,
@@ -152,7 +153,8 @@ All copy lives in `src/lib/content.ts` under the `CONTENT` const.
 
 Section-number labels on the index (`00 / Hero` and every `SectionHeader`
 label, `01`–`07`) sit on a quiet print texture: the `section-grain` utility
-in `src/styles.css`, a Bayer 4x4 dither ramp (5/16 → 0 over ~80px) in
+in `src/styles.css`, a Bayer 4x4 dither ramp (5/16 → 0 over ~240px, in a
+band at least 256px wide and 10px above and below the label) in
 `--rule` over `--background`. Two colours, 2px cells, CSS mask only, never
 animated. It is print texture, not an annotation (§2) — don't spread it to
 other labels or the blog.
@@ -192,7 +194,7 @@ Three case studies, in this order: MedX, Revixir, SupplyTech. Order sets the
   Category`, title, `owned`, `decision surface`, the cover (two-tone), the `thesis`, and a
   `read the case →` link to `/work/:slug`. No external `url` on the card.
 - **Case page (`/work/:slug`)** renders the full six-part write-up
-  (`CaseStudyFull`, same file) in the same spec-sheet layout, with the cover in full colour, the title
+  (`CaseStudyFull`, same file) in the same spec-sheet layout, with the same two-tone cover, the title
   as the page `<h1>`, the external `url`, a back link to `/#evidence`, and
   a link to the next case study (wrapping from the last to the first). Its
   own `<title>` (`{title} — {meta.name}`), description (`thesis`), og/twitter
@@ -229,11 +231,15 @@ column, above the `thesis`, on both the home card and the case page
 `md` up, with a 1px `border-rule` frame and a mono caption row below it,
 `Fig. NN / {title}`. Rules:
 
-- **Home card (`#evidence`):** two-tone, colour under the cursor. The
-  caption has a `hover for colour` hint on the right, shown on
-  hover-capable devices only.
-- **Case page (`/work/:slug`):** full colour on open (`revealed`), no hover
-  ripple, no hint. Opening the case is what reveals the colour.
+- **Home card and case page alike:** two-tone, palette tones under the
+  cursor. The caption has a `hover for tone` hint on the right, shown on
+  hover-capable devices only. The case page does not switch to full
+  colour on open: the cover stays dithered.
+- **Reveal colours come from the palette, never the source.** Every
+  `DitherReveal` defaults to `reveal="palette"`: the source's light and
+  shade are tone-mapped onto `--ink` → `--accent` → `--paper`, so no hue
+  outside the site palette appears anywhere. `reveal="photo"` exists but
+  no page uses it.
 
 - The source is painted in code on a canvas (`src/components/CaseCover.tsx`).
   It is the case study's mark geometry, ported 1:1 from
@@ -243,11 +249,11 @@ column, above the `thesis`, on both the home card and the case page
   a screenshot and never shows client data.
 - It renders through `DitherReveal`: a two-tone Bayer 4×4 dither in
   `--ink` on `--paper`, so it follows `.dark`. The field stays light and
-  the mark stays deep, so luminance carries the dithered state and hue only
-  shows under the cursor.
+  the mark stays deep, so luminance carries both the dithered state and the
+  palette tones under the cursor.
 - On the home card it is still until the pointer arrives. Hover gives the
-  ripple and colour flashlight. Reduced motion keeps the still frame and swaps to full colour
-  on hover with no wave.
+  ripple and the palette-tone flashlight. Reduced motion keeps the still
+  frame and swaps to palette tones on hover with no wave.
 - Client-only: SSR and the first client render get an empty `bg-paper`
   plate of the same size, so nothing shifts on hydrate.
 - If `cover` (or `mark`) is omitted, render nothing — no placeholder plate.
@@ -281,10 +287,11 @@ is a bitten cookie with a trail of crumbs. No client data, no photos.
   /blog index it's a small thumbnail per row. Both render through
   `src/components/PostArt.tsx`, which wraps `DitherReveal`.
 - Two tones only, `--ink` on `--paper`, so it inverts under `.dark`.
-  Still until the pointer arrives. The post plate gets the colour
-  flashlight on hover. The index thumbnail switches to full colour while
-  its row is hovered or focused. Reduced motion keeps the still frame and
-  swaps colour with no wave.
+  Still until the pointer arrives. The post plate gets the palette-tone
+  flashlight on hover. The index thumbnail switches to palette tones
+  (ink, accent, paper) while its row is hovered or focused, never to the
+  source's own colours. Reduced motion keeps the still frame and swaps
+  tones with no wave.
 - Not on the home Writing list.
 - Adding or retitling a post: run `node scripts/generate-post-art.mjs`
   and commit the PNGs it writes. The build doesn't run it. Unknown slugs
@@ -303,12 +310,11 @@ labels, no card chrome, placed above "← all writing":
 - **Next post** — derived, not stored: the next post in publish order
   (oldest → newest), the newest wrapping back to the oldest.
 
-Links target home-page anchors: case studies are `#case-{slug}` (e.g.
-`#case-medx`) on their `<article>`, Lab items are `#lab-{slug}` (e.g.
-`#lab-codebase-guardrails`) on their row. Slugs come from
-`itemAnchorId()` in `src/lib/related.ts`; don't rename a title without
-expecting its anchor to change. If case studies get their own pages,
-retarget Related work there.
+A case study links to its own page, `/work/{slug}` (e.g. `/work/medx`);
+a Lab item links to its row on the home page, `#lab-{slug}` (e.g.
+`#lab-codebase-guardrails`). Lab anchors come from `itemAnchorId()` in
+`src/lib/related.ts`; don't rename a title without expecting its anchor to
+change.
 
 ### 06 / LAB
 
@@ -363,8 +369,9 @@ Also locked:
   2-tone Bayer 4×4"). It is a figure caption, not the annotation motif.
   Rendered by `src/components/HeroPlate.tsx` through `DitherReveal`: two
   tones, `--ink` on `--paper`, so it follows `.dark`. It is still on mount
-  and at idle. The cursor brings the ripple and the colour flashlight, and
-  under reduced motion hover swaps to full colour with no wave. Without
+  and at idle. The cursor brings the palette-tone flashlight with a faint,
+  slow drift (`wave={0.2}`) rather than the full image-wave-reveal ripple,
+  and under reduced motion hover swaps to palette tones with no wave. Without
   WebGL the plate is not rendered.
 - Plate source: `src/lib/hero-plate.ts`, the one place the picture comes
   from. `HERO_PLATE_SOURCE = null` draws an abstract calibration chart on
@@ -406,26 +413,25 @@ portrait) for stacked layouts.
 
 ## §11b — Hero index
 
-A compact table of contents closes the hero: a `nav` (accessible name
-`hero.indexLabel`, "Index") spanning both hero columns under a `border-rule`
-top rule. It has three groups, each headed by its section label:
+A slim line of links under the hero plate (Fig. 02), in the plate's column,
+so the headline side stays as it is. It is a `nav` (accessible name
+`hero.indexLabel`, "Index") under a `border-rule` top rule, one row per
+group, the group name taken from its section label without the number:
 
-| Group          | Rows                     | Link target                          | Right tag        |
-| -------------- | ------------------------ | ------------------------------------ | ---------------- |
-| `02 / EVIDENCE` | `evidence.caseStudies`  | `#case-{slug(title)}` on `/`         | `category`       |
-| `05 / WRITING`  | `writing.posts`         | `/blog/{slug}`                       | date, `YYYY.MM.DD` |
-| `06 / LAB`      | `lab.items`             | `#lab-{slug(title)}` on `/`          | `state` meta value |
+| Group      | Links                               | Link target                      |
+| ---------- | ----------------------------------- | -------------------------------- |
+| `EVIDENCE` | every `evidence.caseStudies` title  | `/work/{slug}` (the case page)   |
+| `WRITING`  | the newest post by `publishedAt`    | `/blog/{slug}`                   |
+| `LAB`      | every `lab.items` title             | `#lab-{slug(title)}` on `/`      |
 
-- Each row is a number from the section prefix (`02.1`, `05.3`, …), the
-  title, a dotted leader and a right-aligned mono tag. Real links, visible
-  focus ring, accent colour on hover. No other motion.
-- Three columns from `lg` up (titles truncate there), stacked below `lg`.
-  It must keep the hero holding the fold at 1440×900 and 1280×800.
+- Mono 11px; group names muted, links in `--ink` with a `--rule` underline
+  that turns `--accent` on hover. Visible focus ring. No other motion.
+- Links wrap within the row; a long title truncates. No numbers, leaders
+  or right tags: it is a way in, not a second table of contents.
 - Every string comes from `content.ts`. The only new copy is
-  `hero.indexLabel`. Case-study `article`s and Lab `li`s carry the matching
-  stable ids (`case-medx`, `lab-…`), shared with the index through one
-  helper in `src/routes/index.tsx`.
-- Lab rows stay on the site (on-page anchor), not the item's external URL.
+  `hero.indexLabel`. Lab `li`s carry the matching stable ids (`lab-…`)
+  through `itemAnchorId` in `src/lib/related.ts`.
+- Lab links stay on the site (on-page anchor), not the item's external URL.
 
 ---
 

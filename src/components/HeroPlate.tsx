@@ -4,7 +4,8 @@ import { HERO_PLATE_SOURCE, drawHeroPlateSource } from "@/lib/hero-plate";
 
 /* Hero companion plate (PORTFOLIO.md §11): a second specimen beside the ASCII
    portrait. Two-tone dither in --ink / --paper, still until the cursor
-   arrives; the cursor reveals the source's colour. Source lives in
+   arrives; the cursor reveals it in palette tones (ink, accent, paper) with a
+   faint, slow drift instead of the full wave. Source lives in
    src/lib/hero-plate.ts. */
 
 function hasWebGL() {
@@ -41,7 +42,8 @@ export function HeroPlate({ caption, className = "" }: { caption: string; classN
           {src ? (
             <DitherReveal
               src={src}
-              alt="Dithered calibration chart; hover to reveal its colour"
+              alt="Dithered calibration chart; hover to reveal it in tone"
+              wave={0.2}
               className="h-full w-full cursor-crosshair"
             />
           ) : null}

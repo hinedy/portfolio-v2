@@ -175,7 +175,7 @@ export function CaseCover({
   mark: MarkKey;
   cover: CoverField;
   className?: string;
-  /** Full colour, no hover needed (the case page: "full colour on open"). */
+  /** Show the palette-tone reveal without hover. */
   revealed?: boolean;
 }) {
   // Painted once on the client. SSR (and the first client render) get an

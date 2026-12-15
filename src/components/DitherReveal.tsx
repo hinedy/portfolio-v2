@@ -6,10 +6,15 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
    - Two-tone Bayer 4x4 dither, using two colours from the site palette
      (defaults: --ink on --paper). No greys, no third colour.
    - Still until the pointer arrives: nothing animates on load or idle.
-   - On hover: the ripple + flashlight reveal of the original colours,
-     then it eases out and the render loop stops again.
+   - On hover: a flashlight reveal, then it eases out and the render loop
+     stops again. By default the reveal is a palette tone map (the source's
+     light and shade remapped onto ink -> accent -> paper), so no colour
+     outside the site palette ever shows. `reveal="photo"` restores the
+     source's own colours.
+   - `wave` scales the ripple + drift (0 = none, 1 = the original
+     image-wave-reveal strength). It also slows the drift as it shrinks.
    - prefers-reduced-motion: the dithered still frame only; hover swaps
-     to full colour with no ripple or wave.
+     to the revealed tones with no ripple or wave.
    - No WebGL: falls back to a plain <img> (or nothing for a canvas source).
 
    Keep this file identical across branches; extend through props. */
@@ -36,6 +41,9 @@ uniform float uThreshold;
 uniform vec2 uCoverScale;
 uniform vec3 uDark;
 uniform vec3 uLight;
+uniform vec3 uAccent;
+uniform float uWave;
+uniform float uPhoto;
 varying vec2 vUv;
 
 float bayer4x4(vec2 p) {
@@ -52,13 +60,15 @@ void main() {
   // object-fit: cover
   vec2 cuv = (uv - 0.5) * uCoverScale + 0.5;
 
-  float amp = 0.05 * uActive * uMotion;
+  float amp = 0.05 * uActive * uMotion * uWave;
+  // Weaker waves also move slower: a faint drift, not a ripple.
+  float tm = uTime * mix(0.35, 1.0, uWave);
   vec2 d = cuv;
-  d.x += sin(cuv.y * 7.0 + uTime * 0.6) * amp * 0.25;
-  d.y += sin(cuv.x * 5.0 + uTime * 0.5) * amp * 0.12;
+  d.x += sin(cuv.y * 7.0 + tm * 0.6) * amp * 0.25;
+  d.y += sin(cuv.x * 5.0 + tm * 0.5) * amp * 0.12;
   float dist = distance(uv, uMouse);
   float infl = smoothstep(0.5, 0.0, dist);
-  d += sin(dist * 35.0 - uTime * 1.2) * amp * 0.5 * infl;
+  d += sin(dist * 35.0 - tm * 1.2) * amp * 0.5 * infl;
 
   vec4 color = texture2D(uTexture, clamp(d, 0.0, 1.0));
   float gray = dot(color.rgb, vec3(0.299, 0.587, 0.114));
@@ -69,7 +79,12 @@ void main() {
   float r = uRevealRadius;
   float spot = 1.0 - smoothstep(0.0, r, dist);
   float amount = max(spot * uActive * uMotion, uReveal);
-  gl_FragColor = vec4(mix(two, color.rgb, amount), 1.0);
+  // Palette tone map: shade -> dark, mid -> accent, light -> light.
+  vec3 toned = gray < 0.5
+    ? mix(uDark, uAccent, smoothstep(0.0, 0.5, gray))
+    : mix(uAccent, uLight, smoothstep(0.5, 1.0, gray));
+  vec3 shown = mix(toned, color.rgb, uPhoto);
+  gl_FragColor = vec4(mix(two, shown, amount), 1.0);
 }`;
 
 export type DitherSource = string | HTMLCanvasElement;
@@ -82,6 +97,12 @@ export interface DitherRevealProps {
   /** CSS custom property names (or any CSS colour) for the two tones. */
   dark?: string;
   light?: string;
+  /** Middle tone of the palette reveal (CSS custom property or colour). */
+  accent?: string;
+  /** What the reveal shows: palette tones (default) or the source's own colours. */
+  reveal?: "palette" | "photo";
+  /** Ripple + drift strength, 0–1 (1 = original image-wave-reveal). */
+  wave?: number;
   /** Size of a dither cell, in CSS pixels. */
   pixelSize?: number;
   /** Radius of the colour flashlight, in UV units (0–1). */
@@ -122,6 +143,9 @@ export function DitherReveal({
   alt,
   dark = "--ink",
   light = "--paper",
+  accent = "--accent",
+  reveal: revealMode = "palette",
+  wave = 1,
   pixelSize = 2,
   revealRadius = 0.35,
   threshold = 0.5,
@@ -185,6 +209,9 @@ export function DitherReveal({
       cover: u("uCoverScale"),
       dark: u("uDark"),
       light: u("uLight"),
+      accent: u("uAccent"),
+      wave: u("uWave"),
+      photo: u("uPhoto"),
     };
 
     const tex = gl.createTexture();
@@ -207,6 +234,7 @@ export function DitherReveal({
     const setColors = () => {
       gl.uniform3fv(U.dark, resolveColor(dark, wrap));
       gl.uniform3fv(U.light, resolveColor(light, wrap));
+      gl.uniform3fv(U.accent, resolveColor(accent, wrap));
     };
 
     const resize = () => {
@@ -258,6 +286,8 @@ export function DitherReveal({
     gl.uniform1f(U.radius, revealRadius);
     gl.uniform1f(U.motion, reduced ? 0 : 1);
     gl.uniform1f(U.threshold, threshold);
+    gl.uniform1f(U.wave, Math.min(1, Math.max(0, wave)));
+    gl.uniform1f(U.photo, revealMode === "photo" ? 1 : 0);
     setColors();
 
     const upload = (source: TexImageSource, aspect: number) => {
@@ -324,7 +354,7 @@ export function DitherReveal({
       // re-runs (StrictMode in dev, a prop change), and getContext() would hand
       // the next run the same, now-dead context. The browser frees it with the canvas.
     };
-  }, [src, dark, light, pixelSize, revealRadius, threshold, interactive]);
+  }, [src, dark, light, accent, revealMode, wave, pixelSize, revealRadius, threshold, interactive]);
 
   return (
     <div

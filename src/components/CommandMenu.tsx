@@ -8,7 +8,8 @@ import {
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { CONTENT, caseStudyAnchor } from "@/lib/content";
+import { CONTENT } from "@/lib/content";
+import { caseStudyPath } from "@/lib/case-studies";
 
 /* ⌘K command menu — a terminal-style index over the site, built on the
    WAI-ARIA combobox + listbox pattern. Every string comes from CONTENT.
@@ -67,7 +68,7 @@ function buildCommands(): Command[] {
     label: cs.title,
     hint: cs.category.toLowerCase(),
     keywords: [cs.thesis, ...cs.decisionSurface].join(" "),
-    run: { kind: "route", to: "/", hash: caseStudyAnchor(cs.title) },
+    run: { kind: "route", to: caseStudyPath(cs) },
   }));
 
   const posts: Command[] = writing.posts.map((p) => ({

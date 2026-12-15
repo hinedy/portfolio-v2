@@ -64,8 +64,8 @@ function CaseAside({
 }
 
 /**
- * Dithered cover plate (PORTFOLIO.md §6 02, "Case-study cover"). Two-tone with a
- * colour flashlight on the home card; full colour on the case page.
+ * Dithered cover plate (PORTFOLIO.md §6 02, "Case-study cover"). Two-tone on the
+ * home card and the case page alike; hover lights it in palette tones.
  */
 function CaseFigure({ cs, revealed }: { cs: CaseStudy; revealed: boolean }) {
   if (!("cover" in cs) || !cs.cover || !(cs.mark in MARKS)) return null;
@@ -81,7 +81,7 @@ function CaseFigure({ cs, revealed }: { cs: CaseStudy; revealed: boolean }) {
         <span>
           Fig. {caseNumber(cs)} / {cs.title}
         </span>
-        {!revealed && <span className="hidden [@media(hover:hover)]:inline">hover for colour</span>}
+        {!revealed && <span className="hidden [@media(hover:hover)]:inline">hover for tone</span>}
       </figcaption>
     </figure>
   );
@@ -160,7 +160,7 @@ export function CaseStudyFull({
       <CaseAside cs={cs} headingAs={headingAs} showUrl />
 
       <div className="col-span-12 lg:col-span-9 min-w-0 space-y-10">
-        <CaseFigure cs={cs} revealed />
+        <CaseFigure cs={cs} revealed={false} />
         <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] text-ink break-words hyphens-auto text-pretty">
           {cs.thesis}
         </p>

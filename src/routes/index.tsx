@@ -6,7 +6,7 @@ import { AsciiPortrait } from "@/components/AsciiPortrait";
 import { HeroPlate } from "@/components/HeroPlate";
 import { Annotation } from "@/components/Annotation";
 import { CaseStudyCard } from "@/components/CaseStudy";
-import { WHAT_WE_CHANGED_ID, caseSlugForTitle } from "@/lib/case-studies";
+import { WHAT_WE_CHANGED_ID, caseSlugForTitle, caseStudyPath } from "@/lib/case-studies";
 import { SectionRail, type RailSection } from "@/components/SectionRail";
 import { itemAnchorId } from "@/lib/related";
 
@@ -42,6 +42,51 @@ function SectionHeader({ label, question }: { label: string; question: string })
         {question}
       </h2>
     </header>
+  );
+}
+
+/* Hero index (PORTFOLIO.md §11b): a slim line of links under the hero plate,
+   one row per group. Built entirely from the sections below, so it never
+   drifts from them. Case studies go to their own pages, Writing to the
+   newest post, Lab items to their rows on this page. */
+const groupName = (sectionLabel: string) => sectionLabel.replace(/^\d+\s*\/\s*/, "");
+
+function HeroIndex() {
+  const latest = [...writing.posts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))[0];
+  const rows: { group: string; links: { label: string; href: string }[] }[] = [
+    {
+      group: groupName(evidence.sectionLabel),
+      links: evidence.caseStudies.map((cs) => ({ label: cs.title, href: caseStudyPath(cs) })),
+    },
+    {
+      group: groupName(writing.sectionLabel),
+      links: latest ? [{ label: latest.title, href: `/blog/${latest.slug}` }] : [],
+    },
+    {
+      group: groupName(lab.sectionLabel),
+      links: lab.items.map((item) => ({ label: item.title, href: `#${itemAnchorId("lab", item.title)}` })),
+    },
+  ];
+  return (
+    <nav
+      aria-label={hero.indexLabel}
+      className="mt-4 border-t border-rule pt-3 grid grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-1.5 font-mono text-[11px] uppercase tracking-wider"
+    >
+      {rows.map((row) => (
+        <Fragment key={row.group}>
+          <span className="text-muted-foreground">{row.group}</span>
+          <ul className="flex min-w-0 flex-wrap gap-x-3 gap-y-1 normal-case tracking-normal">
+            {row.links.map((l) => (
+              <li key={l.href} className="min-w-0 max-w-full truncate">
+                <a href={l.href} className="text-ink underline decoration-rule underline-offset-4 hover:text-accent hover:decoration-accent transition-colors">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Fragment>
+      ))}
+    </nav>
   );
 }
 
@@ -85,8 +130,9 @@ function Hero() {
             </div>
           </div>
           {/* Companion plate: Fig. 02, a dithered strip under the portrait.
-              Still until hover; the cursor reveals colour (§11). */}
+              Still until hover; the cursor reveals palette tones (§11). */}
           <HeroPlate caption={hero.plateCaption} className="mt-3" />
+          <HeroIndex />
         </div>
         <dl className="lg:hidden grid grid-cols-[max-content_max-content] gap-x-6 gap-y-2 border-t border-rule pt-6 font-mono text-[11px] uppercase tracking-wider text-muted-foreground w-fit max-w-full">
           {hero.metadata.map((m) => (
