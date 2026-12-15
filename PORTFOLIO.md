@@ -198,13 +198,13 @@ Three case studies, in this order: MedX, Revixir, SupplyTech. Order sets the
 
 - **Home (`#evidence`)** renders a short card per case study
   (`CaseStudyCard` in `src/components/CaseStudy.tsx`) in two columns. The
-  narrow left column holds `Case NN / Category`, the title, a small 4:3
-  sketch cover under the title, then `owned` and `decision surface`. The
+  narrow left column holds the case's mark, `Case NN / Category`, the title,
+  then `owned` and `decision surface`. The
   wide right column holds the `thesis` as the headline, a one-sentence
   snippet (the first sentence of `context`), and a `read the case →` link
-  to `/work/:slug`. No mark and no external `url` on the card.
+  to `/work/:slug`. No image and no external `url` on the card.
 - **Case page (`/work/:slug`)** renders the full six-part write-up
-  (`CaseStudyFull`, same file) in the same spec-sheet layout, with the same two-tone cover, the title
+  (`CaseStudyFull`, same file) in the same spec-sheet layout, with no cover image, the title
   as the page `<h1>`, the external `url`, a back link to `/#evidence`, and
   a link to the next case study (wrapping from the last to the first). Its
   own `<title>` (`{title} — {meta.name}`), description (`thesis`), og/twitter
@@ -232,38 +232,18 @@ as an inline monochrome SVG at the top of the left aside (above the
     visibly constricted to signal a bottleneck.
 - If `mark` is omitted, render nothing — no placeholder box.
 
-#### Case-study cover (optional)
+#### No case-study images
 
-Each case study may set `cover: { field, bloom, ink, signal }` in
-`content.ts`. `CaseCover` (`src/components/CaseCover.tsx`) paints it in two
-variants from the same field and inks:
-
-- **Home card, `variant="sketch"`:** a small 4:3 plate in the left column
-  under the title, with a mono caption `Fig. NN` (plus `/ hover for colour`
-  on hover-capable devices). It is a schematic of the product in an app
-  window: an operations dashboard for MedX, a permissions grid for Revixir,
-  a warehouse map for SupplyTech. Strokes stay thick so the dither keeps
-  them solid at card size.
-- **Case page, `variant="mark"`:** a full-width plate at the top of the
-  right column (`CaseFigure`), 16:9 on mobile and 12:5 from `md` up, with a
-  `border-rule` frame and the caption `Fig. NN / {title}` plus the hover
-  hint. It is the case study's mark geometry, ported 1:1 from
-  `src/components/marks/`, on the field: a light-to-mid gradient
-  (`field`), one soft `bloom`, a hairline spec grid, the mark body in a deep
-  `ink` and its one highlighted element in `signal`. It stays dithered when
-  the case is opened.
-- Both are painted in code. Never a screenshot, never client data.
-- Both render through `DitherReveal` (see "Dither reveal" below). The field
-  stays light and the ink stays deep, so luminance carries the dithered
-  state.
-- Client-only: SSR and the first client render get an empty `bg-paper`
-  plate of the same size, so nothing shifts on hydrate.
-- If `cover` (or `mark`) is omitted, render nothing — no placeholder plate.
+Neither the home card nor the case page shows a cover, sketch or
+screenshot; the mark is the only picture a case study gets. Painted
+product sketches (home) and a wide dithered mark plate (case page) were
+tried and dropped: the sketches read as poor, and the plate read as an
+empty field around a small icon.
 
 #### Dither reveal (every dithered image)
 
 `src/components/DitherReveal.tsx` is a WebGL port of image-wave-reveal and
-is shared by the hero plate, the case covers and the post plates.
+is shared by the hero plate and the post plates.
 
 - **Motion follows the image-wave-reveal playground's default controls:**
   reveal radius 0.5, softness 1, pixel size 2, wave speed 0.2, wave

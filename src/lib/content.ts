@@ -79,14 +79,6 @@ export const CONTENT = {
         slug: "medx", // page: /work/medx (PORTFOLIO.md §3, §6)
         category: "Production",
         mark: "medx-alt",
-        // Cover source: the mark painted on a colour field (CaseCover). Never a screenshot.
-        // Field stays light, ink stays deep: luminance carries the two-tone state.
-        cover: {
-          field: ["#d3eef0", "#5d9fc4"],
-          bloom: "rgba(45, 212, 191, 0.55)",
-          ink: "#0b2a4a",
-          signal: "#d9480f",
-        },
         url: "https://medxsvc.com",
         image: "/medx-preview.png",
         owned: "Frontend Engineer",
@@ -119,12 +111,6 @@ export const CONTENT = {
         slug: "revixir", // page: /work/revixir
         category: "Discontinued",
         mark: "revixir-alt",
-        cover: {
-          field: ["#ece4f7", "#9a80c6"],
-          bloom: "rgba(236, 72, 153, 0.45)",
-          ink: "#25123f",
-          signal: "#d6336c",
-        },
         image: "/revixir-preview.png",
         owned: "Frontend Engineer",
         decisionSurface: ["Next.js 14", "Zod", "Framer Motion", "RBAC (420+ permissions)"],
@@ -152,12 +138,6 @@ export const CONTENT = {
         slug: "supplytech", // page: /work/supplytech
         category: "MVP",
         mark: "supplytech-alt",
-        cover: {
-          field: ["#f5ecd3", "#c4a256"],
-          bloom: "rgba(47, 158, 68, 0.45)",
-          ink: "#1d2a1b",
-          signal: "#e8590c",
-        },
         url: "https://supplytechsyg.com/",
         image: "/supplytech-preview.png",
         // RESOLVED: this was a freelance engagement with a team of three developers with
