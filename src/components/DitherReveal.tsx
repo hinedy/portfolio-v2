@@ -5,16 +5,19 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
    - Two-tone Bayer 4x4 dither, using two colours from the site palette
      (defaults: --ink on --paper). No greys, no third colour.
-   - Still until the pointer arrives: nothing animates on load or idle.
-   - On hover: a flashlight reveal, then it eases out and the render loop
-     stops again. By default the reveal is a palette tone map (the source's
-     light and shade remapped onto ink -> accent -> paper), so no colour
-     outside the site palette ever shows. `reveal="photo"` restores the
-     source's own colours.
-   - `wave` scales the ripple + drift (0 = none, 1 = the original
-     image-wave-reveal strength). It also slows the drift as it shrinks.
-   - prefers-reduced-motion: the dithered still frame only; hover swaps
-     to the revealed tones with no ripple or wave.
+   - Motion matches the image-wave-reveal playground's default controls:
+     reveal radius 0.5, softness 1, pixel size 2, wave speed 0.2, wave
+     frequency 0.7, wave amplitude 0.5, mouse radius 0.5. At frequency 0.7 the
+     wave is one long, slow sway across the image, not a ripple pattern.
+   - Still until the pointer arrives: the wave's clock only runs while the
+     pointer is over the image, so nothing animates on load or idle, and the
+     image doesn't slide when the pointer enters.
+   - The reveal is very faint: the source's own colours, lifted toward
+     --paper and calmed (`soft`), shown at a fraction of full strength
+     (`strength`), so it stays close to the dithered view.
+   - `wave` scales the motion (0 = none, 1 = the playground defaults).
+   - prefers-reduced-motion: the dithered still frame only; hover fades in
+     the same faint colour with no motion.
    - No WebGL: falls back to a plain <img> (or nothing for a canvas source).
 
    Keep this file identical across branches; extend through props. */
@@ -26,6 +29,11 @@ void main() {
   vUv = aPos * 0.5 + 0.5;
   gl_Position = vec4(aPos, 0.0, 1.0);
 }`;
+
+// Playground defaults (image-wave-reveal App.tsx).
+const WAVE_SPEED = 0.2;
+const WAVE_FREQUENCY = 0.7;
+const WAVE_AMPLITUDE = 0.5;
 
 const FRAG = `
 precision highp float;
@@ -41,10 +49,13 @@ uniform float uThreshold;
 uniform vec2 uCoverScale;
 uniform vec3 uDark;
 uniform vec3 uLight;
-uniform vec3 uAccent;
-uniform float uWave;
-uniform float uPhoto;
+uniform float uAmp;
+uniform float uSoft;
+uniform float uStrength;
 varying vec2 vUv;
+
+const float SPEED = ${WAVE_SPEED.toFixed(2)};
+const float FREQ = ${WAVE_FREQUENCY.toFixed(2)};
 
 float bayer4x4(vec2 p) {
   vec2 m = mod(p, 4.0);
@@ -57,18 +68,20 @@ float bayer4x4(vec2 p) {
 
 void main() {
   vec2 uv = vUv;
-  // object-fit: cover
-  vec2 cuv = (uv - 0.5) * uCoverScale + 0.5;
+  // object-fit: cover, zoomed in just enough that the wave never shows an edge.
+  float zoom = 1.0 - 2.0 * 0.1 * uAmp;
+  vec2 cuv = (uv - 0.5) * uCoverScale * zoom + 0.5;
 
-  float amp = 0.05 * uActive * uMotion * uWave;
-  // Weaker waves also move slower: a faint drift, not a ripple.
-  float tm = uTime * mix(0.35, 1.0, uWave);
+  // Continuous waves, as in image-wave-reveal. The clock only advances on hover.
+  float strength = uAmp * 0.1;
   vec2 d = cuv;
-  d.x += sin(cuv.y * 7.0 + tm * 0.6) * amp * 0.25;
-  d.y += sin(cuv.x * 5.0 + tm * 0.5) * amp * 0.12;
+  d.x += sin(cuv.y * FREQ + uTime * SPEED) * strength;
+  d.y += sin(cuv.x * FREQ * 0.7 + uTime * SPEED * 0.8) * strength * 0.5;
+
+  // Pointer ripple: same frequency x5, amplitude x0.05, mouse radius 0.5.
   float dist = distance(uv, uMouse);
   float infl = smoothstep(0.5, 0.0, dist);
-  d += sin(dist * 35.0 - tm * 1.2) * amp * 0.5 * infl;
+  d += sin(dist * FREQ * 5.0 - uTime * SPEED) * uAmp * 0.05 * infl * uActive * uMotion;
 
   vec4 color = texture2D(uTexture, clamp(d, 0.0, 1.0));
   float gray = dot(color.rgb, vec3(0.299, 0.587, 0.114));
@@ -76,15 +89,12 @@ void main() {
   float on = step(t, gray + (uThreshold - 0.5));
   vec3 two = mix(uDark, uLight, on);
 
-  float r = uRevealRadius;
-  float spot = 1.0 - smoothstep(0.0, r, dist);
-  float amount = max(spot * uActive * uMotion, uReveal);
-  // Palette tone map: shade -> dark, mid -> accent, light -> light.
-  vec3 toned = gray < 0.5
-    ? mix(uDark, uAccent, smoothstep(0.0, 0.5, gray))
-    : mix(uAccent, uLight, smoothstep(0.5, 1.0, gray));
-  vec3 shown = mix(toned, color.rgb, uPhoto);
-  gl_FragColor = vec4(mix(two, shown, amount), 1.0);
+  // Flashlight with softness 1: full at the pointer, gone at the radius.
+  float spot = 1.0 - smoothstep(0.0, uRevealRadius, dist);
+  float amount = max(spot * uActive, uReveal) * uStrength;
+  // The source's own colour, calmed and lifted toward the paper tone.
+  vec3 soft = mix(mix(color.rgb, vec3(gray), 0.35), uLight, uSoft);
+  gl_FragColor = vec4(mix(two, soft, amount), 1.0);
 }`;
 
 export type DitherSource = string | HTMLCanvasElement;
@@ -97,19 +107,19 @@ export interface DitherRevealProps {
   /** CSS custom property names (or any CSS colour) for the two tones. */
   dark?: string;
   light?: string;
-  /** Middle tone of the palette reveal (CSS custom property or colour). */
-  accent?: string;
-  /** What the reveal shows: palette tones (default) or the source's own colours. */
-  reveal?: "palette" | "photo";
-  /** Ripple + drift strength, 0–1 (1 = original image-wave-reveal). */
+  /** Wave + ripple strength, 0–1 (1 = the image-wave-reveal playground defaults). */
   wave?: number;
+  /** How far the revealed colour is lifted toward the light tone, 0–1. */
+  soft?: number;
+  /** Peak opacity of the revealed colour over the dither, 0–1. */
+  strength?: number;
   /** Size of a dither cell, in CSS pixels. */
   pixelSize?: number;
-  /** Radius of the colour flashlight, in UV units (0–1). */
+  /** Radius of the colour flashlight, in UV units (0–1). Playground default 0.5. */
   revealRadius?: number;
   /** Brightness bias of the dither, 0–1 (0.5 = neutral). */
   threshold?: number;
-  /** Force the full-colour state (e.g. while a parent card is hovered/open). */
+  /** Force the revealed state (e.g. while a parent card is hovered). */
   revealed?: boolean;
   /** Disable pointer interaction (static two-tone only, unless `revealed`). */
   interactive?: boolean;
@@ -143,11 +153,11 @@ export function DitherReveal({
   alt,
   dark = "--ink",
   light = "--paper",
-  accent = "--accent",
-  reveal: revealMode = "palette",
   wave = 1,
+  soft = 0.4,
+  strength = 0.5,
   pixelSize = 2,
-  revealRadius = 0.35,
+  revealRadius = 0.5,
   threshold = 0.5,
   revealed = false,
   interactive = true,
@@ -209,9 +219,9 @@ export function DitherReveal({
       cover: u("uCoverScale"),
       dark: u("uDark"),
       light: u("uLight"),
-      accent: u("uAccent"),
-      wave: u("uWave"),
-      photo: u("uPhoto"),
+      amp: u("uAmp"),
+      soft: u("uSoft"),
+      strength: u("uStrength"),
     };
 
     const tex = gl.createTexture();
@@ -228,13 +238,14 @@ export function DitherReveal({
     let disposed = false;
     let active = 0;
     let reveal = stateRef.current.revealed ? 1 : 0;
-    const start = performance.now();
+    // Wave clock: advances only while the pointer is over the image.
+    let clock = 0;
+    let last = performance.now();
     const reduced = prefersReducedMotion();
 
     const setColors = () => {
       gl.uniform3fv(U.dark, resolveColor(dark, wrap));
       gl.uniform3fv(U.light, resolveColor(light, wrap));
-      gl.uniform3fv(U.accent, resolveColor(accent, wrap));
     };
 
     const resize = () => {
@@ -257,7 +268,7 @@ export function DitherReveal({
 
     const draw = () => {
       if (!ready || disposed) return;
-      gl.uniform1f(U.time, (performance.now() - start) / 1000);
+      gl.uniform1f(U.time, clock);
       gl.uniform2f(U.mouse, stateRef.current.mouse[0], stateRef.current.mouse[1]);
       gl.uniform1f(U.active, active);
       gl.uniform1f(U.reveal, reveal);
@@ -268,6 +279,9 @@ export function DitherReveal({
     const tick = () => {
       raf = 0;
       const s = stateRef.current;
+      const now = performance.now();
+      clock += (Math.min(now - last, 100) / 1000) * active;
+      last = now;
       const targetActive = s.hover && !reduced ? 1 : 0;
       const targetReveal = s.revealed || (reduced && s.hover) ? 1 : 0;
       const k = reduced ? 1 : 0.1;
@@ -279,15 +293,19 @@ export function DitherReveal({
       if (active > 0 || reveal !== targetReveal) raf = requestAnimationFrame(tick);
     };
     const kick = () => {
-      if (!raf && !disposed) raf = requestAnimationFrame(tick);
+      if (!raf && !disposed) {
+        last = performance.now();
+        raf = requestAnimationFrame(tick);
+      }
     };
     kickRef.current = kick;
 
     gl.uniform1f(U.radius, revealRadius);
     gl.uniform1f(U.motion, reduced ? 0 : 1);
     gl.uniform1f(U.threshold, threshold);
-    gl.uniform1f(U.wave, Math.min(1, Math.max(0, wave)));
-    gl.uniform1f(U.photo, revealMode === "photo" ? 1 : 0);
+    gl.uniform1f(U.amp, reduced ? 0 : WAVE_AMPLITUDE * Math.min(1, Math.max(0, wave)));
+    gl.uniform1f(U.soft, Math.min(1, Math.max(0, soft)));
+    gl.uniform1f(U.strength, Math.min(1, Math.max(0, strength)));
     setColors();
 
     const upload = (source: TexImageSource, aspect: number) => {
@@ -354,7 +372,7 @@ export function DitherReveal({
       // re-runs (StrictMode in dev, a prop change), and getContext() would hand
       // the next run the same, now-dead context. The browser frees it with the canvas.
     };
-  }, [src, dark, light, accent, revealMode, wave, pixelSize, revealRadius, threshold, interactive]);
+  }, [src, dark, light, wave, soft, strength, pixelSize, revealRadius, threshold, interactive]);
 
   return (
     <div

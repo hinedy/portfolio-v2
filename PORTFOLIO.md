@@ -190,9 +190,12 @@ Three case studies, in this order: MedX, Revixir, SupplyTech. Order sets the
 #### Home card vs. case page
 
 - **Home (`#evidence`)** renders a short card per case study
-  (`CaseStudyCard` in `src/components/CaseStudy.tsx`): mark, `Case NN /
-  Category`, title, `owned`, `decision surface`, the cover (two-tone), the `thesis`, and a
-  `read the case →` link to `/work/:slug`. No external `url` on the card.
+  (`CaseStudyCard` in `src/components/CaseStudy.tsx`) in two columns. The
+  narrow left column holds `Case NN / Category`, the title, a small 4:3
+  sketch cover under the title, then `owned` and `decision surface`. The
+  wide right column holds the `thesis` as the headline, a one-sentence
+  snippet (the first sentence of `context`), and a `read the case →` link
+  to `/work/:slug`. No mark and no external `url` on the card.
 - **Case page (`/work/:slug`)** renders the full six-part write-up
   (`CaseStudyFull`, same file) in the same spec-sheet layout, with the same two-tone cover, the title
   as the page `<h1>`, the external `url`, a back link to `/#evidence`, and
@@ -225,38 +228,49 @@ as an inline monochrome SVG at the top of the left aside (above the
 #### Case-study cover (optional)
 
 Each case study may set `cover: { field, bloom, ink, signal }` in
-`content.ts`. It renders as a full-width plate at the top of the right
-column, above the `thesis`, on both the home card and the case page
-(`CaseFigure` in `src/components/CaseStudy.tsx`): 16:9 on mobile, 12:5 from
-`md` up, with a 1px `border-rule` frame and a mono caption row below it,
-`Fig. NN / {title}`. Rules:
+`content.ts`. `CaseCover` (`src/components/CaseCover.tsx`) paints it in two
+variants from the same field and inks:
 
-- **Home card and case page alike:** two-tone, palette tones under the
-  cursor. The caption has a `hover for tone` hint on the right, shown on
-  hover-capable devices only. The case page does not switch to full
-  colour on open: the cover stays dithered.
-- **Reveal colours come from the palette, never the source.** Every
-  `DitherReveal` defaults to `reveal="palette"`: the source's light and
-  shade are tone-mapped onto `--ink` → `--accent` → `--paper`, so no hue
-  outside the site palette appears anywhere. `reveal="photo"` exists but
-  no page uses it.
-
-- The source is painted in code on a canvas (`src/components/CaseCover.tsx`).
-  It is the case study's mark geometry, ported 1:1 from
-  `src/components/marks/`, on a per-client colour field: a light-to-mid
-  gradient (`field`), one soft `bloom`, a hairline spec grid, the mark body
-  in a deep `ink` and its one highlighted element in `signal`. It is never
-  a screenshot and never shows client data.
-- It renders through `DitherReveal`: a two-tone Bayer 4×4 dither in
-  `--ink` on `--paper`, so it follows `.dark`. The field stays light and
-  the mark stays deep, so luminance carries both the dithered state and the
-  palette tones under the cursor.
-- On the home card it is still until the pointer arrives. Hover gives the
-  ripple and the palette-tone flashlight. Reduced motion keeps the still
-  frame and swaps to palette tones on hover with no wave.
+- **Home card, `variant="sketch"`:** a small 4:3 plate in the left column
+  under the title, with a mono caption `Fig. NN` (plus `/ hover for colour`
+  on hover-capable devices). It is a schematic of the product in an app
+  window: an operations dashboard for MedX, a permissions grid for Revixir,
+  a warehouse map for SupplyTech. Strokes stay thick so the dither keeps
+  them solid at card size.
+- **Case page, `variant="mark"`:** a full-width plate at the top of the
+  right column (`CaseFigure`), 16:9 on mobile and 12:5 from `md` up, with a
+  `border-rule` frame and the caption `Fig. NN / {title}` plus the hover
+  hint. It is the case study's mark geometry, ported 1:1 from
+  `src/components/marks/`, on the field: a light-to-mid gradient
+  (`field`), one soft `bloom`, a hairline spec grid, the mark body in a deep
+  `ink` and its one highlighted element in `signal`. It stays dithered when
+  the case is opened.
+- Both are painted in code. Never a screenshot, never client data.
+- Both render through `DitherReveal` (see "Dither reveal" below). The field
+  stays light and the ink stays deep, so luminance carries the dithered
+  state.
 - Client-only: SSR and the first client render get an empty `bg-paper`
   plate of the same size, so nothing shifts on hydrate.
 - If `cover` (or `mark`) is omitted, render nothing — no placeholder plate.
+
+#### Dither reveal (every dithered image)
+
+`src/components/DitherReveal.tsx` is a WebGL port of image-wave-reveal and
+is shared by the hero plate, the case covers and the post plates.
+
+- **Motion follows the image-wave-reveal playground's default controls:**
+  reveal radius 0.5, softness 1, pixel size 2, wave speed 0.2, wave
+  frequency 0.7, wave amplitude 0.5, mouse radius 0.5. At frequency 0.7 the
+  wave is one slow, wide sway, not a ripple pattern. The image is zoomed in
+  just enough that the sway never shows an edge.
+- **Still until the pointer arrives.** The wave's clock runs only while
+  the pointer is over the image, so nothing moves on load or at idle.
+- **The colour is very faint.** The flashlight shows the source's own
+  colours, calmed (35% toward grey) and lifted toward `--paper` (`soft`,
+  0.4), at half strength over the dither at most (`strength`, 0.5), so the
+  revealed view stays close to the dithered one.
+- Reduced motion: the still frame only; hover fades in the same faint
+  colour with no wave.
 
 ### 03 / HOW I DECIDE
 
@@ -287,11 +301,10 @@ is a bitten cookie with a trail of crumbs. No client data, no photos.
   /blog index it's a small thumbnail per row. Both render through
   `src/components/PostArt.tsx`, which wraps `DitherReveal`.
 - Two tones only, `--ink` on `--paper`, so it inverts under `.dark`.
-  Still until the pointer arrives. The post plate gets the palette-tone
-  flashlight on hover. The index thumbnail switches to palette tones
-  (ink, accent, paper) while its row is hovered or focused, never to the
-  source's own colours. Reduced motion keeps the still frame and swaps
-  tones with no wave.
+  Still until the pointer arrives. The post plate gets the faint colour
+  flashlight on hover (see "Dither reveal"). The index thumbnail shows the
+  same faint colour while its row is hovered or focused. Reduced motion
+  keeps the still frame and fades the colour in with no wave.
 - Not on the home Writing list.
 - Adding or retitling a post: run `node scripts/generate-post-art.mjs`
   and commit the PNGs it writes. The build doesn't run it. Unknown slugs
@@ -369,9 +382,9 @@ Also locked:
   2-tone Bayer 4×4"). It is a figure caption, not the annotation motif.
   Rendered by `src/components/HeroPlate.tsx` through `DitherReveal`: two
   tones, `--ink` on `--paper`, so it follows `.dark`. It is still on mount
-  and at idle. The cursor brings the palette-tone flashlight with a faint,
-  slow drift (`wave={0.2}`) rather than the full image-wave-reveal ripple,
-  and under reduced motion hover swaps to palette tones with no wave. Without
+  and at idle. The cursor brings the faint colour flashlight and the slow,
+  wide wave of the playground defaults (see "Dither reveal"); under reduced
+  motion hover fades the colour in with no wave. Without
   WebGL the plate is not rendered.
 - Plate source: `src/lib/hero-plate.ts`, the one place the picture comes
   from. `HERO_PLATE_SOURCE = null` draws an abstract calibration chart on

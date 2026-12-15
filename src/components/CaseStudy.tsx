@@ -65,7 +65,7 @@ function CaseAside({
 
 /**
  * Dithered cover plate (PORTFOLIO.md §6 02, "Case-study cover"). Two-tone on the
- * home card and the case page alike; hover lights it in palette tones.
+ * home card and the case page alike; hover brings up a faint wash of colour.
  */
 function CaseFigure({ cs, revealed }: { cs: CaseStudy; revealed: boolean }) {
   if (!("cover" in cs) || !cs.cover || !(cs.mark in MARKS)) return null;
@@ -81,7 +81,7 @@ function CaseFigure({ cs, revealed }: { cs: CaseStudy; revealed: boolean }) {
         <span>
           Fig. {caseNumber(cs)} / {cs.title}
         </span>
-        {!revealed && <span className="hidden [@media(hover:hover)]:inline">hover for tone</span>}
+        {!revealed && <span className="hidden [@media(hover:hover)]:inline">hover for colour</span>}
       </figcaption>
     </figure>
   );
@@ -108,15 +108,58 @@ function Field({ label, body }: { label: string; body: string | readonly string[
   );
 }
 
-/** Short version for the home Evidence section; the full story lives on /work/{slug}. */
+/** First sentence of a field, for the home card's snippet. */
+function firstSentence(text: string): string {
+  const m = text.match(/^.*?[.!?](?=\s|$)/);
+  return m ? m[0] : text;
+}
+
+/**
+ * Short version for the home Evidence section; the full story lives on
+ * /work/{slug}. Narrow left column: case number, name, a small sketch of the
+ * product, role and stack. Wide right column: the thesis as the headline, a
+ * one-sentence snippet of what the product is, and the link to the case.
+ */
 export function CaseStudyCard({ cs }: { cs: CaseStudy }) {
+  const hasCover = "cover" in cs && !!cs.cover && cs.mark in MARKS;
   return (
     <article className="grid grid-cols-12 gap-x-6 border-t border-rule py-14 md:py-20">
-      <CaseAside cs={cs} headingAs="h3" showUrl={false} />
-      <div className="col-span-12 lg:col-span-9 min-w-0 space-y-8">
-        <CaseFigure cs={cs} revealed={false} />
+      <aside className="col-span-12 lg:col-span-3 min-w-0 space-y-5 mb-8 lg:mb-0">
+        <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+          Case {caseNumber(cs)} / {cs.category}
+        </div>
+        <h3 className="font-display text-6xl md:text-5xl lg:text-6xl xl:text-7xl text-ink break-words hyphens-auto">
+          {cs.title}
+        </h3>
+        {hasCover && (
+          <figure className="max-w-xs lg:max-w-none">
+            <CaseCover
+              mark={cs.mark as MarkKey}
+              cover={cs.cover}
+              variant="sketch"
+              className="aspect-[4/3] w-full border border-rule"
+            />
+            <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-widest text-muted-foreground">
+              Fig. {caseNumber(cs)}
+              <span className="hidden [@media(hover:hover)]:inline"> / hover for colour</span>
+            </figcaption>
+          </figure>
+        )}
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+          <dt>{microcopy.role}</dt>
+          <dd className="text-ink normal-case tracking-normal break-words min-w-0">{cs.owned}</dd>
+          <dt>{microcopy.tech}</dt>
+          <dd className="text-ink normal-case tracking-normal break-words min-w-0">
+            {cs.decisionSurface.join(", ")}
+          </dd>
+        </dl>
+      </aside>
+      <div className="col-span-12 lg:col-span-9 min-w-0 space-y-6 lg:pt-8">
         <p className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.05] text-ink break-words hyphens-auto text-pretty">
           {cs.thesis}
+        </p>
+        <p className="max-w-2xl text-[15px] md:text-base leading-relaxed text-ink/80 text-pretty">
+          {firstSentence(cs.context)}
         </p>
         <Link
           to="/work/$slug"

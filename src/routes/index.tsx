@@ -130,7 +130,7 @@ function Hero() {
             </div>
           </div>
           {/* Companion plate: Fig. 02, a dithered strip under the portrait.
-              Still until hover; the cursor reveals palette tones (§11). */}
+              Still until hover; the cursor brings a faint wash of colour (§11). */}
           <HeroPlate caption={hero.plateCaption} className="mt-3" />
           <HeroIndex />
         </div>

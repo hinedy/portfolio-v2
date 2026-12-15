@@ -112,7 +112,7 @@ function BlogIndex() {
   );
 }
 
-// Hovering anywhere on the row brings the plate to palette tones; the plate
+// Hovering anywhere on the row brings up the plate's faint colour; the plate
 // itself stays non-interactive so the whole row reads as one link.
 function PostRow({ post, index }: { post: PostMeta; index: number }) {
   const [hover, setHover] = useState(false);
