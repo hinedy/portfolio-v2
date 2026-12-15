@@ -15,23 +15,31 @@ export const CONTENT = {
   },
 
   nav: {
-    label: "Position · Evidence · Decisions · Writing · Contact",
+    label: "About · Work · How I decide · Writing · Lab · Contact",
+    // Plain menu labels. Section headings and anchor ids stay as they are — see PORTFOLIO.md §3.
     items: [
-      { href: "/#position", label: "Position" },
-      { href: "/#evidence", label: "Evidence" },
-      { href: "/#decisions", label: "How I Decide" }, // anchor id kept stable on purpose — only the visible label changed
+      { href: "/#position", label: "About" },
+      { href: "/#evidence", label: "Work" },
+      { href: "/#decisions", label: "How I decide" },
       { href: "/blog", label: "Writing" },
+      { href: "/#lab", label: "Lab" },
       { href: "/#contact", label: "Contact" },
     ],
     // Annotation motif intentionally NOT used here — see PORTFOLIO.md §4.
   },
 
   hero: {
+    // Rendered in the hero as "00 / HERO — spec sheet v2"; also the 00 entry
+    // of the section rail (PORTFOLIO.md §3).
+    sectionLabel: "00 / HERO",
     headline: "Software gets complicated long before it gets big.",
     sub: "I design interfaces around constraints, tradeoffs, and the people who have to maintain them.",
     // Full layout/motion/portrait spec: PORTFOLIO.md §11.
     // Portrait asset: ascii-portrait.ts (ASCII_PORTRAIT export).
     portraitAnnotation: "// rendered, not photographed",
+    // Companion plate caption (§11). Figure caption, NOT the annotation motif.
+    // Plate source: hero-plate.ts (HERO_PLATE_SOURCE / drawHeroPlateSource).
+    plateCaption: "Fig. 02 — Calibration chart, 2-tone Bayer 4×4",
     metadata: [
       { label: "DOCUMENT", value: "Portfolio Specification" },
       { label: "SYSTEMS", value: "Operational • Multi-tenant • Data-heavy" },
@@ -39,6 +47,10 @@ export const CONTENT = {
       { label: "EVIDENCE", value: "3 production case studies" },
       { label: "AUTHOR", value: "Ahmed Hinedy" },
     ],
+    // Hero index (PORTFOLIO.md §11b): a table of contents built entirely from
+    // evidence / writing / lab below. This label is the only string it adds,
+    // used as the nav's accessible name (group labels are the section labels).
+    indexLabel: "Index",
   },
 
   position: {
@@ -64,6 +76,7 @@ export const CONTENT = {
     caseStudies: [
       {
         title: "MedX",
+        slug: "medx", // page: /work/medx (PORTFOLIO.md §3, §6)
         category: "Production",
         mark: "medx-alt",
         url: "https://medxsvc.com",
@@ -95,6 +108,7 @@ export const CONTENT = {
       },
       {
         title: "Revixir",
+        slug: "revixir", // page: /work/revixir
         category: "Discontinued",
         mark: "revixir-alt",
         image: "/revixir-preview.png",
@@ -121,6 +135,7 @@ export const CONTENT = {
       },
       {
         title: "SupplyTech",
+        slug: "supplytech", // page: /work/supplytech
         category: "MVP",
         mark: "supplytech-alt",
         url: "https://supplytechsyg.com/",
@@ -261,7 +276,8 @@ export const CONTENT = {
     // MEDX-1090 had three dependent tickets branching off it in parallel.
     // Rows scale visual weight continuously by `weight` (0-5), not a binary linked/unlinked
     // toggle. Rows also get a hover annotation callout ("// evidence: {evidenceRefs.join(', ')}")
-    // that scrolls to and highlights the relevant line in that case study — PORTFOLIO.md §12.
+    // and navigate to the first referenced case study's page (/work/{slug}#what-we-changed),
+    // which highlights that case study's "What We Changed" block on arrival — PORTFOLIO.md §12.
   },
 
   signal: {
@@ -298,12 +314,21 @@ export const CONTENT = {
     sectionLabel: "05 / WRITING",
     question: "Can you articulate your reasoning?",
     note: "Content unchanged — restyle presentation only to match the spec-sheet system (PORTFOLIO.md §6).",
+    // `related` closes each post with one case study or Lab item (PORTFOLIO.md \u00a76, 05 / WRITING).
+    // `ref` is that item's `title`, same convention as decisions.evidenceRefs. `why` is one
+    // line in Ahmed's voice: only claim what both the post and the case/Lab text support.
+    // The "Next post" row is derived from publishedAt order, not stored here.
     posts: [
       {
         slug: "best-practices",
         title: "The Hidden Cost of \u201cBest Practices\u201d in Frontend Systems",
         publishedAt: "2026-01-27",
         summary: "Why practices tuned for code review often break under real product change",
+        related: {
+          kind: "lab",
+          ref: "codebase-guardrails",
+          why: "Same habit, different target. The post says keep renegotiating your practices; this skill goes looking for the decision that keeps letting a bug back in.",
+        },
       },
       {
         slug: "bundle",
@@ -311,6 +336,11 @@ export const CONTENT = {
         publishedAt: "2025-02-20",
         summary:
           "How we cut a React app's bundle from 1.54MB gzipped roughly in half: code-splitting, lazy loading, and dependency audits that actually moved the needle.",
+        related: {
+          kind: "case",
+          ref: "MedX",
+          why: "This is the MedX work. Same 49.5% cut, same react-pdf and xlsx pulled off the main bundle.",
+        },
       },
       {
         slug: "cookies",
@@ -318,6 +348,11 @@ export const CONTENT = {
         publishedAt: "2024-09-08",
         summary:
           "A practical guide to HTTP cookies: how Set-Cookie and Cookie headers work, the security attributes that matter, and when to reach for localStorage instead.",
+        related: {
+          kind: "case",
+          ref: "Revixir",
+          why: "The post is the browser half of auth. Revixir is where I built the other half: JWT rotation and impersonation sessions in Next.js middleware.",
+        },
       },
     ],
   },

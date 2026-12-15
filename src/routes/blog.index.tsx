@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CONTENT } from "@/lib/content";
 import { BlogShell } from "@/components/BlogShell";
 import { BlogIndexSkeleton } from "@/components/skeletons";
+import { PostArt } from "@/components/PostArt";
 import { listPosts, diffAgainstContentPosts, type PostMeta } from "@/lib/posts";
 
 export const Route = createFileRoute("/blog/")({
@@ -93,28 +95,7 @@ function BlogIndex() {
 
         <ol className="border-t border-rule">
           {posts.map((post: PostMeta, i: number) => (
-            <li key={post.slug} className="border-b border-rule">
-              <Link
-                to="/blog/$slug"
-                params={{ slug: post.slug }}
-                className="grid grid-cols-12 gap-x-6 py-8 md:py-10 group items-baseline"
-              >
-                <div className="col-span-12 md:col-span-3 font-mono text-[11px] uppercase tracking-widest text-muted-foreground mb-3 md:mb-0">
-                  <span className="text-ink">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="mx-2">·</span>
-                  <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-                </div>
-                <div className="col-span-12 md:col-span-9">
-                  <h2 className="font-display text-3xl md:text-5xl leading-[1.02] text-ink group-hover:text-accent transition-colors text-pretty">
-                    {post.title}
-                  </h2>
-                  <p className="mt-3 text-base md:text-lg text-ink/80 max-w-2xl text-pretty">{post.summary}</p>
-                  <div className="mt-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground group-hover:text-accent transition-colors">
-                    read →
-                  </div>
-                </div>
-              </Link>
-            </li>
+            <PostRow key={post.slug} post={post} index={i} />
           ))}
         </ol>
 
@@ -128,5 +109,49 @@ function BlogIndex() {
         </div>
       </section>
     </BlogShell>
+  );
+}
+
+// Hovering anywhere on the row brings up the plate's faint colour; the plate
+// itself stays non-interactive so the whole row reads as one link.
+function PostRow({ post, index }: { post: PostMeta; index: number }) {
+  const [hover, setHover] = useState(false);
+  return (
+    <li className="border-b border-rule">
+      <Link
+        to="/blog/$slug"
+        params={{ slug: post.slug }}
+        className="grid grid-cols-12 gap-x-6 py-8 md:py-10 group items-start"
+        onPointerEnter={(e) => e.pointerType !== "touch" && setHover(true)}
+        onPointerLeave={() => setHover(false)}
+        onFocus={() => setHover(true)}
+        onBlur={() => setHover(false)}
+      >
+        <div className="col-span-12 md:col-span-3 mb-3 md:mb-0">
+          <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground md:pt-3">
+            <span className="text-ink">{String(index + 1).padStart(2, "0")}</span>
+            <span className="mx-2">·</span>
+            <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          </div>
+          <PostArt
+            slug={post.slug}
+            revealed={hover}
+            interactive={false}
+            className="hidden md:block mt-5 w-28"
+          />
+        </div>
+        <div className="col-span-12 md:col-span-9">
+          <h2 className="font-display text-3xl md:text-5xl leading-[1.02] text-ink group-hover:text-accent transition-colors text-pretty">
+            {post.title}
+          </h2>
+          <p className="mt-3 text-base md:text-lg text-ink/80 max-w-2xl text-pretty">
+            {post.summary}
+          </p>
+          <div className="mt-4 font-mono text-[11px] uppercase tracking-widest text-muted-foreground group-hover:text-accent transition-colors">
+            read →
+          </div>
+        </div>
+      </Link>
+    </li>
   );
 }

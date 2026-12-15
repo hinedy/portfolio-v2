@@ -1,5 +1,7 @@
 import { CONTENT } from "./content";
 import { listPosts, getPost } from "./posts";
+import { caseStudyPath, getCaseStudy } from "./case-studies";
+import { getPostLinks } from "./related";
 
 // Machine-readable markdown variants of the site, served when a request
 // sends `Accept: text/markdown` (see server.ts). Content is serialized
@@ -15,6 +17,7 @@ function caseStudyMd(cs: (typeof CONTENT.evidence.caseStudies)[number]): string 
     `decision surface: ${cs.decisionSurface.join(", ")}`,
   ];
   if ("url" in cs && cs.url) meta.push(`link: ${cs.url}`);
+  meta.push(`page: ${SITE}${caseStudyPath(cs)}`);
   lines.push(`### ${cs.title} (${cs.category})`);
   lines.push("");
   lines.push(cs.thesis);
@@ -110,6 +113,15 @@ function homeMarkdown(): string {
   return out.join("\n").replace(/\n{3,}/g, "\n\n");
 }
 
+function casePageMarkdown(cs: (typeof CONTENT.evidence.caseStudies)[number]): string {
+  // Reuse the home serializer, promoting its h3 to the page title.
+  return [
+    caseStudyMd(cs).replace(/^### /, "# "),
+    "",
+    `Part of ${CONTENT.evidence.sectionLabel} in the portfolio of ${CONTENT.meta.name}: ${SITE}/`,
+  ].join("\n");
+}
+
 function blogIndexMarkdown(): string {
   const out: string[] = [];
   out.push("# Writing — Ahmed Hinedy");
@@ -135,10 +147,15 @@ function notFoundMarkdown(pathname: string): string {
     "",
     "Available pages:",
     `- [Index](${SITE}/): full portfolio`,
-    "- [/blog](https://hinedy.vercel.app/blog): essay index",
+    `- [/blog](${SITE}/blog): essay index`,
+    ...CONTENT.evidence.caseStudies.map(
+      (cs) => `- [${caseStudyPath(cs)}](${SITE}${caseStudyPath(cs)}): ${cs.title} case study`,
+    ),
     `- [/llms.txt](${SITE}/llms.txt): machine-readable site guide`,
     "",
-    "Known essay slugs: best-practices, bundle, cookies.",
+    `Known essay slugs: ${listPosts()
+      .map((p) => p.slug)
+      .join(", ")}.`,
   ].join("\n");
 }
 
@@ -147,6 +164,10 @@ export async function renderMarkdownRoute(
 ): Promise<{ status: number; body: string }> {
   if (pathname === "/" || pathname === "") return { status: 200, body: homeMarkdown() };
   if (pathname === "/blog") return { status: 200, body: blogIndexMarkdown() };
+  if (pathname.startsWith("/work/")) {
+    const cs = getCaseStudy(pathname.slice("/work/".length).replace(/\/$/, ""));
+    if (cs) return { status: 200, body: casePageMarkdown(cs) };
+  }
   const post = getPost(pathname.replace(/^\/blog\//, ""));
   if (pathname.startsWith("/blog/") && post) {
     return {
@@ -159,9 +180,24 @@ export async function renderMarkdownRoute(
         `Published ${post.publishedAt} by Ahmed Hinedy.`,
         "",
         post.body.trim(),
+        ...relatedMarkdown(post.slug),
       ].join("\n"),
     };
   }
   // ponytail: exact-match routing only; add per-section routes if agents ask
   return { status: 404, body: notFoundMarkdown(pathname) };
+}
+
+// Same two rows the post page ends with (PORTFOLIO.md §6, 05 / WRITING).
+function relatedMarkdown(slug: string): string[] {
+  const { related, next } = getPostLinks(slug);
+  const out: string[] = [];
+  if (related) {
+    const kind = related.kind === "case" ? "Case study" : "Lab";
+    out.push(
+      `- Related work: [${related.title}](${SITE}${related.href}) (${kind}). ${related.why}`,
+    );
+  }
+  if (next) out.push(`- Next post: [${next.title}](${SITE}/blog/${next.slug})`);
+  return out.length ? ["", "---", "", ...out] : [];
 }

@@ -68,24 +68,77 @@ random UI chrome.
 
 ## §3 — Information architecture
 
-Seven sections on the index route. Nav exposes five; two (Signal, Lab) are
-scroll-only.
+Seven sections on the index route. Nav exposes six; Signal is scroll-only.
 
-| #   | Section      | Anchor       | In nav                      |
-| --- | ------------ | ------------ | --------------------------- |
-| 01  | POSITION     | `#position`  | Yes                         |
-| 02  | EVIDENCE     | `#evidence`  | Yes                         |
-| 03  | HOW I DECIDE | `#decisions` | Yes (label: "How I Decide") |
-| 04  | SIGNAL       | `#signal`    | No                          |
-| 05  | WRITING      | `/blog`      | Yes (routes to blog index)  |
-| 06  | LAB          | `#lab`       | No                          |
-| 07  | CONTACT      | `#contact`   | Yes                         |
+| #   | Section      | Anchor       | Nav label                        |
+| --- | ------------ | ------------ | -------------------------------- |
+| 01  | POSITION     | `#position`  | "About"                          |
+| 02  | EVIDENCE     | `#evidence`  | "Work"                           |
+| 03  | HOW I DECIDE | `#decisions` | "How I decide"                   |
+| 04  | SIGNAL       | `#signal`    | — (not in nav)                   |
+| 05  | WRITING      | `/blog`      | "Writing" (routes to blog index) |
+| 06  | LAB          | `#lab`       | "Lab"                            |
+| 07  | CONTACT      | `#contact`   | "Contact"                        |
 
-The anchor id `#decisions` is intentionally kept even though the visible
-label is "How I Decide" — external links and prior conversation reference
-`#decisions`. Only the label changed.
+Nav labels are plain words a visitor doesn't have to decode. Section
+headings on the page keep their own names (POSITION, EVIDENCE, …); only the
+menu wording differs. Anchor ids never change with the label — external
+links and prior conversation reference them (e.g. `#decisions`, which
+predates the "How I decide" label).
 
 Blog lives at `/blog` and `/blog/:slug`, MDX-backed via `src/lib/posts.ts`.
+
+Each case study has its own page at `/work/:slug` (`src/routes/work.$slug.tsx`),
+keyed by the case study's `slug` in `content.ts`: `/work/medx`,
+`/work/revixir`, `/work/supplytech`. There is no `/work` index; the Evidence
+section on `/` is the index. Case pages are not in the nav.
+
+### Section rail (home only)
+
+At ≥1280px (Tailwind `xl`) the index route pins the section numbers 00–07
+in a thin mono rail, fixed and vertically centred in the left gutter, 92px
+left of the content column's edge and at least 24px from the window edge.
+To keep the numbers clear of the content on laptops, the home page (only)
+widens its left margin from 1280px: the column's left edge never sits
+closer than 108px to the window (`PageShell railRoom`, `.rail-room` in
+`styles.css`; header and footer move with it). That leaves about 56px of
+clear space on laptops and about 64px on wide screens, apart from the
+content and the halftone band behind section labels
+(`src/components/SectionRail.tsx`). 00 is the hero (`#top`, label
+`hero.sectionLabel`); 01–07 are the sections in the table above. Numbers
+and names are split from each section's `sectionLabel` in `content.ts` —
+never duplicated as strings. The current section (IntersectionObserver on
+a band ~40% down the viewport) is accent-coloured with a short leading
+rule and `aria-current="location"`; others are muted. Hover or focus
+reveals the section name; click is a plain in-page anchor jump. The only
+motion is the colour/opacity change on hover/active, and none under
+`prefers-reduced-motion`. Hidden below 1280px; the top bar and mobile menu
+remain the primary navigation.
+
+### Command menu (⌘K)
+
+An extra way in, not a replacement for the nav. `⌘K` / `Ctrl+K` toggles it
+on every page; `/` opens it when focus isn't in a text field. On desktop a
+`[ ⌘K ]` hint (`[ CTRL K ]` off Apple platforms) sits after the role line in
+the top bar; mobile has no trigger, since the `[ menu ]` sheet already lists
+every destination.
+
+- Built from scratch in `src/components/CommandMenu.tsx` (hotkey and label
+  hooks in `src/lib/command-menu.ts`). No palette library.
+- Every entry is derived from `CONTENT`, never retyped: Sections (nav items
+  plus Lab, in the order above; Signal stays out, matching the nav), Case
+  studies (each opens its page, `/work/{slug}`), Writing posts, Lab items
+  (external), and Actions (copy email, open
+  each `contact.social` profile).
+- Filter: substring on the label first, then hidden keywords (slug, decision
+  surface, thesis, Lab meta), then a tight in-order fuzzy match. With a query,
+  the best-matching group moves to the top.
+- Combobox + listbox pattern: `aria-activedescendant`, arrow keys and Enter,
+  Esc closes, focus trapped and returned to the trigger, body scroll locked.
+- Same spec-sheet chrome as the rest of the site: one ink rule border, mono
+  group labels, no radius, no shadow, no transitions. The caret is a static
+  accent block, so nothing animates while idle.
+- No `//` annotation inside it: it's UI chrome (§2).
 
 ---
 
@@ -104,6 +157,14 @@ See §2 for the allow/deny list. Additional rules:
 ## §6 — Section-by-section content spec
 
 All copy lives in `src/lib/content.ts` under the `CONTENT` const.
+
+Section-number labels on the index (`00 / Hero` and every `SectionHeader`
+label, `01`–`07`) sit on a quiet print texture: the `section-grain` utility
+in `src/styles.css`, a Bayer 4x4 dither ramp (5/16 → 0 over ~240px, in a
+band at least 256px wide and 10px above and below the label) in
+`--rule` over `--background`. Two colours, 2px cells, CSS mask only, never
+animated. It is print texture, not an annotation (§2) — don't spread it to
+other labels or the blog.
 
 ### 01 / POSITION
 
@@ -125,11 +186,31 @@ the same six-part structure:
    `detail` paragraph explaining the choice made and what was traded.
 6. `whatIdDoDifferently` — one paragraph, honest and specific.
 
-Plus metadata: `title`, `category` ("Production" | "Discontinued" | "MVP"),
-`url`, `image`, `owned` (role), `decisionSurface` (tech list), `thesis`
-(one-line claim the case study substantiates).
+Plus metadata: `title`, `slug` (URL segment for `/work/:slug`), `category`
+("Production" | "Discontinued" | "MVP"), `url`, `image`, `owned` (role),
+`decisionSurface` (tech list), `thesis` (one-line claim the case study
+substantiates).
 
-Three case studies, in this order: MedX, Revixir, SupplyTech.
+Three case studies, in this order: MedX, Revixir, SupplyTech. Order sets the
+`Case NN` number on both the home card and the case page.
+
+#### Home card vs. case page
+
+- **Home (`#evidence`)** renders a short card per case study
+  (`CaseStudyCard` in `src/components/CaseStudy.tsx`) in two columns. The
+  narrow left column holds the case's mark, `Case NN / Category`, the title,
+  then `owned` and `decision surface`. The
+  wide right column holds the `thesis` as the headline, a one-sentence
+  snippet (the first sentence of `context`), and a `read the case →` link
+  to `/work/:slug`. No image and no external `url` on the card.
+- **Case page (`/work/:slug`)** renders the full six-part write-up
+  (`CaseStudyFull`, same file) in the same spec-sheet layout, with no cover image, the title
+  as the page `<h1>`, the external `url`, a back link to `/#evidence`, and
+  a link to the next case study (wrapping from the last to the first). Its
+  own `<title>` (`{title} — {meta.name}`), description (`thesis`), og/twitter
+  tags and canonical are derived from `content.ts`.
+- The "What We Changed" block carries `id="what-we-changed"` — the target
+  of the Decisions cross-reference (§12).
 
 #### Case-study mark (optional)
 
@@ -151,6 +232,33 @@ as an inline monochrome SVG at the top of the left aside (above the
     visibly constricted to signal a bottleneck.
 - If `mark` is omitted, render nothing — no placeholder box.
 
+#### No case-study images
+
+Neither the home card nor the case page shows a cover, sketch or
+screenshot; the mark is the only picture a case study gets. Painted
+product sketches (home) and a wide dithered mark plate (case page) were
+tried and dropped: the sketches read as poor, and the plate read as an
+empty field around a small icon.
+
+#### Dither reveal (every dithered image)
+
+`src/components/DitherReveal.tsx` is a WebGL port of image-wave-reveal and
+is shared by the hero plate and the post plates.
+
+- **Motion follows the image-wave-reveal playground's default controls:**
+  reveal radius 0.5, softness 1, pixel size 2, wave speed 0.2, wave
+  frequency 0.7, wave amplitude 0.5, mouse radius 0.5. At frequency 0.7 the
+  wave is one slow, wide sway, not a ripple pattern. The image is zoomed in
+  just enough that the sway never shows an edge.
+- **Still until the pointer arrives.** The wave's clock runs only while
+  the pointer is over the image, so nothing moves on load or at idle.
+- **The colour is very faint.** The flashlight shows the source's own
+  colours, calmed (35% toward grey) and lifted toward `--paper` (`soft`,
+  0.4), at half strength over the dither at most (`strength`, 0.5), so the
+  revealed view stays close to the dithered one.
+- Reduced motion: the still frame only; hover fades in the same faint
+  colour with no wave.
+
 ### 03 / HOW I DECIDE
 
 See §12 for the full spec — table layout is load-bearing here.
@@ -167,6 +275,46 @@ text is preserved in content; truncation is a UI concern.
 Framing question: "Can you articulate your reasoning?" References blog
 posts by `slug`; actual content lives in `content/posts/*.mdx`. Do not
 duplicate post content into `content.ts`.
+
+#### Post plates
+
+Each post has a generative image seeded from its slug, one motif per essay:
+`best-practices` is a tidy grid that drifts and fades further down,
+`bundle` is a treemap cut in half (dense top, pale bottom), and `cookies`
+is a bitten cookie with a trail of crumbs. No client data, no photos.
+
+- Source: `public/post-art/{slug}.png` (full colour, portrait 456:630).
+- On the post page it sits in the left meta column under the date. In the
+  /blog index it's a small thumbnail per row. Both render through
+  `src/components/PostArt.tsx`, which wraps `DitherReveal`.
+- Two tones only, `--ink` on `--paper`, so it inverts under `.dark`.
+  Still until the pointer arrives. The post plate gets the faint colour
+  flashlight on hover (see "Dither reveal"). The index thumbnail shows the
+  same faint colour while its row is hovered or focused. Reduced motion
+  keeps the still frame and fades the colour in with no wave.
+- Not on the home Writing list.
+- Adding or retitling a post: run `node scripts/generate-post-art.mjs`
+  and commit the PNGs it writes. The build doesn't run it. Unknown slugs
+  fall back to the grid motif.
+
+#### Related block (end of each post)
+
+Every `/blog/:slug` page ends with a ruled two-row table, mono row
+labels, no card chrome, placed above "← all writing":
+
+- **Related work** — one case study or Lab item. Stored per post in
+  `writing.posts[].related` as `{ kind: "case" | "lab", ref, why }`.
+  `ref` is the item's `title` (same convention as `evidenceRefs`); `why`
+  is one line in Ahmed's voice. Only claim a connection that both the
+  post and the case/Lab text support. An unknown `ref` throws.
+- **Next post** — derived, not stored: the next post in publish order
+  (oldest → newest), the newest wrapping back to the oldest.
+
+A case study links to its own page, `/work/{slug}` (e.g. `/work/medx`);
+a Lab item links to its row on the home page, `#lab-{slug}` (e.g.
+`#lab-codebase-guardrails`). Lab anchors come from `itemAnchorId()` in
+`src/lib/related.ts`; don't rename a title without expecting its anchor to
+change.
 
 ### 06 / LAB
 
@@ -215,6 +363,22 @@ Also locked:
   `// rendered, not photographed`.
 - Motion: subtle only. No parallax, no auto-playing video, no scroll-jacking.
   The portrait may animate on mount; nothing else in the hero should.
+- Companion plate: a 3:1 dithered strip directly under the portrait, the
+  same width, in a `border-rule` / `bg-paper` frame, captioned like a
+  spec-sheet figure (`hero.plateCaption`, "Fig. 02 — Calibration chart,
+  2-tone Bayer 4×4"). It is a figure caption, not the annotation motif.
+  Rendered by `src/components/HeroPlate.tsx` through `DitherReveal`: two
+  tones, `--ink` on `--paper`, so it follows `.dark`. It is still on mount
+  and at idle. The cursor brings the faint colour flashlight and the slow,
+  wide wave of the playground defaults (see "Dither reveal"); under reduced
+  motion hover fades the colour in with no wave. Without
+  WebGL the plate is not rendered.
+- Plate source: `src/lib/hero-plate.ts`, the one place the picture comes
+  from. `HERO_PLATE_SOURCE = null` draws an abstract calibration chart on
+  a canvas: a graded disc, an off-axis slab, colour bars and a grey wedge
+  on a gridded sheet. Set it to a same-origin path in `/public` to use a
+  real image instead (wide images suit the 3:1 crop). Never client
+  screenshots.
 - Typography: headline in `Big Shoulders Display`, body in `Inter`,
   annotations in `Space Mono`. This trio is the entire type system.
 
@@ -244,6 +408,30 @@ portrait) for stacked layouts.
 - **Content rule**: every value must be derived from existing data in
   `content.ts`. If a future edit changes case study count or author name,
   this block must be updated in the same change (see §14).
+
+---
+
+## §11b — Hero index
+
+A slim line of links under the hero plate (Fig. 02), in the plate's column,
+so the headline side stays as it is. It is a `nav` (accessible name
+`hero.indexLabel`, "Index") under a `border-rule` top rule, one row per
+group, the group name taken from its section label without the number:
+
+| Group      | Links                               | Link target                      |
+| ---------- | ----------------------------------- | -------------------------------- |
+| `EVIDENCE` | every `evidence.caseStudies` title  | `/work/{slug}` (the case page)   |
+| `WRITING`  | the newest post by `publishedAt`    | `/blog/{slug}`                   |
+| `LAB`      | every `lab.items` title             | `#lab-{slug(title)}` on `/`      |
+
+- Mono 11px; group names muted, links in `--ink` with a `--rule` underline
+  that turns `--accent` on hover. Visible focus ring. No other motion.
+- Links wrap within the row; a long title truncates. No numbers, leaders
+  or right tags: it is a way in, not a second table of contents.
+- Every string comes from `content.ts`. The only new copy is
+  `hero.indexLabel`. Lab `li`s carry the matching stable ids (`lab-…`)
+  through `itemAnchorId` in `src/lib/related.ts`.
+- Lab links stay on the site (on-page anchor), not the item's external URL.
 
 ---
 
@@ -311,7 +499,11 @@ consulting-speak.
 - Rows with `evidenceRefs.length > 0` render as `<button>`, hover with
   `bg-paper`, and reveal an annotation callout
   `// evidence: {evidenceRefs.join(", ")}`.
-- Clicking scrolls to and highlights the relevant Evidence case study.
+- Clicking navigates to the first referenced case study's page at
+  `/work/{slug}#what-we-changed` (titles resolve to slugs via
+  `src/lib/case-studies.ts`). On arrival that block is centered and
+  briefly highlighted. Rows with more than one ref still go to the first;
+  the callout lists all of them.
 - Rows with `evidenceRefs: []` render as `<div>` — no hover, no callout,
   standard weight. Do NOT add placeholder or fake references to
   "activate" a row visually.
@@ -343,7 +535,8 @@ No screenshots, no cards, no status badges beyond the `state` value.
 The layout must support N items but ships with only the ones that
 genuinely exist — no placeholders.
 
-Not in the top nav. Reached by scroll only, same treatment as Signal.
+In the top nav as "Lab" (anchor `#lab`). Signal stays scroll-only. Also listed in the command menu (§3), with each Lab item
+as an external link.
 
 ---
 
@@ -386,7 +579,10 @@ Requests sending `Accept: text/markdown` are answered by
 
 - `/` → full portfolio serialized from `CONTENT`.
 - `/blog` → essay index.
-- `/blog/{slug}` → post title/date + raw MDX body.
+- `/blog/{slug}` → post title/date + raw MDX body, then the Related
+  work and Next post lines (§6, 05 / WRITING).
+- `/work/{slug}` → that case study in full (same serializer as `/`).
+  `/` keeps every case study in full and adds each one's page URL.
 - Anything else → real 404 with a markdown body listing available pages.
 - `/api/*` is excluded from negotiation.
 
@@ -398,5 +594,27 @@ per §14.
 
 Root head ships `Person` + `WebSite` blocks derived from `content.ts`
 (`name`, `description`, `sameAs` from `contact.social`, `knowsAbout`).
-Blog posts ship `Article`. Fields must stay derived from `content.ts`, not
-hardcoded duplicates.
+Blog posts ship `Article`. Case pages (`/work/{slug}`) ship `Article` too
+(headline from `title` + `thesis`, description from `context`, keywords from
+`decisionSurface`, author from `meta`). Fields must stay derived from
+`content.ts`, not hardcoded duplicates.
+
+### Sitemap
+
+`scripts/generate-sitemap.mjs` (runs before `vite build`) lists `/`, `/blog`,
+every `/blog/{slug}`, and every `/work/{slug}`. Case slugs are read from the
+`evidence.caseStudies` block of `content.ts`.
+
+### Share images
+
+- Site, home and /blog: `public/og-default.png`.
+- Each post: `public/og/{slug}.png`, a 1200x630 card baked by
+  `scripts/generate-post-art.mjs`. The card has the title and date in the
+  og-card layout (Big Shoulders and Space Mono, rendered with
+  `@vercel/og`), with the post's plate as a Bayer-dithered panel on the
+  right. It's a 1-bit PNG whose palette has exactly two entries, `--ink`
+  #17110d and `--paper` #f4f0e7. The accent bar is drawn in ink, so the
+  card stays two-colour.
+- `blog.$slug.tsx` points `og:image` and `twitter:image` at the post's
+  card and sets width, height and alt. `/api/og?title=` still works as
+  a generic card but no page references it.
