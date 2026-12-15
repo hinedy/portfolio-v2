@@ -397,3 +397,16 @@
   letter-spacing: 0.06em;
   color: var(--color-muted-foreground);
 }
+
+/* Room for the home page's section rail (PORTFOLIO.md §3, SectionRail.tsx).
+   From 1280px the page column's left edge never sits closer than 128px to
+   the window, so the rail (24px from the window edge) keeps about 76px of
+   clear space on laptops. Past ~1616px the centred 1440px column already
+   has that room and this adds nothing. Unlayered, so it wins over the
+   md:px-10 utility. Header, page and footer all move together. */
+@media (min-width: 1280px) {
+  .rail-room .max-w-\[1440px\] {
+    padding-left: clamp(2.5rem, calc(8rem - (100vw - 1440px) / 2), 8rem);
+  }
+}
+

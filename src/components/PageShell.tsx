@@ -113,9 +113,16 @@ function Footer() {
   );
 }
 
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({
+  children,
+  railRoom = false,
+}: {
+  children: ReactNode;
+  /** Widen the left margin on laptop screens so the section rail has room (styles.css `.rail-room`). */
+  railRoom?: boolean;
+}) {
   return (
-    <main className="min-h-screen bg-background text-ink">
+    <main className={`min-h-screen bg-background text-ink${railRoom ? " rail-room" : ""}`}>
       <TopBar />
       {children}
       <Footer />

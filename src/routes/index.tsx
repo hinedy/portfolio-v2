@@ -510,7 +510,7 @@ function Contact() {
 
 function HomePage() {
   return (
-    <PageShell>
+    <PageShell railRoom>
       <SectionRail sections={RAIL_SECTIONS} />
       <Hero />
       <Position />

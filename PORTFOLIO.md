@@ -95,12 +95,15 @@ section on `/` is the index. Case pages are not in the nav.
 
 ### Section rail (home only)
 
-At ≥1600px the index route pins the section numbers 00–07 in a thin mono
-rail, fixed and vertically centred in the left gutter, 140px left of the
-content column's edge and at least 24px from the window edge. That leaves
-about 112px of clear space on wide screens and never less than ~68px, so
-the numbers read as part of the margin, well apart from the content and
-the halftone band behind section labels
+At ≥1280px (Tailwind `xl`) the index route pins the section numbers 00–07
+in a thin mono rail, fixed and vertically centred in the left gutter, 140px
+left of the content column's edge and at least 24px from the window edge.
+To keep the numbers clear of the content on laptops, the home page (only)
+widens its left margin from 1280px: the column's left edge never sits
+closer than 128px to the window (`PageShell railRoom`, `.rail-room` in
+`styles.css`; header and footer move with it). That leaves about 76px of
+clear space on laptops and about 112px on wide screens, apart from the
+content and the halftone band behind section labels
 (`src/components/SectionRail.tsx`). 00 is the hero (`#top`, label
 `hero.sectionLabel`); 01–07 are the sections in the table above. Numbers
 and names are split from each section's `sectionLabel` in `content.ts` —
@@ -109,9 +112,8 @@ a band ~40% down the viewport) is accent-coloured with a short leading
 rule and `aria-current="location"`; others are muted. Hover or focus
 reveals the section name; click is a plain in-page anchor jump. The only
 motion is the colour/opacity change on hover/active, and none under
-`prefers-reduced-motion`. Hidden below 1600px, where the gutter is too
-narrow to keep that space; the top bar and mobile menu remain the primary
-navigation.
+`prefers-reduced-motion`. Hidden below 1280px; the top bar and mobile menu
+remain the primary navigation.
 
 ### Command menu (⌘K)
 

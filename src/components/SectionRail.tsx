@@ -3,10 +3,11 @@ import { useEffect, useState } from "react";
 /* Section rail — the 00–07 section numbers pinned to the left gutter of the
    home page (PORTFOLIO.md §3). Active section comes from an
    IntersectionObserver watching a thin band across the viewport, so there is
-   no scroll listener and no layout reads on scroll. The numbers sit 140px
-   left of the content column's edge (about 112px of clear space), and never
-   closer than 24px to the window edge. Only rendered at ≥1600px, where that
-   still leaves at least ~68px between the numbers and the content. */
+   no scroll listener and no layout reads on scroll. Rendered from 1280px.
+   The numbers sit 140px left of the content column's edge on wide screens
+   (about 112px clear) and never closer than 24px to the window edge. On
+   laptops the home page widens its left margin (`.rail-room` in
+   styles.css) so about 76px stays clear there too. */
 
 export type RailSection = {
   /** DOM id of the section on the page. */
@@ -48,7 +49,7 @@ export function SectionRail({ sections }: { sections: readonly RailSection[] }) 
   return (
     <nav
       aria-label="Sections"
-      className="hidden min-[1600px]:block fixed z-40 top-1/2 -translate-y-1/2 left-[max(1.5rem,calc((100vw-1440px)/2-6.25rem))]"
+      className="hidden xl:block fixed z-40 top-1/2 -translate-y-1/2 left-[max(1.5rem,calc((100vw-1440px)/2-6.25rem))]"
     >
       <ol className="flex flex-col gap-3 font-mono text-[11px] tracking-wider uppercase">
         {sections.map((s) => {
