@@ -4,10 +4,10 @@ import { useEffect, useState } from "react";
    home page (PORTFOLIO.md §3). Active section comes from an
    IntersectionObserver watching a thin band across the viewport, so there is
    no scroll listener and no layout reads on scroll. Rendered from 1280px.
-   The numbers sit 140px left of the content column's edge on wide screens
-   (about 112px clear) and never closer than 24px to the window edge. On
+   The numbers sit 92px left of the content column's edge on wide screens
+   (about 64px clear) and never closer than 24px to the window edge. On
    laptops the home page widens its left margin (`.rail-room` in
-   styles.css) so about 76px stays clear there too. */
+   styles.css) so about 56px stays clear there. */
 
 export type RailSection = {
   /** DOM id of the section on the page. */
@@ -49,7 +49,7 @@ export function SectionRail({ sections }: { sections: readonly RailSection[] }) 
   return (
     <nav
       aria-label="Sections"
-      className="hidden xl:block fixed z-40 top-1/2 -translate-y-1/2 left-[max(1.5rem,calc((100vw-1440px)/2-6.25rem))]"
+      className="hidden xl:block fixed z-40 top-1/2 -translate-y-1/2 left-[max(1.5rem,calc((100vw-1440px)/2-3.25rem))]"
     >
       <ol className="flex flex-col gap-3 font-mono text-[11px] tracking-wider uppercase">
         {sections.map((s) => {

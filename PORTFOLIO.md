@@ -96,13 +96,13 @@ section on `/` is the index. Case pages are not in the nav.
 ### Section rail (home only)
 
 At ≥1280px (Tailwind `xl`) the index route pins the section numbers 00–07
-in a thin mono rail, fixed and vertically centred in the left gutter, 140px
+in a thin mono rail, fixed and vertically centred in the left gutter, 92px
 left of the content column's edge and at least 24px from the window edge.
 To keep the numbers clear of the content on laptops, the home page (only)
 widens its left margin from 1280px: the column's left edge never sits
-closer than 128px to the window (`PageShell railRoom`, `.rail-room` in
-`styles.css`; header and footer move with it). That leaves about 76px of
-clear space on laptops and about 112px on wide screens, apart from the
+closer than 108px to the window (`PageShell railRoom`, `.rail-room` in
+`styles.css`; header and footer move with it). That leaves about 56px of
+clear space on laptops and about 64px on wide screens, apart from the
 content and the halftone band behind section labels
 (`src/components/SectionRail.tsx`). 00 is the hero (`#top`, label
 `hero.sectionLabel`); 01–07 are the sections in the table above. Numbers
