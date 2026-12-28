@@ -61,13 +61,14 @@ section{padding:0 20px}
 
 /* clean: everything in one calm card */
 .card{width:min(100%,430px)}
-.card.clean{background:var(--w);border-radius:32px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:17px 10px;box-shadow:0 26px 60px rgb(110 32 0/.3)}
+.card.clean{background:var(--w);border-radius:30px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:12px 10px;box-shadow:0 26px 60px rgb(110 32 0/.3)}
 .clean .it{grid-column:1/-1}
 .clean .role{grid-column:1}.clean .lang{grid-column:2}
 .clean .role .q,.clean .lang .q{display:none}
-.clean .live{background:var(--peach);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:500;line-height:1.4}
+.clean .q{margin-bottom:6px;font-size:14.5px}
+.clean .live{background:var(--peach);border-radius:13px;padding:8px 14px;font-size:14px;font-weight:500;line-height:1.4}
 .clean .go{margin-top:2px}
-.clean .key{width:100%;min-height:60px;font-size:18px;border-radius:20px;background:var(--o);--h:6px}
+.clean .key{width:100%;min-height:56px;font-size:18px;border-radius:18px;background:var(--o);--h:6px;margin-bottom:6px}
 .clean .key.done{background:var(--ink)}
 
 /* mess: the same nodes, however they landed */
@@ -84,7 +85,7 @@ section{padding:0 20px}
 .mess .day{background:#e9eef9;border-radius:6px;padding:10px;border-top:14px solid #2459d3}
 .mess .day .seg{gap:2px}.mess .day .seg button{border-radius:0;font-size:13px;padding:0 7px;min-height:38px;font-family:Verdana,sans-serif;background:#fff}
 .mess .day .seg button[aria-pressed=true]{background:#1f9d55}
-.mess .pay{background:#fff;border-radius:40px;padding:4px 14px 4px 18px;box-shadow:0 2px 0 #1f9d55,0 0 0 2px #1f9d55;width:220px}
+.mess .pay{background:#fff;border-radius:40px;padding:4px 14px 4px 18px;box-shadow:0 2px 0 #1f9d55,0 0 0 2px #1f9d55;width:max-content}.mess .pay span{white-space:nowrap}
 .mess .pay[data-on] u,.mess .sw[aria-pressed=true] u{background:#1f9d55}
 .mess .role{background:#111;color:#fff;padding:8px;border-radius:8px}
 .mess .role .q{font-size:12px;margin-bottom:5px;font-family:"Courier New",monospace}
@@ -169,6 +170,7 @@ blockquote+p{margin-top:18px;font-size:16px!important}
  .arena{grid-column:2;grid-row:1/4;min-height:620px;margin:0}
  .ctl{grid-row:3;padding:22px 0 0;max-width:440px}
  .mess .key{height:104px;font-size:34px;padding:0 46px}
+ .clean .q{margin-bottom:9px;font-size:15px}.card.clean{padding:20px;gap:17px 10px}
  .card.mess{inset:4% 0;height:92%}
  .mess .it:not(.go){zoom:1.22}
  .ch .in{grid-template-columns:1fr 1fr;gap:72px;align-items:center}
@@ -234,11 +236,11 @@ const SPRING=getComputedStyle(document.documentElement).getPropertyValue('--spri
 const move=(el,frames,o)=>{if(calm)return null;try{return el.animate(frames,o)}catch{return el.animate(frames,{...o,easing:'cubic-bezier(.2,1.2,.3,1)'})}};
 
 /* ---------- the toy ---------- */
-const T={en:{as:'You are a',patient:'Patient',doctor:'Doctor',why:'Why are you coming?',check:'Check-up',pain:'Pain',refill:'Refill',where:'Where does it hurt?',head:'Head',back:'Back',knee:'Knee',day:'Which day?',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat',sun:'Sun',paynow:'Pay EGP 300 now',taken:'Thursday was just taken. You have Saturday.',book:'Book a visit',approve:'Approve visit',booked:'Booked',ok:'Approved'},
+const T={en:{as:'You are a',patient:'Patient',doctor:'Doctor',why:'Why are you coming?',check:'Check-up',pain:'Pain',refill:'Refill',where:'Where does it hurt?',head:'Head',back:'Back',knee:'Knee',day:'Which day?',wed:'Wed',thu:'Thu',fri:'Fri',sat:'Sat',sun:'Sun',paynow:'Pay EGP 300 now',taken:'Thursday just went. You have Saturday.',book:'Book a visit',approve:'Approve visit',booked:'Booked',ok:'Approved'},
  ar:{as:'أنت',patient:'مريض',doctor:'طبيب',why:'ما سبب الزيارة؟',check:'كشف',pain:'ألم',refill:'تجديد دواء',where:'أين الألم؟',head:'الرأس',back:'الظهر',knee:'الركبة',day:'أي يوم؟',wed:'أربعاء',thu:'خميس',fri:'جمعة',sat:'سبت',sun:'أحد',paynow:'ادفع ٣٠٠ ج.م الآن',taken:'حُجز الخميس للتو. لديك السبت.',book:'احجز زيارة',approve:'اعتمد الزيارة',booked:'تم الحجز',ok:'تم الاعتماد'}};
 const ASK=['','“Ask them why they\'re coming.”','“If it\'s pain, ask where it hurts.”','“We\'re closed on Fridays.”','“Some people pay first.”','“The doctor needs a different button.”','“Someone else just took that slot.”','“Oh, and in Arabic too.”'];
 const POS={why:[41,17,-5],where:[61,36,6],day:[45,55,-4],pay:[67,71,8],role:[25,38,-11],live:[62,7,4],lang:[85,53,-14]};
-const GO=[[50,50,0],[50,60,0],[51,70,-1],[48,82,2],[37,88,-3],[36,90,-4],[37,91,-5],[40,92,-6]];
+const GO=[[50,50,0],[50,60,0],[51,70,-1],[48,80,2],[37,85,-3],[35,86,-4],[36,87,-5],[38,88,-6]];
 const card=$('#card'),items=$$('.it',card),go=$('#go'),add=$('#add'),again=$('#again'),say=$('#say'),lab=$('span',add);
 const S={n:0,why:'pain',where:'back',day:'thu',role:'patient',lang:'en',pay:false,done:false,clean:false};
 const kind=el=>el.classList[1];
@@ -268,7 +270,8 @@ function untangle(){cancelAnimationFrame(raf);raf=0;add.style.setProperty('--p',
  travel(()=>{card.classList.replace('mess','clean');paint()},{dur:1150,gap:42,spin:POS});
  move(card,[{backgroundColor:'rgb(255 255 255/0)',boxShadow:'0 0 0 rgb(0 0 0/0)'},{backgroundColor:'#fff',boxShadow:'0 26px 60px rgb(110 32 0/.3)'}],{duration:480,delay:160,fill:'backwards',easing:'ease-out'});
  speak('Same seven requests, nothing dropped. It all works, so try it.',true);
- add.classList.add('plain');lab.textContent='See where I did this';again.hidden=false}
+ add.classList.add('plain');lab.textContent='See where I did this';again.hidden=false;
+ if(innerWidth<900)setTimeout(()=>{const b=card.getBoundingClientRect();scrollBy({top:b.top-Math.max(14,(innerHeight-b.height-96)/2),behavior:calm?'auto':'smooth'})},calm?0:260)}
 function hold(now){held=now-t0;const p=Math.min(1,held/HOLD);add.style.setProperty('--p',p);const k=p*2.2;for(const el of items)if(!el.hidden)el.style.translate=calm?'':`${(Math.random()-.5)*k}px ${(Math.random()-.5)*k}px`;
  if(p>=1){for(const el of items)el.style.translate='';untangle();return}raf=requestAnimationFrame(hold)}
 function drop(){if(!raf)return;cancelAnimationFrame(raf);raf=0;add.style.setProperty('--p',0);for(const el of items)el.style.translate='';if(held<HOLD)speak('Nearly. Keep it pressed until it lets go.',true)}
