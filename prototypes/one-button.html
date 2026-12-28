@@ -270,7 +270,7 @@ function untangle(){cancelAnimationFrame(raf);raf=0;add.style.setProperty('--p',
  travel(()=>{card.classList.replace('mess','clean');paint()},{dur:1150,gap:42,spin:POS});
  move(card,[{backgroundColor:'rgb(255 255 255/0)',boxShadow:'0 0 0 rgb(0 0 0/0)'},{backgroundColor:'#fff',boxShadow:'0 26px 60px rgb(110 32 0/.3)'}],{duration:480,delay:160,fill:'backwards',easing:'ease-out'});
  speak('Same seven requests, nothing dropped. It all works, so try it.',true);
- add.classList.add('plain');lab.textContent='See where I did this';again.hidden=false;
+ add.classList.add('plain');lab.textContent='Where I did this';again.hidden=false;
  if(innerWidth<900)setTimeout(()=>{const b=card.getBoundingClientRect();scrollBy({top:b.top-Math.max(14,(innerHeight-b.height-96)/2),behavior:calm?'auto':'smooth'})},calm?0:260)}
 function hold(now){held=now-t0;const p=Math.min(1,held/HOLD);add.style.setProperty('--p',p);const k=p*2.2;for(const el of items)if(!el.hidden)el.style.translate=calm?'':`${(Math.random()-.5)*k}px ${(Math.random()-.5)*k}px`;
  if(p>=1){for(const el of items)el.style.translate='';untangle();return}raf=requestAnimationFrame(hold)}

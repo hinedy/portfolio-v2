@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio directions</title>
+<meta name="claude:search" content="Three art directions for a personal portfolio, each a working prototype that opens full screen from a big poster: one orange button that grows into a mess and back, a lens that looks under the page, and a portrait made of dots. Below them, where the current site and its open pull requests stand and which direction to build.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800&family=Big+Shoulders+Display:wght@900&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15110d);--ink:light-dark(#1b120c,#f6f1ea);--mute:light-dark(#66594f,#b3a79c);--rule:light-dark(#ddd3ca,#3b322b);--o:#ff5c1a;--d:#1b120c;--p:#efe8df}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font:900 clamp(2.7rem,11vw,3.4rem)/.95 "Big Shoulders Display",Impact,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+header,.w{padding:40px 20px;max-width:1240px;margin:auto}
+header p{margin-top:14px;max-width:32em}
+:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+/* posters */
+.ps{display:grid}
+.po{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;height:min(82svh,660px);padding:24px 20px;text-decoration:none;overflow:hidden;isolation:isolate}
+.po .art{position:relative}
+.po h2{margin-bottom:8px}
+.po p{max-width:31em}
+.po .go{display:inline-flex;margin-top:16px;padding:12px 20px;font-weight:600;background:var(--d);color:#fff}
+.po .tag{font-weight:600}
+.a{background:var(--o);color:var(--d)}.a h2{font:800 clamp(2.1rem,9vw,2.7rem)/1.05 Alexandria,sans-serif;letter-spacing:-.035em}.a .go{border-radius:99px}
+.b{background:var(--d);color:#f6f1ea}.b .go{background:var(--o);color:var(--d)}
+.c{background:var(--p);color:var(--d)}
+.a .art{display:grid;place-items:center}
+.pile{position:relative;width:300px;height:300px;font:600 15px/1.2 Inter,sans-serif}
+.pile>*{position:absolute;transition:rotate .4s,translate .4s}
+.pile .k{left:34px;top:196px;padding:24px 38px;border-radius:28px;background:#fff;box-shadow:0 10px #c43d08;font:700 25px/1 Alexandria,sans-serif;letter-spacing:-.03em;rotate:-4deg;white-space:nowrap}
+.pile .q1{left:0;top:14px;padding:14px;background:#fff;box-shadow:3px 3px #9b3410;font:20px/1.2 Georgia,serif;rotate:-5deg}
+.pile .q2{right:0;top:70px;padding:16px 18px;background:#fff4a3;rotate:6deg}
+.pile .q3{left:8px;top:122px;padding:13px 16px;background:#111;color:#fff;border-radius:6px;font-family:ui-monospace,monospace;rotate:-9deg}
+.pile .q4{right:2px;top:150px;padding:14px 20px;border-radius:99px;background:#fff;border:2px solid #1f9d55;rotate:8deg}
+.pile .q5{right:8px;top:0;width:66px;height:66px;border-radius:50%;background:#fff;border:3px dashed #2459d3;color:#2459d3;display:grid;place-items:center;font-size:24px;rotate:12deg}
+.a:hover .pile>*{rotate:0deg}
+.b svg,.c canvas{position:absolute;inset:0;width:100%;height:100%}
+.b svg{overflow:visible}
+/* notes */
+.w{display:grid;gap:44px;padding-block:56px}
+.w p+p{margin-top:12px}.w p{max-width:36em}
+.w h2{margin-bottom:16px}
+.w ul{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.w li{padding:13px 0;border-bottom:1px solid var(--rule)}
+.w li b{display:block;font-weight:600}
+.w .s,.w li{color:var(--mute)}.w li b{color:var(--ink)}
+/* viewer */
+#v{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:var(--d)}
+#v[hidden]{display:none}
+#v iframe{flex:1;width:100%;border:0;background:var(--bg)}
+#v nav{display:flex;height:48px;flex:none}
+#v a{flex:1 1 auto;display:grid;place-items:center;padding:0 8px;color:#f6f1ea;font-size:15px;font-weight:500;text-decoration:none;white-space:nowrap}
+#v a[aria-current]{background:var(--o);color:var(--d);font-weight:600}
+#v a:focus-visible{outline-color:#fff}
+@media(min-width:900px){
+ header{padding:64px 40px 48px}header p{font-size:19px}
+ h1{font-size:5.2rem}
+ .ps{grid-template-columns:1fr 1fr}
+ .po{padding:40px;height:640px}
+ .a{grid-column:1/-1;grid-template:1fr/5fr 6fr;align-items:center;height:600px;padding-inline:max(40px,calc(50vw - 580px))}
+ .a .tx{order:-1}.a h2{font-size:4.6rem;margin-bottom:16px}.a p{font-size:19px}
+ .pile{zoom:1.5}
+ .b h2,.c h2{font-size:4rem}
+ .w{padding:88px 40px;grid-template-columns:1fr 1fr;gap:72px 80px}
+ #v a{flex:0 0 auto;padding:0 24px}#v a:first-child{margin-right:auto}
+}
+@media(prefers-reduced-motion:reduce){.pile>*{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Three ways forward for the portfolio</h1>
+<p>All three run. Tap one to open it full screen, then play with it: every figure answers to your hands.</p>
+</header>
+<main>
+<div class="ps">
+<a class="po a" href="#one-button"><span class="art" aria-hidden="true"><span class="pile"><span class="q1">Why are you coming?</span><span class="q5">ع</span><span class="q2">Where does it hurt?</span><span class="q3">You are a: doctor</span><span class="q4">Pay EGP 300 now</span><span class="k">Book a visit</span></span></span>
+<span class="tx"><h2>One button</h2><p>Mn nnnn. A nnnnnn nnnnnn nnnnnnnn nnnnnnnn nnnnn nn'n n nnnn. Ynn nnnn nn nnnnnnnn nn, nnn nn nnnnnnn n nnnn nnnn nnnn nnnnn.</p><span class="go">Open One button</span></span></a>
+<a class="po b" href="#look-underneath"><span class="art" aria-hidden="true"><svg id="th" fill="none"></svg></span>
+<span class="tx"><h2>Look underneath</h2><p>A calm page, and a round lens that shows what's holding it up. It's your own reveal, with something worth finding under it.</p><span class="go">Open Look underneath</span></span></a>
+<a class="po c" href="#one-sheet"><span class="art" aria-hidden="true"><canvas id="pt"></canvas></span>
+<span class="tx"><h2>One sheet of dots</h2><p>Your portrait as thousands of dots. The same dots rebuild themselves into a figure for every project.</p><span class="go">Open One sheet of dots</span></span></a>
+</div>
+<div class="w">
+<section><h2>nnn nnn nnnnnn</h2>
+<p>nn nnnnnn nnnnnnn n nnnnnnn nnn nnnn nnn nnnn, nnnnnnn nn nn nnn nnnn nnn nnnnnn. nnnn'n nnnn nnn, nnnnn nnnn nnnnn nnn nnnnn.</p>
+<p>nn nnnnn nnn nnn nnnnn, nnn nnn nnnnnn nnnnnnn nnn'nn nnnnn nn nn nnn. nn'n nnnnn, nnnn nnn nnnnnnn, nnn nnnn'n nn nnnnnnn.</p>
+<p>nn nnn nnnn nnnn nn n nnn nn nnnnn. nnn nnnn nnnnn nnnnnn nn nnnnn nnnn nn nnnn nnnn nnn nnnnn nnn nnnnn.</p></section>
+<section><h2>nnnn nnn nnnnn nnn nnnn nn</h2>
+<ul>
+<li><b>nnnn nnnnnnnnnn</b>nnnnnnn nn nnnn nnnnnnn nnnn nnn nnnnn nn nnnnn nnnn nnn nnnn. nnn nnnn nn nnnnnn nnnn n nnnnn nnn n nnn nn nnnn nnnn n nnnnn.</li>
+<li><b>nnn nnnnn nn nnnn</b>nnn nnnn nnnnnnn nn nnn nnnnn. nnnnnn nnnnn nn nnnn nnnn nnnn nnn nn, nn nn nnnn "nnnn nnnnn" nnnnnn nn nnnn "nnnnnn nnnnnnnn".</li>
+</ul></section>
+<section><h2>nnnnn nnn nnnn nnnnnn</h2>
+<p>nnn nnnn nnnn nnnn nnn nnnnn nnnnnnnnnn, nnnn nnnnn nnnnnn nnnnn nnnnnnnn nn nnnn. nnnnn'n nnnnnnn nn nnnnn nn nnnnn, nnn nnn nnnnnnnn nn nn nnnnn nnnn nnn nnnn nnnnnnnnnn.</p>
+<p>nnn nnnnnnnn nnnnnnn, #16, nn nnnnnn nn nnnn nnnnnnn nnn nnn nnnnnn nnnn nnnnn. nn'n nnnnn nnn nnnn nnnnnnnn.</p>
+<p>n nnnnn nnn nnnnnn nnnn nnnnnnnnn nnn nnnnnnn nnn nnnnnnn nnnnn nn nnn nn nnnn nnnnnnnnnnn nnnn nnn nnn nn nnn.</p></section>
+<section><h2>nnnn nnnn nnnnnnnn</h2>
+<ul>
+<li><b>#16, nnnnnnnnnn nnnnnnnn</b>nnnnn nnn nnnn nnnnnn nnnnn nnnnnnnn 15. nn nnnnnn, nnn nnnnnnn nnnnnnnnn. nnn nnnn nnnnn nnn nnnnn nnnn nnn, nnn n nnnn nn nnn nnnn nnnnnnn nnn nnnnnnn nnnnn nnnn nnnnnn nnnn-nn.</li>
+<li><b>#5 nn #15, nnn nnnn nnnn</b>nnn nnnnnn #16 nn nnnnnnnn nn nn. nnnn nnn nn nnnnnn nnnn nnn'nn nnnnnn.</li>
+<li><b>#2, nnn nnnn nnnn</b>nn nnn nnnnn nnnnn nnnn nnnnnnnn nnn nnnn. n nnnn'n nnnnn nn.</li>
+</ul></section>
+<section><h2>nnnn nnnnnnn nn #16</h2>
+<p>nn nnn nn nnnn nnn nnnnnn, n'n nnnn #16'n nnnn nnnnn nnn nnn nnn nnnn, nnn nnnnnnn nnn nnnn nnnn. nnn nnnnnn, nnn nnnnnn nnn nnn nnnnnn nnnnn nn.</p>
+<p>nn nnn nn nnnn nnnn nnnnnnnnnn nn nnn nnnn, nnnnnn nnn nnnnn nnnn #16 nn n nnn nnn nnnnnnn nnn nnn nnnnnnn nnnnnnn.</p></section>
+<section><h2>nnnn'n nnnnn nnnnn</h2>
+<ul>
+<li><b>nnnnnn nnnnnnn</b>nnn nnnnnn nnnnnn, nnn nnnnnnnnn nnn nnn nnnnnnn nn nnnnnnnnnn nnnn nnn nnnn nn. nnn nnnnnnn nnnnn nnnn nnnn nnnn nnnn.</li>
+<li><b>nnnnnn</b>n nnnnn nn, nn nnnnnn nnnn nn nnnnnn nnnnnn nnnn nnnn.</li>
+<li><b>nnnnn</b>nnn nnnn nn n nnnnn nnnnn nn nnnn nnnnn.</li>
+<li><b>nnn nnnnn nnn</b>nnnn nnnnn, nnn nnnn nnn nnnnnn nnnn'n nn nnn nn nnn nnnnn.</li>
+</ul></section>
+
+</div>
+</main>
+<div id="v" hidden><nav aria-label="Directions"><a href="#all">Back</a><a href="#one-button">One button</a><a href="#look-underneath">Underneath</a><a href="#one-sheet">Dots</a></nav></div>
+<script>
+{
+const $=s=>document.querySelector(s),FILES={'one-button':['one-button.html','One button'],'look-underneath':['x-ray.html','Look underneath'],'one-sheet':['one-sheet.html','One sheet of dots']};
+/* open a direction from the address, so Back works */
+const v=$('#v');let from=null;
+function route(){const k=location.hash.slice(1),f=FILES[k];v.querySelector('iframe')?.remove();v.hidden=!f;document.documentElement.style.overflow=f?'hidden':'';
+ if(!f){if(from)$(`.po[href="#${from}"]`).focus({preventScroll:true});from=null;return}
+ from=k;for(const a of v.querySelectorAll('a'))a.hash==='#'+k?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+ const i=document.createElement('iframe');i.title=f[1];i.allow='clipboard-write';
+ i.onload=()=>{try{const t=document.documentElement.dataset.theme;if(t)i.contentDocument.documentElement.dataset.theme=t}catch{}};
+ i.src=f[0];v.prepend(i)}
+addEventListener('hashchange',route);route();
+/* threads */
+let s=11;const rnd=()=>(s=(s*16807)%2147483647)/2147483647,N=[];for(let i=0;i<190;i++)N.push([rnd(),rnd(),rnd(),rnd(),rnd()]);
+function threads(){const e=$('#th'),w=e.clientWidth,h=e.clientHeight,cx=w*.56,cy=h*.46,R=Math.min(w*.46,h*.5);let d='';
+ for(const[a,b,c,f,g]of N){const p=t=>[cx+Math.cos(t*6.283)*R*Math.sqrt(c)*.86,cy+Math.sin(t*6.283)*R*Math.sqrt(f)*.42],[x,y]=p(a),[X,Y]=p(b),k=(g-.5)*R*1.5;d+=`M${x|0} ${y|0}C${x+k|0} ${y-k*.7|0} ${X-k|0} ${Y+k*.6|0} ${X|0} ${Y|0}`}
+ e.innerHTML=`<circle cx="${cx}" cy="${cy}" r="${R}" stroke="#f6f1ea" stroke-width="2"/><path d="${d}" stroke="#ff7a35" stroke-width="1.2"/>`}
+/* portrait */
+const PACK="a77cb2ecde4ba3bcba81/a70cde25ba4ba72/a66be37ca70/a64be42bcba65/a63be48ba62/a62ce51a61/a57be59a58/a56e63ca55/a55de64a55/a54ce66a54/a53ce69a52/a51be71a52/a50de73a51/a49ce75a50/a49de76a49/a49e20d10cd3e8d11e24ca48/a49ce17d8c9dcd4c7d7e23a48/a49be15d8c27d7e20a48/a50be13d7c32d5e19da47/a50de12d6c34d8e16da47/a51e11d5c37d7e17a47/a51e10d5c37d9e16ca46/a51e10d4c38d9e17a46/a51e10d4c38d10e16ba45/a51be8d5c41d5e18ca45/a52e8d5c24bc9dc8d4e17ba45/a52e7d8c13b2c3b8c5d3ede26a46/a52de6d8c7d2cdcdc3b12cdcd2e28ca46/a53e6d5e12d2cd3c2b5cbc5dcd3ed3c4d4e15ba46/a53ce4d3e13d3edcdc5b2c12dc9d6e12ba46/a54e5de4d3c21b2c17d9ede10a47/a54de4de3dc29dc6d4e2d2e7d2e11a47/a54be6d5cd5cd6c13d5cd4ede13d2e9d2eba43/a52cbae4ded4e13d3c4d3cd9e3d3ed4e17d3e2da43/a50d2c2d2e3d5e4dce6cd2ced7cd9ed4c7d4e2d3e7d2e2dc2a42/a50c3dc3de2d12c8d8cd5e2d24e9dc3a42/a50c3dc4ed10c8d19ed2c4d9c2d6e7d2ec3a42/a50bc7ed4c11d3c4d19c9d12e6d3ecba42/a51c2dcbc2d5c18d6c2d12c16d4e7dcd2ca42/a51c7d4c19d4c7d2ed6c16d4e6d2c2dca42/a51c2bc4d3c20d4c8d3e5c17d4e4ded2cdca42/a51c2b2c3d3c19d3c4b5c2d6e2c16d4e4d2ed3ba42/a52c4bc2d2c19dc12d8edc14d4e5de2d3a43/a52c3dc2bcdc23de2dc4ded2cd3ed2c13d4e8d2c2a43/a52c6bcd2c18dc2dc4d5c2d10c9d5e9dcda44/a53c2dc5d2c18d5c8d13c4dc2d5e8dc2ba44/a53bc4d2cd4c20d3c7d4e6d4c2d4ede9d2ca46/a55c6ded3c13d2cd6c2dc4d9e3ded6ed2e7cba48/a57c5ed5c9d6cd2c8d6e3d8e2d2ed2e6ba50/a62cd6c5d8c4d14e8d4ede2de7a51/a62bed9cd6cd16e10d5ed2ed2e6a51/a63e2d10c2d21e8d5e2de3d2e5a51/a63ced10cd4e3ded9cd7e4d7e3de6ba51/a64ed12cd12c3dc3d13e13a52/a64cd11c4d9c4dcd14e13da52/a65eded9c5d14ed12e13a53/a66e3d8c10dcdc2d4c2dcd2cd6e12a54/a66be2d9c14dcd3c6d5e11da55/a68e2d6ed3c19d3cd5e11ba55/a69ce3d7c19d8e12ba55/a69bd2e2d2e2d4cd2cd3c9d4e17ba55/a69bd5e4d11c8d4ede15deca53/a69bd3c3d2ed13cd10e12d2e2dbe2da51/a68ecd3c6de3d15e14d6edb2e3ca49/a66becbd2c8d2e5de21d10eb2de4ca47/a65dedbcd2c9d4c18d3e3d11b2ce6da45/a63ce3b2cdc10d4c16d18b3ce9ca42/a61ce4cb2cec11d2cdc14d19b3cde10da40/a57ce8cb2cedc11dc15d19cb3cd2e12ba37/a52cde12cb2cedc19dc6d10c2d7cb4cdce16ba33/a48de17cb3e2dc19d2c3d4c3d3c6d4b5cdce20ca29/a43ce22cb4ed2c20d5c14d3ba2b2c4e25ba24/a38cde26cb4cd3c38d2b2a2b2c3d2e28dcba18/a33bde31db5cd3c38b2a2b3c4e35dba13/a29be37b2a2b2cd4c35b2a2b4c4de40ba8/a23bce42cb2a2b2cd4c33b2a2b5c5e45cba2/a17cde48cb2a3b3cd4c30b2a3b4c6e49/a11cde54db2a3b4cd3c29b2a4b4c6e49/a5be61db7a3bcd3c26b2a4b4c2bc4e49/ace65dbab5a2b2abd2c25b2a4b5c3bc3e49/de66db6a5b2abcdc21bab2a3b6c2b3c2de48/e67db6a5b5ac12b2c6b5a3bab9c2de48/e67db7a5b2ab2a2bdc7b5c3ab3a2b3a4b7c2de48/e67dbab4a15bc6b5c3b2a3b2a5b2ab5c2de48/e67dbab4a17c6b4c3b4a7b4ab4c2de48/e68bab4a17bc12ab3a7b2ab6c3e48/e68b6a19bc10ab2a6b3ab6cbc2e48/e68b2a2b2a22bcd3c2baba6b3ab9c2e48/e68b2a2b3a24bc3ba3b2ab17e48/e68b3ab3a25bca6bab17e48/e68b3ab2a6ba28b18de47/e68b3ab2a34b19ce47/e68cb5a10b2a20b21ce47",rows=PACK.split('/').map(r=>{const o=[];r.replace(/([a-e])(\d*)/g,(_,c,n)=>{for(let i=+(n||1);i--;)o.push([0,.3,.5,.72,1]['abcde'.indexOf(c)])});return o});
+function face(){const c=$('#pt'),q=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(!w)return;c.width=w*q;c.height=h*q;const g=c.getContext('2d'),k=Math.min(w/560,h/700)*q,ox=w*q/2-350*k,oy=h*q-744*k+20*k;g.fillStyle='#1b120c';g.beginPath();
+ for(let j=0;j<186;j++)for(let i=j&1;i<175;i+=2){const t=((rows[j>>1]?.[i]||0)+(rows[Math.min(92,(j>>1)+(j&1))]?.[i]||0))/2;if(t>.04){const x=ox+(i*4+2)*k,y=oy+(j*4+2)*k,r=3.75*Math.sqrt(t)*k;g.moveTo(x+r,y);g.arc(x,y,r,0,7)}}g.fill()}
+const ro=new ResizeObserver(()=>{threads();face()});ro.observe($('#th'));ro.observe($('#pt'));
+}
+</script>
+</body>
+</html>
