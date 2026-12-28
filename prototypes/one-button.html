@@ -162,6 +162,9 @@ blockquote+p{margin-top:18px;font-size:16px!important}
 .end p{font-weight:600;font-size:17px}
 .ft{padding:26px 20px 34px;font-size:14px;font-weight:500}
 
+/* short phones, and phones showing this inside a frame: the next step always stays in reach */
+@media(max-width:899px){.arena:has(.mess)+.ctl{position:sticky;bottom:0;z-index:4;padding-bottom:max(14px,env(safe-area-inset-bottom));min-height:0}}
+@media(max-width:899px) and (max-height:759px){.play .bar{height:50px}.play h1{font-size:clamp(2rem,9.2vw,2.6rem);padding:0}.say{min-height:52px;margin-top:10px}.arena:has(.mess){min-height:348px;margin:4px 0 8px}.mess .it{zoom:.88}.mess .key{height:72px}}
 @media(min-width:900px){
  section{padding-inline:48px}
  h1{font-size:clamp(3.4rem,5.3vw,5.2rem)}h2{font-size:clamp(3rem,4.5vw,4.4rem)}
