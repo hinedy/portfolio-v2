@@ -89,7 +89,8 @@ function lattice(tone){const out=[];for(let j=0;j*STEP<H;j++)for(let i=j&1;i*STE
 /* on a dark page the same dots turn from shadow into light, so the face never reads as a negative */
 const spans=tones.map(r=>[r.findIndex(t=>t>0),r.length-1-[...r].reverse().findIndex(t=>t>0)]);
 const lit=t=>t<.5?1-t*.76:t<.72?.62-(t-.5)*1.45:.3-(t-.72)*.86;
-const portrait=[];for(let j=0;j<186;j++)for(let i=j&1;i<175;i+=2){const s=spans[j>>1];if(i<s[0]||i>s[1])continue;const t=((tones[j>>1][i]||0)+(tones[Math.min(92,(j>>1)+(j&1))]?.[i]||0))/2;portrait.push({x:i*STEP+2,y:j*STEP+2,day:t>.04?RMAX*Math.sqrt(t):0,night:RMAX*Math.sqrt(lit(t)),r:0})}
+const edge=(i,r)=>[r-1,r,r+1].some(k=>{const s=spans[k];return k<92&&(!s||i<s[0]+2||i>s[1]-2)});
+const portrait=[];for(let j=0;j<186;j++)for(let i=j&1;i<175;i+=2){const s=spans[j>>1];if(i<s[0]||i>s[1])continue;const t=((tones[j>>1][i]||0)+(tones[Math.min(92,(j>>1)+(j&1))]?.[i]||0))/2;portrait.push({x:i*STEP+2,y:j*STEP+2,day:t>.04?RMAX*Math.sqrt(t):0,night:RMAX*Math.sqrt(edge(i,j>>1)?lit(Math.max(t,.94)):lit(t)),r:0})}
 function drawn(fn){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=g.strokeStyle='#000';g.lineCap=g.lineJoin='round';fn(g);const d=g.getImageData(0,0,W,H).data;
  return lattice((x,y)=>{let s=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)s+=d[(clamp(y+b*2|0,0,H-1)*W+clamp(x+a*2|0,0,W-1))*4+3];return s/2295})}
 // 1: a small knot and a big plain square
