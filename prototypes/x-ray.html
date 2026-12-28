@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Look underneath</title>
+<meta name="claude:search" content="Portfolio art direction prototype. A calm page with a round lens that shows what is underneath: tangled threads behind the headline, the wiring of a form, who may see each row, the Arabic mirror of a card, and the cost of each decision.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@400;500;600&family=Space+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(oklch(.975 .006 85),oklch(.17 .01 60));--ink:light-dark(oklch(.185 .012 60),oklch(.96 .006 85));
+--mute:light-dark(oklch(.47 .015 65),oklch(.72 .012 75));--rule:light-dark(oklch(.84 .012 75),oklch(.33 .012 60));
+--u:light-dark(oklch(.185 .012 60),oklch(.955 .012 85));--ui:light-dark(oklch(.96 .006 85),oklch(.185 .012 60));--ur:light-dark(oklch(.42 .012 60),oklch(.74 .012 75));
+--hot:light-dark(oklch(.63 .2 40),oklch(.72 .19 45));--uhot:light-dark(oklch(.74 .18 48),oklch(.6 .2 40))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.92;text-wrap:balance}
+h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
+/* two floors, one plan */
+.pair{position:relative;overflow:clip}
+.fl{padding:70px 22px;display:grid;gap:30px;align-content:center}
+.un{position:absolute;inset:0;background:var(--u);color:var(--ui);pointer-events:none;clip-path:circle(var(--r,0px) at var(--cx,50%) var(--cy,50%));--mute:var(--ur);--hot:var(--uhot)}
+.pair:first-of-type .fl{min-height:100svh;padding-top:90px}
+.fl p{max-width:32em}.fl h2+p{margin-top:20px}.fl .s{margin-top:12px;color:var(--mute);font-size:15px}
+.un .s{color:inherit;opacity:.7}
+.un h1,.un h2{color:transparent;-webkit-text-stroke:1.2px var(--ui)}
+.un svg.w{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--hot);stroke-width:1.3}
+.note{font:14px/1.4 "Space Mono",monospace;color:var(--hot)}
+/* the lens */
+.lens{position:fixed;left:0;top:0;width:0;height:0;z-index:5;pointer-events:none}
+.lens i{position:absolute;left:0;top:0;border:2px solid var(--ink);border-radius:50%;translate:-50% -50%;width:calc(var(--r)*2);height:calc(var(--r)*2);transition:border-color .2s}
+.knob{position:absolute;width:56px;height:56px;border-radius:50%;background:var(--hot);color:oklch(.16 .01 60);pointer-events:auto;touch-action:none;cursor:grab;display:grid;place-items:center;translate:-50% -50%;left:calc(var(--r)*.7071);top:calc(var(--r)*.7071)}
+.knob:active{cursor:grabbing}
+.knob svg{width:24px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bar{position:fixed;inset:0 0 auto;z-index:6;height:56px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:15px;font-weight:500;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.bar a,.bar button{pointer-events:auto;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+/* form */
+.box{border:1px solid var(--rule);padding:20px;display:grid;gap:20px;background:var(--bg);position:relative}
+.un .box{background:none;border-color:var(--ur)}
+.q{font-weight:600;margin-bottom:10px;font-size:16px}
+.seg{display:flex;gap:8px}
+.seg>*{flex:1;min-height:48px;display:grid;place-items:center;border:1px solid var(--rule);font-weight:500;font-size:15px;transition:background .15s,color .15s}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.un .seg>*{border:1px dashed var(--ur);font:13px "Space Mono",monospace}
+.un .seg .on{border:1px solid var(--hot);color:var(--hot)}
+.cta{min-height:54px;background:var(--hot);color:oklch(.16 .01 60);font-weight:600;display:grid;place-items:center;width:100%}
+.un .cta{background:none;border:1px solid var(--hot);color:var(--hot);font:14px "Space Mono",monospace}
+.fld.off{opacity:.28}.top .fld.off{visibility:hidden}
+.wires path{stroke-dasharray:4 5;stroke:var(--ur)}.wires path.on{stroke:var(--hot);stroke-width:2.4;stroke-dasharray:none}
+/* rows */
+.rows{display:grid;border-top:1px solid var(--rule)}
+.rows>div{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;min-height:78px;border-bottom:1px solid var(--rule)}
+.un .rows,.un .rows>div{border-color:var(--ur)}
+.rows b{display:block;font-weight:600}.rows small{font-size:15px;color:var(--mute)}.un .rows small{color:inherit;opacity:.7}
+.rows .act{border:1px solid var(--ink);padding:9px 16px;font-weight:500;font-size:15px}
+.see{display:flex;gap:7px}.see u{width:26px;height:26px;border-radius:50%;border:2px solid var(--hot);text-decoration:none;display:grid;place-items:center;font:12px "Space Mono",monospace;color:var(--hot)}
+.see u.y{background:var(--hot);color:oklch(.16 .01 60)}.see u.n{border-style:dashed;border-color:var(--ur);color:inherit;opacity:.6}
+/* card */
+.wh{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.wh .pic{width:84px;height:84px;background:var(--ink);color:var(--bg);display:grid;place-items:center}.un .wh .pic{background:none;border:1px solid var(--hot);color:var(--hot)}
+.wh svg{width:46px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.wh b{font-size:19px;line-height:1.3;display:block}.fill{height:12px;background:var(--rule)}.fill i{display:block;height:100%;width:68%;background:var(--ink)}
+.un .fill{background:none;border:1px solid var(--ur)}.un .fill i{background:var(--hot)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}.foot span:last-child{background:var(--ink);color:var(--bg);padding:12px 20px;font-size:15px}
+.un .foot span:last-child{background:var(--hot);color:oklch(.16 .01 60)}
+[lang=ar]{font-family:"Geeza Pro","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif}
+/* costs */
+.cost{display:grid}
+.cost p{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;letter-spacing:-.02em;font-size:clamp(2.1rem,9.6vw,5rem);line-height:.98;padding:18px 0;border-top:1px solid var(--rule);max-width:none;height:3.05em;overflow:hidden}
+.un .cost p{border-color:var(--ur);color:var(--hot)}
+.links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-weight:500}.links a{padding:8px 0}
+@media(min-width:900px){
+ .fl{padding:130px 6vw;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+ .fl.one{grid-template-columns:1fr}
+ h1{font-size:clamp(6rem,13.2vw,15rem)}h2{font-size:clamp(4rem,6vw,6.6rem)}
+ .fl p{font-size:19px}.pair:first-of-type .fl{padding-top:80px}
+ .bar{padding:0 6vw}
+ .knob{display:none}
+ .cost p{height:auto;font-size:clamp(3rem,6vw,6.4rem);white-space:nowrap;overflow:visible}
+}
+@media(hover:none){.knob{display:grid!important}}
+</style>
+</head>
+<body>
+<header class="bar"><a href="#top">Ahmed Hinedy</a><button id="all" aria-pressed="false">See underneath</button></header>
+<main id="top">
+<section class="pair"><div class="fl one top"><h1 class="hl">Software gets complicated long before it gets big.</h1><p>I'm Ahmed Hinedy, a product frontend engineer in Alexandria. I keep the top layer calm by taking the one underneath seriously.</p></div>
+<div class="fl one un" aria-hidden="true"><svg class="w" id="tangle"></svg><h1 class="hl">Software gets complicated long before it gets big.</h1><p>Rules, roles, languages, deadlines, and the reason each of them is there. It all has to live somewhere, so I give it a floor of its own.</p></div></section>
+
+<section class="pair"><div class="fl top"><div><h2>MedX</h2><p>A patient answers two questions. Clinics decide which two, without waiting for a developer.</p><p class="s">Healthcare operations. In production. Change an answer.</p></div>
+<div class="box" id="fA"><div class="fld"><p class="q">Why are you coming?</p><div class="seg" id="why"><button aria-pressed="true">Pain</button><button aria-pressed="false">Refill</button><button aria-pressed="false">Check-up</button></div></div><div class="fld" data-w><p class="q" id="q2">Where does it hurt?</p><div class="seg" id="a2"><button aria-pressed="false">Head</button><button aria-pressed="true">Back</button><button aria-pressed="false">Knee</button></div></div><div class="cta" id="ct">Book a visit</div></div></div>
+<div class="fl un" aria-hidden="true"><div><h2>MedX</h2><p>One answer decides what the next question is, what it costs and who has to approve it.</p><p class="s">The wires are the rules engine I built.</p></div>
+<div class="box" id="fB"><div class="fld"><p class="q note">reason</p><div class="seg"><span class="on">pain</span><span>refill</span><span>check-up</span></div></div><div class="fld" data-w><p class="q note" id="u2">ask only if pain</p><div class="seg" id="b2"><span>head</span><span>back</span><span>knee</span></div></div><div class="cta" id="cu">then a doctor confirms</div><svg class="w wires" id="wires"><path/><path/><path/><path/></svg></div></div></section>
+
+<section class="pair"><div class="fl top"><div><h2>Revixir</h2><p>A short list of papers and one obvious next step for each.</p><p class="s">Healthcare credentialing. Discontinued.</p></div>
+<div class="rows"><div><span><b>Dental license</b><small>Expires in 12 days</small></span><span class="act">Renew</span></div><div><span><b>Insurance</b><small>Missing</small></span><span class="act">Upload</span></div><div><span><b>Background check</b><small>Passed</small></span><span class="act">View</span></div></div></div>
+<div class="fl un" aria-hidden="true"><div><h2>Revixir</h2><p>Every row checks who is looking: admin, clinic or support. 420+ permissions, and none of them on show.</p><p class="s">Filled may act. Ring may look. Dashed sees nothing.</p></div>
+<div class="rows"><div><span><b>Dental license</b><small>admin, clinic, support</small></span><span class="see"><u class="y">A</u><u class="y">C</u><u>S</u></span></div><div><span><b>Insurance</b><small>support can only look</small></span><span class="see"><u>A</u><u class="y">C</u><u>S</u></span></div><div><span><b>Background check</b><small>hidden from support</small></span><span class="see"><u class="y">A</u><u>C</u><u class="n">S</u></span></div></div></div></section>
+
+<section class="pair"><div class="fl top"><div><h2>SupplyTech</h2><p>Find a warehouse, see what's free, book it.</p><p class="s">Warehouse logistics. MVP.</p></div>
+<div class="box"><div class="wh"><span class="pic"><svg viewBox="0 0 44 44"><path d="M4 18 22 6l18 12v20H4z"/><path d="M13 38V25h18v13M13 31h18"/></svg></span><span><b>Borg El Arab warehouse</b>340 m² free</span></div><div class="fill"><i></i></div><div class="foot"><span>EGP 42 per m²</span><span>Book space</span></div></div></div>
+<div class="fl un" aria-hidden="true"><div><h2>SupplyTech</h2><p>The same screen, facing the other way. Arabic was in the plan, so nothing had to be turned around later.</p><p class="s">Everything mirrors, the bar included.</p></div>
+<div class="box" dir="rtl" lang="ar"><div class="wh"><span class="pic"><svg viewBox="0 0 44 44"><path d="M4 18 22 6l18 12v20H4z"/><path d="M13 38V25h18v13M13 31h18"/></svg></span><span><b>مستودع برج العرب</b>٣٤٠ م٢ متاحة</span></div><div class="fill"><i></i></div><div class="foot"><span>٤٢ ج.م للمتر</span><span>احجز مساحة</span></div></div></div></section>
+
+<section class="pair"><div class="fl one top"><p>What I chose. Look underneath for what it cost.</p><div class="cost"><p>One home for sign-in.</p><p>Shared forms and tables.</p><p>Reusable parts in an MVP.</p></div></div>
+<div class="fl one un" aria-hidden="true"><p>What it cost. I'd rather say it than have you find it.</p><div class="cost"><p>More planning up front.</p><p>A slower first module.</p><p>Extra setup, early.</p></div></div></section>
+
+<section class="pair" id="hello"><div class="fl one top"><div><h2>Want to solve another hard problem?</h2><p><a href="mailto:ahmedhinedy@gmail.com">ahmedhinedy@gmail.com</a></p><div class="links"><a href="https://github.com/hinedy">GitHub</a><a href="https://hinedy.vercel.app/blog">Writing</a><a href="https://image-wave-reveal.vercel.app/">image-wave-reveal, where this circle started</a></div></div></div>
+<div class="fl one un" aria-hidden="true"><div><h2>You look under things. We'd get along.</h2><p>ahmedhinedy@gmail.com</p></div></div></section>
+</main>
+<div class="lens" id="lens"><i></i><button class="knob" id="knob" aria-label="Move the lens. Tap to open it wide."><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button></div>
+<script>
+{
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(hover:none)').matches||innerWidth<900;
+const lens=$('#lens'),knob=$('#knob'),all=$('#all'),pairs=$$('.pair').map(p=>[p,$$('.un',p)[0]]);
+let W=innerWidth,H=innerHeight,L={x:0,y:0,r:0},G={x:0,y:0,r:0},wide=false,raf=0;
+const base=()=>touch?Math.min(W*.37,170):Math.min(W*.13,200);
+function rest(){W=innerWidth;H=innerHeight;G.r=wide?Math.hypot(W,H):base();if(!G.x){G.x=touch?W*.56:W*.4;G.y=touch?H*.5:H*.52}G.x=Math.min(W-20,Math.max(20,G.x));G.y=Math.min(H-20,Math.max(20,G.y));go()}
+function paint(){lens.style.setProperty('--r',L.r+'px');lens.style.transform=`translate(${L.x}px,${L.y}px)`;for(const[p,u]of pairs){const b=p.getBoundingClientRect();if(b.bottom<L.y-L.r||b.top>L.y+L.r){if(u._on){u.style.setProperty('--r','0px');u._on=0}continue}u._on=1;u.style.setProperty('--r',L.r+'px');u.style.setProperty('--cx',L.x-b.left+'px');u.style.setProperty('--cy',L.y-b.top+'px')}}
+function step(){const k=calm?1:.24;let d=0;for(const a of['x','y','r']){const v=(G[a]-L[a])*k;L[a]+=v;d+=Math.abs(v)}paint();raf=d>.05?requestAnimationFrame(step):0}
+const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+addEventListener('scroll',()=>{if(!raf)paint()},{passive:true});addEventListener('resize',()=>{rest();tangle();wires()});
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!wide&&!drag){G.x=e.clientX;G.y=e.clientY;go()}});
+let drag=null;
+knob.addEventListener('pointerdown',e=>{knob.setPointerCapture(e.pointerId);drag={dx:G.x-e.clientX,dy:G.y-e.clientY,x:e.clientX,y:e.clientY,m:0};e.preventDefault()});
+knob.addEventListener('pointermove',e=>{if(!drag)return;drag.m=Math.max(drag.m,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));G.x=e.clientX+drag.dx;G.y=e.clientY+drag.dy;go()});
+knob.addEventListener('pointerup',()=>{const tap=drag&&drag.m<6;drag=null;if(tap)open_()});knob.addEventListener('pointercancel',()=>drag=null);
+function open_(){wide=!wide;all.setAttribute('aria-pressed',wide);all.textContent=wide?'Back on top':'See underneath';rest()}
+knob.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open_()}});all.onclick=open_;
+
+/* threads between the letters: most of them end up in one word */
+const under=$('.un .hl');under.innerHTML=under.textContent.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<b style="font-weight:inherit">${c}</b>`).join('')}</span>`).join(' ');
+const top_=$('.top .hl');top_.innerHTML=top_.textContent.split(' ').map(w=>`<span style="white-space:nowrap">${w}</span>`).join(' ');
+const rnd=(()=>{let s=11;return()=>(s=(s*16807)%2147483647)/2147483647})();
+const plan=Array.from({length:150},()=>[rnd(),rnd(),rnd(),rnd(),rnd()]);
+function tangle(){const svg=$('#tangle'),o=svg.getBoundingClientRect(),ws=[...under.children].map(w=>[...w.children].map(b=>{const r=b.getBoundingClientRect();return[r.left-o.left+r.width/2,r.top-o.top+r.height*.56,r.height]}));
+ const K=[4,3,34,3,3,2,3,1],bag=K.flatMap((k,i)=>Array(k).fill(i));let d='';
+ plan.forEach(([a,b,c,e,f],i)=>{const w1=bag[a*bag.length|0],w2=i%4?w1:bag[b*bag.length|0],p=ws[w1][c*ws[w1].length|0],q=ws[w2][e*ws[w2].length|0],h=p[2]*(.35+f*.55),s=i&1?1:-1;d+=`M${p[0]} ${p[1]}C${p[0]+(f-.5)*90} ${p[1]+h*s} ${q[0]+(a-.5)*90} ${q[1]+h*(i%3?s:-s)} ${q[0]} ${q[1]}`});
+ svg.innerHTML=`<path d="${d}"/>`}
+/* the form and its wiring share one state */
+let r=0;
+function wires(){const o=$('#fB').getBoundingClientRect(),c=e=>{const b=e.getBoundingClientRect();return[b.left-o.left+b.width/2,b.top-o.top,b.bottom-o.top]};const src=$$('#fB .seg:first-of-type>*').slice(0,3).map(c),dst=$$('#b2>*').map(c),end=c($('#cu'));
+ const P=$$('#wires path'),v=(a,b)=>{const m=(a[2]+b[1])/2;return`M${a[0]} ${a[2]}C${a[0]} ${m+14} ${b[0]} ${m-14} ${b[0]} ${b[1]}`};
+ P[0].setAttribute('d',dst.map(x=>v(src[0],x)).join(''));P[1].setAttribute('d',v(src[1],[end[0]+40,end[1]]));P[2].setAttribute('d',v(src[2],[end[0]+90,end[1]]));P[3].setAttribute('d',dst.map(x=>v(x,[end[0]-30,end[1]])).join(''));
+ P[0].classList.toggle('on',r===0);P[3].classList.toggle('on',r===0);P[1].classList.toggle('on',r===1);P[2].classList.toggle('on',r===2)}
+$('#why').onclick=e=>{const b=e.target.closest('button');if(!b)return;const bs=[...b.parentElement.children];r=bs.indexOf(b);bs.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#fB .seg')[0].querySelectorAll('span').forEach((s,i)=>s.classList.toggle('on',i===r));
+ $$('[data-w]').forEach(f=>f.classList.toggle('off',r!==0));$('#u2').textContent=r?'skipped':'ask only if pain';$('#ct').textContent=['Book a visit','Ask for a refill','Book a check-up'][r];$('#cu').textContent=['then a doctor confirms','then a pharmacist checks','then nobody has to approve'][r];wires()};
+$('#a2').onclick=e=>{const b=e.target.closest('button');if(b)[...b.parentElement.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+rest();L.x=G.x;L.y=G.y;if(calm)L.r=G.r;go();tangle();wires();document.fonts?.ready.then(()=>{tangle();wires();paint()});
+}
+</script>
+</body>
+</html>
