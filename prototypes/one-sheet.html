@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One sheet of dots</title>
+<meta name="claude:search" content="Portfolio art direction prototype. A halftone portrait made of thousands of dots re-forms into a new figure for each section as you scroll. Every figure answers to touch: drag, tap or hold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Inter:wght@400;500;600&family=Space+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(oklch(.975 .006 85),oklch(.16 .01 60));
+--ink:light-dark(oklch(.185 .012 60),oklch(.96 .006 85));
+--mute:light-dark(oklch(.47 .015 65),oklch(.72 .012 75));
+--rule:light-dark(oklch(.82 .012 75),oklch(.32 .012 60));
+--hot:light-dark(oklch(.62 .2 40),oklch(.72 .19 45))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--rule)}
+a:hover{text-decoration-color:var(--hot)}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.9;text-wrap:balance}
+h1{font-size:clamp(3.3rem,15.5vw,4.6rem)}
+h2{font-size:clamp(2.9rem,13vw,4rem)}
+.bar{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 20px;font-size:14px;font-weight:500;pointer-events:none}
+.bar a{pointer-events:auto;text-decoration:none;padding:12px 0}
+.stage{position:sticky;top:0;height:56svh;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.cap{position:absolute;left:20px;right:20px;bottom:10px;font:13px/1.35 "Space Mono",monospace;color:var(--mute);pointer-events:none;transition:opacity .2s}
+.cap b{color:var(--ink);font-weight:400}
+.step{padding:26px 20px 0;min-height:88svh}
+.step p{margin-top:16px;max-width:34em;color:var(--ink)}
+.step p.q{color:var(--mute)}
+.step ul{list-style:none;padding:0;margin-top:18px;border-top:1px solid var(--rule)}
+.step li{border-bottom:1px solid var(--rule)}
+.step li a{display:block;padding:14px 0;text-decoration:none;font-weight:500}
+.step li a span{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.step li a:hover{color:var(--hot)}
+.step:last-of-type{min-height:60svh;padding-bottom:40px}
+.mail{display:inline-block;margin-top:20px;font-size:19px;font-weight:600}
+@media(min-width:900px){
+ .bar{padding:0 40px}
+ .stage{position:fixed;inset:0 0 0 auto;width:54vw;height:100vh;border:0;background:none}
+ .cap{left:auto;right:40px;bottom:30px;text-align:right;max-width:360px}
+ main{width:46vw}
+ .step{padding:0 24px 0 40px;min-height:115vh;display:flex;flex-direction:column;justify-content:center}
+ .step>*{align-self:start}
+ .step ul{align-self:stretch}
+ .step:first-of-type{min-height:100vh}
+ h1{font-size:clamp(4.4rem,7.4vw,8.4rem)}
+ h2{font-size:clamp(3.4rem,5.2vw,6rem)}
+ .step p{font-size:18px}
+ .step:last-of-type{min-height:100vh}
+}
+@media(prefers-reduced-motion:reduce){.cap{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar"><a href="#top">Ahmed Hinedy</a><a href="#hello">Say hello</a></header>
+<div class="stage" id="stage"><canvas id="c" role="img" aria-label="A portrait of Ahmed Hinedy made of dots, which re-forms into a figure for each section"></canvas><p class="cap" id="cap"></p></div>
+<main>
+<section class="step" id="top"><h1>Software gets complicated long before it gets big.</h1><p>I'm Ahmed Hinedy, a product frontend engineer in Alexandria. I design and build interfaces that stay easy to follow while the product behind them keeps growing.</p></section>
+<section class="step"><h2>Big is easy. Complicated is the hard part.</h2><p>Most frontend problems are ownership, complexity and changing requirements. The work is keeping a product understandable as it grows.</p></section>
+<section class="step"><h2>MedX: change one rule, and the rest should hear about it.</h2><p>Clinics set up their own services, prices, forms and rules. I built the rules engine that turns those settings into a screen that behaves.</p><p class="q">Healthcare operations. In production.</p></section>
+<section class="step"><h2>Revixir: one product, and nobody sees the same one.</h2><p>An admin, a clinic and a support session shared one codebase, with 420+ permissions deciding what each person could see and do. Move the line, and the walls between them still hold.</p><p class="q">Healthcare credentialing. Discontinued.</p></section>
+<section class="step"><h2>SupplyTech: four ways in, one way through.</h2><p>Warehouses, clients and admins all arrive with different needs. Shared building blocks brought them through the same few screens, in Arabic and English.</p><p class="q">Logistics. MVP.</p></section>
+<section class="step"><h2>Every decision buys something, and taxes something else.</h2><p>One home for sign-in and retries bought us calm screens. It cost us a slower start. I'd rather name the cost early than find it later.</p></section>
+<section class="step"><h2>Things I made to find out.</h2><ul>
+<li><a href="https://image-wave-reveal.vercel.app/">image-wave-reveal<span>How quiet can an interaction be and still say something?</span></a></li>
+<li><a href="https://github.com/hinedy/commit-insights">commit-insights<span>What a repository's history says about the people in it.</span></a></li>
+<li><a href="https://hinedy.vercel.app/blog/best-practices">The hidden cost of “best practices”<span>Essay, January 2026</span></a></li></ul></section>
+<section class="step" id="hello"><h2>Want to solve another hard problem?</h2><p>If you're building something complex, I'd like to hear about it.</p><a class="mail" href="mailto:ahmedhinedy@gmail.com">ahmedhinedy@gmail.com</a></section>
+</main>
+<script>
+{
+const PACK="a77cb2ecde4ba3bcba81/a70cde25ba4ba72/a66be37ca70/a64be42bcba65/a63be48ba62/a62ce51a61/a57be59a58/a56e63ca55/a55de64a55/a54ce66a54/a53ce69a52/a51be71a52/a50de73a51/a49ce75a50/a49de76a49/a49e20d10cd3e8d11e24ca48/a49ce17d8c9dcd4c7d7e23a48/a49be15d8c27d7e20a48/a50be13d7c32d5e19da47/a50de12d6c34d8e16da47/a51e11d5c37d7e17a47/a51e10d5c37d9e16ca46/a51e10d4c38d9e17a46/a51e10d4c38d10e16ba45/a51be8d5c41d5e18ca45/a52e8d5c24bc9dc8d4e17ba45/a52e7d8c13b2c3b8c5d3ede26a46/a52de6d8c7d2cdcdc3b12cdcd2e28ca46/a53e6d5e12d2cd3c2b5cbc5dcd3ed3c4d4e15ba46/a53ce4d3e13d3edcdc5b2c12dc9d6e12ba46/a54e5de4d3c21b2c17d9ede10a47/a54de4de3dc29dc6d4e2d2e7d2e11a47/a54be6d5cd5cd6c13d5cd4ede13d2e9d2eba43/a52cbae4ded4e13d3c4d3cd9e3d3ed4e17d3e2da43/a50d2c2d2e3d5e4dce6cd2ced7cd9ed4c7d4e2d3e7d2e2dc2a42/a50c3dc3de2d12c8d8cd5e2d24e9dc3a42/a50c3dc4ed10c8d19ed2c4d9c2d6e7d2ec3a42/a50bc7ed4c11d3c4d19c9d12e6d3ecba42/a51c2dcbc2d5c18d6c2d12c16d4e7dcd2ca42/a51c7d4c19d4c7d2ed6c16d4e6d2c2dca42/a51c2bc4d3c20d4c8d3e5c17d4e4ded2cdca42/a51c2b2c3d3c19d3c4b5c2d6e2c16d4e4d2ed3ba42/a52c4bc2d2c19dc12d8edc14d4e5de2d3a43/a52c3dc2bcdc23de2dc4ded2cd3ed2c13d4e8d2c2a43/a52c6bcd2c18dc2dc4d5c2d10c9d5e9dcda44/a53c2dc5d2c18d5c8d13c4dc2d5e8dc2ba44/a53bc4d2cd4c20d3c7d4e6d4c2d4ede9d2ca46/a55c6ded3c13d2cd6c2dc4d9e3ded6ed2e7cba48/a57c5ed5c9d6cd2c8d6e3d8e2d2ed2e6ba50/a62cd6c5d8c4d14e8d4ede2de7a51/a62bed9cd6cd16e10d5ed2ed2e6a51/a63e2d10c2d21e8d5e2de3d2e5a51/a63ced10cd4e3ded9cd7e4d7e3de6ba51/a64ed12cd12c3dc3d13e13a52/a64cd11c4d9c4dcd14e13da52/a65eded9c5d14ed12e13a53/a66e3d8c10dcdc2d4c2dcd2cd6e12a54/a66be2d9c14dcd3c6d5e11da55/a68e2d6ed3c19d3cd5e11ba55/a69ce3d7c19d8e12ba55/a69bd2e2d2e2d4cd2cd3c9d4e17ba55/a69bd5e4d11c8d4ede15deca53/a69bd3c3d2ed13cd10e12d2e2dbe2da51/a68ecd3c6de3d15e14d6edb2e3ca49/a66becbd2c8d2e5de21d10eb2de4ca47/a65dedbcd2c9d4c18d3e3d11b2ce6da45/a63ce3b2cdc10d4c16d18b3ce9ca42/a61ce4cb2cec11d2cdc14d19b3cde10da40/a57ce8cb2cedc11dc15d19cb3cd2e12ba37/a52cde12cb2cedc19dc6d10c2d7cb4cdce16ba33/a48de17cb3e2dc19d2c3d4c3d3c6d4b5cdce20ca29/a43ce22cb4ed2c20d5c14d3ba2b2c4e25ba24/a38cde26cb4cd3c38d2b2a2b2c3d2e28dcba18/a33bde31db5cd3c38b2a2b3c4e35dba13/a29be37b2a2b2cd4c35b2a2b4c4de40ba8/a23bce42cb2a2b2cd4c33b2a2b5c5e45cba2/a17cde48cb2a3b3cd4c30b2a3b4c6e49/a11cde54db2a3b4cd3c29b2a4b4c6e49/a5be61db7a3bcd3c26b2a4b4c2bc4e49/ace65dbab5a2b2abd2c25b2a4b5c3bc3e49/de66db6a5b2abcdc21bab2a3b6c2b3c2de48/e67db6a5b5ac12b2c6b5a3bab9c2de48/e67db7a5b2ab2a2bdc7b5c3ab3a2b3a4b7c2de48/e67dbab4a15bc6b5c3b2a3b2a5b2ab5c2de48/e67dbab4a17c6b4c3b4a7b4ab4c2de48/e68bab4a17bc12ab3a7b2ab6c3e48/e68b6a19bc10ab2a6b3ab6cbc2e48/e68b2a2b2a22bcd3c2baba6b3ab9c2e48/e68b2a2b3a24bc3ba3b2ab17e48/e68b3ab3a25bca6bab17e48/e68b3ab2a6ba28b18de47/e68b3ab2a34b19ce47/e68cb5a10b2a20b21ce47";
+const W=700,H=744,STEP=4;                       // figure space, shared by every formation
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const cv=document.getElementById('c'),stage=document.getElementById('stage'),cap=document.getElementById('cap');
+const hash=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v, ease=t=>t*t*(3-2*t);
+
+/* ---------- formations: lists of {x,y,r,...} on one diagonal halftone lattice ---------- */
+const tones=PACK.split('/').map(row=>{const o=[];row.replace(/([a-e])(\d*)/g,(_,c,n)=>{for(let i=+(n||1);i--;)o.push([0,.3,.5,.72,1]['abcde'.indexOf(c)])});return o});
+const RMAX=3.75;
+function lattice(tone){const out=[];for(let j=0;j*STEP<H;j++)for(let i=j&1;i*STEP<W;i+=2){const x=i*STEP+2,y=j*STEP+2,t=tone(x,y,i,j);if(t>.04)out.push({x,y,r:RMAX*Math.sqrt(t)})}return out}
+const portrait=lattice((x,y,i,j)=>{const a=tones[j>>1]?.[i]||0,b=tones[Math.min(92,(j>>1)+(j&1))]?.[i]||0;return (a+b)/2});
+function drawn(fn){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=g.strokeStyle='#000';g.lineCap=g.lineJoin='round';fn(g);const d=g.getImageData(0,0,W,H).data;
+ return lattice((x,y)=>{let s=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)s+=d[(clamp(y+b*2|0,0,H-1)*W+clamp(x+a*2|0,0,W-1))*4+3];return s/2295})}
+// 1: a small knot and a big plain square
+const knot=drawn(g=>{g.lineWidth=5;g.beginPath();for(let k=0;k<=900;k++){const t=k/900*Math.PI*2,R=62+34*Math.sin(t*7+1)+14*Math.sin(t*17);const x=128+R*Math.cos(t*5+Math.sin(t*3)),y=560+R*.95*Math.sin(t*4+Math.cos(t*2));k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();});
+knot.forEach(p=>p.k=1);
+const square=[];for(let j=0;j<44;j++)for(let i=0;i<44;i++)square.push({x:292+i*8.6,y:108+j*12.6,r:2.6});
+const bigsmall=[...knot,...square];
+// 2: the rule graph. g = distance along the wires from the lit node
+const HUB=[318,380],NODES=[[118,150,42],[566,196,34,1],[196,640,30],[560,588,42]];
+const graph=(()=>{const src=NODES[1],L=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),trunk=L(src,HUB);
+ const pts=drawn(g=>{g.lineWidth=9;for(const n of NODES){g.beginPath();g.moveTo(...HUB);g.lineTo(n[0],n[1]);g.stroke()}
+  for(const n of [[...HUB,82],...NODES]){g.beginPath();g.arc(n[0],n[1],n[2],0,7);g.fill()}});
+ for(const p of pts){const P=[p.x,p.y];let best=1e9;NODES.forEach((n,i)=>{const vx=n[0]-HUB[0],vy=n[1]-HUB[1],l=L(n,HUB),t=clamp(((p.x-HUB[0])*vx+(p.y-HUB[1])*vy)/(l*l)),d=Math.hypot(p.x-HUB[0]-vx*t,p.y-HUB[1]-vy*t);
+   if(d<best){best=d;p.g=i==1?trunk-t*trunk:trunk+t*l}});
+  if(L(P,src)<=36){p.hot=1;p.g=L(P,src)*.3}else if(L(P,HUB)<84)p.g=trunk-60+L(P,HUB)*.6}
+ return pts})();
+// 3: one field of lines, crossed by a movable wall
+const ROWS=17,GAP=36;
+const field=[];for(let j=0;j<ROWS;j++)for(let i=0;i<116;i++)field.push({x:60+i*5,y:84+j*GAP,r:2.7,row:j});
+for(let i=0;i<150;i++)field.push({x:0,y:58+i*4.15,r:3,wall:1});
+// 4: four channels merging into one. s runs along the channel
+const CH=[.13,.38,.62,.87];
+const lanes=[];for(let c=0;c<4;c++)for(let l=0;l<7;l++)for(let i=0;i<92;i++)lanes.push({c,l:(l-3)*8.2,s:(i+(l&1)*.5)/92,r:3});
+const laneAt=(p,ph)=>{const s=(p.s+ph)%1,x=30+s*640,t=clamp(s/.68),e=Math.pow(t,1.8),y0=H*(.09+CH[p.c]*.82);const sq=1-.86*Math.exp(-Math.pow((s-.7)/.045,2));return [x,y0+(H*.5-y0)*e+p.l*(1+(t>=1?.9:0))*sq+(t>=1?(p.c-1.5)*2*sq:0)]};
+// 5: a balance
+const PIV=[350,300];
+const scale=[...drawn(g=>{g.lineWidth=16;g.beginPath();g.moveTo(90,300);g.lineTo(610,300);g.stroke()}).map(p=>(p.b=1,p)),
+ ...drawn(g=>{g.beginPath();g.arc(110,204,88,0,7);g.fill()}).map(p=>(p.b=1,p)),
+ ...drawn(g=>{g.fillRect(546,228,64,64)}).map(p=>(p.b=1,p.hot=1,p)),
+ ...drawn(g=>{g.beginPath();g.moveTo(350,308);g.lineTo(430,640);g.lineTo(270,640);g.fill()})];
+// 6: the wave
+const wave=[];for(let j=0;j<62;j++)for(let i=0;i<86;i++)wave.push({x:10+i*8+(j&1)*4,y:80+j*9.6,r:2,w:1});
+// 7: hello
+const hello=drawn(g=>{g.direction='rtl';g.textAlign='center';g.textBaseline='middle';let s=330;do{g.font=`700 ${s}px "Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif`;s-=8}while(g.measureText('أهلاً').width>600&&s>90);g.fillText('أهلاً',W/2,H*.46)});
+const F=[portrait,bigsmall,graph,field,lanes,scale,wave,hello];
+const CAPS=['<b>A few thousand dots.</b> Drag through them.','<b>Left: complicated. Right: big.</b> Drag to loosen the knot.','<b>Tap</b> to change one rule.','<b>Drag</b> the wall sideways.','<b>Hold</b> to let them through.','<b>Drag</b> sideways to weigh it.','<b>Drag</b> to raise a wave.','<b>أهلاً</b> is hello, from Alexandria.'];
+
+/* ---------- one crew of dots, cast into every formation ---------- */
+const N=Math.max(...F.map(f=>f.length));
+const key=p=>Math.floor((p.x??0)/28)*4000+(p.y??0);
+const cast=F.map((f,fi)=>{f.forEach(p=>{if(f===lanes){[p.x,p.y]=laneAt(p,0)}if(p.wall)p.x=400});
+ const o=[...f].sort((a,b)=>key(a)-key(b)),m=new Int32Array(N),live=new Uint8Array(N);let last=-1;
+ for(let i=0;i<N;i++){const k=Math.min(o.length-1,Math.floor(i*o.length/N));m[i]=k;if(k!==last)live[i]=1;last=k}
+ return{o,m,live}});
+const px=new Float32Array(N),py=new Float32Array(N),vx=new Float32Array(N),vy=new Float32Array(N),pr=new Float32Array(N),ph=new Float32Array(N),dl=new Float32Array(N);
+for(let i=0;i<N;i++){const p=cast[0].o[cast[0].m[i]];px[i]=p.x;py[i]=p.y;dl[i]=hash(i)}
+const st={wall:.58,wallT:.58,ph:0,flow:0,tilt:-.1,tiltT:-.1,pulse:-1,loose:0,amp:0,mx:-1e4,my:-1e4,force:0,down:false};
+const T=[0,0,0,0];
+function target(fi,i,now){const f=cast[fi],p=f.o[f.m[i]];let x=p.x,y=p.y,r=f.live[i]?p.r:0,h=p.hot||0;
+ if(fi===1&&p.k&&st.loose>.001){const a=p.x-128,b=p.y-560;x=128+a*(1+st.loose*.5)+Math.sin(b*.05)*30*st.loose;y=560+b*(1+st.loose*.5)+Math.cos(a*.05)*30*st.loose}
+ else if(fi===2&&st.pulse>=0){const d=st.pulse-p.g;if(d>0&&d<150){const k=Math.sin(d/150*Math.PI);r*=1+.28*k;h=Math.max(h,k)}}
+ else if(fi===3){const w=60+st.wall*575;if(p.wall){x=w;h=1}else if(p.x>w){y+=GAP/2;r*=.72}}
+ else if(fi===4){const q=laneAt(p,st.ph);x=q[0];y=q[1];if(Math.abs((p.s+st.ph)%1-.7)<.02)h=1}
+ else if(fi===5&&p.b){const c=Math.cos(st.tilt),s=Math.sin(st.tilt),a=p.x-PIV[0],b=p.y-PIV[1];x=PIV[0]+a*c-b*s;y=PIV[1]+a*s+b*c}
+ else if(fi===6){const d=Math.hypot(x-st.wx,y-st.wy)||0,k=Math.exp(-d*d/52000)*st.amp;const base=.5+.5*Math.sin(x*.012+Math.sin(y*.011)*1.6);r*=.45+base*.95+k*.5*Math.sin(d*.045-now*.004);y-=k*26*Math.sin(d*.03-now*.004)}
+ T[0]=x;T[1]=y;T[2]=r;T[3]=h}
+
+/* ---------- drawing: WebGL points, 2D as a fallback ---------- */
+let gl=cv.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true}),g2=null,U={};const buf=new Float32Array(N*4);
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec4 a;uniform vec4 v;uniform vec2 s;varying float h,z;void main(){vec2 p=(a.xy*v.x+v.yz)/s*2.-1.;gl_Position=vec4(p.x,-p.y,0,1);z=max(a.z*v.x*2.,0.);gl_PointSize=z+2.;h=a.w;}'));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,'precision mediump float;uniform vec3 i,o;varying float h,z;void main(){float d=length(gl_PointCoord-.5)*(z+2.);float k=clamp(z*.5+.5-d,0.,1.);if(z<.25)discard;gl_FragColor=vec4(mix(i,o,h)*k,k);}'));
+ gl.linkProgram(P);gl.useProgram(P);for(const n of['v','s','i','o'])U[n]=gl.getUniformLocation(P,n);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,buf.byteLength,gl.DYNAMIC_DRAW);const l=gl.getAttribLocation(P,'a');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,0,0);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
+else g2=cv.getContext('2d');
+let view={s:1,x:0,y:0},ink=[0,0,0],hot=[1,.4,0];
+const rgb=v=>{const c=document.createElement('canvas').getContext('2d');c.fillStyle=getComputedStyle(document.documentElement).getPropertyValue(v);const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);c.fillStyle=getComputedStyle(e).color;e.remove();c.fillRect(0,0,1,1);const d=c.getImageData(0,0,1,1).data;return[d[0]/255,d[1]/255,d[2]/255]};
+function size(){const b=cv.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);cv.width=Math.round(b.width*d);cv.height=Math.round(b.height*d);const wide=innerWidth>=900;
+ const top=wide?.07:.075,bot=wide?.13:.135;const s=Math.min(cv.width*(wide?.84:.9)/W,cv.height*(1-top-bot)/H);view={s,x:(cv.width-W*s)/2,y:cv.height*top+(cv.height*(1-top-bot)-H*s)/2,d};ink=rgb('--ink');hot=rgb('--hot');wake()}
+function draw(){for(let i=0;i<N;i++){const j=i*4;buf[j]=px[i];buf[j+1]=py[i];buf[j+2]=pr[i];buf[j+3]=ph[i]}
+ if(gl){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform4f(U.v,view.s,view.x,view.y,0);gl.uniform2f(U.s,cv.width,cv.height);gl.uniform3f(U.i,...ink);gl.uniform3f(U.o,...hot);gl.bufferSubData(gl.ARRAY_BUFFER,0,buf);gl.drawArrays(gl.POINTS,0,N)}
+ else{g2.clearRect(0,0,cv.width,cv.height);for(const hh of[0,1]){g2.fillStyle=`rgb(${(hh?hot:ink).map(v=>v*255|0)})`;g2.beginPath();for(let i=0;i<N;i++)if((ph[i]>.5)==hh&&pr[i]>.15){const x=px[i]*view.s+view.x,y=py[i]*view.s+view.y,r=pr[i]*view.s;g2.moveTo(x+r,y);g2.arc(x,y,r,0,7)}g2.fill()}}}
+
+/* ---------- scroll chooses the figure, touch bends it ---------- */
+const steps=[...document.querySelectorAll('.step')];let prog=0,shown=-1,busy=0,raf=0,prev=0;
+function readScroll(){const vh=innerHeight,ref=innerWidth>=900?vh*.92:vh*.99,span=innerWidth>=900?vh*.6:vh*.36;let p=0;for(let i=1;i<steps.length;i++)p+=clamp((ref-steps[i].getBoundingClientRect().top)/span);prog=p;
+ const k=Math.round(p);if(k!==shown){shown=k;cap.style.opacity=0;setTimeout(()=>{cap.innerHTML=CAPS[shown];cap.style.opacity=1},calm.matches?0:160)}wake()}
+function wake(){busy=performance.now();if(!raf){prev=busy;raf=requestAnimationFrame(tick)}}
+function tick(now){const dt=Math.min(2.2,(now-prev)/16.7)||1;prev=now;const a=Math.floor(prog),b=Math.min(F.length-1,a+1),t=prog-a,near=Math.round(prog);
+ st.wall+=(st.wallT-st.wall)*.22*dt;st.tilt+=(st.tiltT-st.tilt)*.12*dt;
+ const looseT=near===1&&st.down?1:0;st.loose+=(looseT-st.loose)*.07*dt;
+ const flowT=near===4&&st.down?1:0;st.flow+=(flowT-st.flow)*.08*dt;st.ph=(st.ph+st.flow*.0042*dt)%1;
+ const ampT=near===6&&(st.down||st.force>.2)?1:0;st.amp+=(ampT-st.amp)*.05*dt;if(ampT){st.wx=st.mx;st.wy=st.my}
+ if(st.pulse>=0){st.pulse+=9*dt;if(st.pulse>980)st.pulse=-1}
+ const push=near===0||near===7?1:near===6?.25:.5,R=54,inst=calm.matches;let move=0;
+ for(let i=0;i<N;i++){let e=0,x,y,r,h;
+  target(a,i,now);x=T[0];y=T[1];r=T[2];h=T[3];
+  if(t>0){e=ease(clamp((t-dl[i]*.42)/.58));target(b,i,now);x+=(T[0]-x)*e;y+=(T[1]-y)*e;const rr=r+(T[2]-r)*e;r=rr;h+=(T[3]-h)*e}
+  if(inst){px[i]=x;py[i]=y;pr[i]=r;ph[i]=h;continue}
+  let fx=(x-px[i])*.085,fy=(y-py[i])*.085;
+  if(st.force>.01){const dx=px[i]-st.mx,dy=py[i]-st.my,d2=dx*dx+dy*dy;if(d2<R*R*4){const d=Math.sqrt(d2)+.01,k=Math.exp(-d2/(R*R))*st.force*push*2.4;fx+=dx/d*k;fy+=dy/d*k}}
+  vx[i]=(vx[i]+fx*dt)*Math.pow(.74,dt);vy[i]=(vy[i]+fy*dt)*Math.pow(.74,dt);px[i]+=vx[i]*dt;py[i]+=vy[i]*dt;pr[i]+=(r-pr[i])*Math.min(1,.2*dt);ph[i]+=(h-ph[i])*Math.min(1,.25*dt);
+  move+=Math.abs(vx[i])+Math.abs(vy[i])+Math.abs(r-pr[i])}
+ st.force+=((st.over?1:0)-st.force)*.12*dt;
+ draw();
+ const alive=move/N>.004||st.down||st.over&&near===6||st.pulse>=0||st.flow>.01||st.amp>.01||st.loose>.01||now-busy<260;
+ if(alive)raf=requestAnimationFrame(tick);else raf=0}
+const at=e=>{const b=cv.getBoundingClientRect(),d=view.d;return[((e.clientX-b.left)*d-view.x)/view.s,((e.clientY-b.top)*d-view.y)/view.s]};
+function steer(x){const k=Math.round(prog);if(k===3)st.wallT=clamp((x-60)/575,.02,.98);if(k===5)st.tiltT=clamp((x-350)/300,-1,1)*.3}
+cv.addEventListener('pointermove',e=>{[st.mx,st.my]=at(e);st.over=true;if(st.down||e.pointerType==='mouse')steer(st.mx);wake()});
+cv.addEventListener('pointerdown',e=>{[st.mx,st.my]=at(e);st.down=st.over=true;steer(st.mx);if(Math.round(prog)===2)st.pulse=0;wake()});
+for(const n of['pointerup','pointercancel','pointerleave'])cv.addEventListener(n,e=>{st.down=false;if(n!=='pointerup'||e.pointerType!=='mouse')st.over=false;wake()});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',()=>{size();readScroll()});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',size);const themeWatch=new MutationObserver(size);themeWatch.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+if(calm.matches||scrollY>10)for(let i=0;i<N;i++)pr[i]=0;
+size();readScroll();
+}
+</script>
+</body>
+</html>
