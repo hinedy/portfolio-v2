@@ -38,8 +38,9 @@ h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
 .knob{position:absolute;width:56px;height:56px;border-radius:50%;background:var(--hot);color:oklch(.16 .01 60);pointer-events:auto;touch-action:none;cursor:grab;display:grid;place-items:center;translate:-50% -50%;left:calc(var(--r)*.7071);top:calc(var(--r)*.7071)}
 .knob:active{cursor:grabbing}
 .knob svg{width:24px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.bar{position:fixed;inset:0 0 auto;z-index:6;height:56px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:15px;font-weight:500;mix-blend-mode:difference;color:#fff;pointer-events:none}
-.bar a,.bar button{pointer-events:auto;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.bar{position:absolute;inset:0 0 auto;z-index:4;height:56px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:15px;font-weight:500}
+.bar a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+#all{position:fixed;z-index:6;left:22px;bottom:22px;min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;border:2px solid var(--bg)}#all[aria-pressed=true]{background:var(--u);color:var(--ui);background:var(--uhot);color:oklch(.16 .01 60)}
 /* form */
 .box{border:1px solid var(--rule);padding:20px;display:grid;gap:20px;background:var(--bg);position:relative}
 .un .box{background:none;border-color:var(--ur)}
@@ -47,6 +48,7 @@ h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
 .seg{display:flex;gap:8px}
 .seg>*{flex:1;min-height:48px;display:grid;place-items:center;border:1px solid var(--rule);font-weight:500;font-size:15px;transition:background .15s,color .15s}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.un .q{background:var(--u);width:fit-content;position:relative;z-index:1;padding-inline-end:10px}
 .un .seg>*{border:1px dashed var(--ur);font:13px "Space Mono",monospace}
 .un .seg .on{border:1px solid var(--hot);color:var(--hot)}
 .cta{min-height:54px;background:var(--hot);color:oklch(.16 .01 60);font-weight:600;display:grid;place-items:center;width:100%}
@@ -76,11 +78,11 @@ h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
 .un .cost p{border-color:var(--ur);color:var(--hot)}
 .links{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-weight:500}.links a{padding:8px 0}
 @media(min-width:900px){
- .fl{padding:130px 6vw;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+ .fl{padding:96px 6vw;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
  .fl.one{grid-template-columns:1fr}
  h1{font-size:clamp(6rem,13.2vw,15rem)}h2{font-size:clamp(4rem,6vw,6.6rem)}
  .fl p{font-size:19px}.pair:first-of-type .fl{padding-top:80px}
- .bar{padding:0 6vw}
+ .bar{padding:0 6vw}#all{left:auto;right:6vw;bottom:32px}
  .knob{display:none}
  .cost p{height:auto;font-size:clamp(3rem,6vw,6.4rem);white-space:nowrap;overflow:visible}
 }
@@ -88,24 +90,24 @@ h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
 </style>
 </head>
 <body>
-<header class="bar"><a href="#top">Ahmed Hinedy</a><button id="all" aria-pressed="false">See underneath</button></header>
+<header class="bar"><a href="#top">Ahmed Hinedy</a><a href="#hello">Say hello</a></header><button id="all" aria-pressed="false">See underneath</button>
 <main id="top">
 <section class="pair"><div class="fl one top"><h1 class="hl">Software gets complicated long before it gets big.</h1><p>I'm Ahmed Hinedy, a product frontend engineer in Alexandria. I keep the top layer calm by taking the one underneath seriously.</p></div>
 <div class="fl one un" aria-hidden="true"><svg class="w" id="tangle"></svg><h1 class="hl">Software gets complicated long before it gets big.</h1><p>Rules, roles, languages, deadlines, and the reason each of them is there. It all has to live somewhere, so I give it a floor of its own.</p></div></section>
 
 <section class="pair"><div class="fl top"><div><h2>MedX</h2><p>A patient answers two questions. Clinics decide which two, without waiting for a developer.</p><p class="s">Healthcare operations. In production. Change an answer.</p></div>
 <div class="box" id="fA"><div class="fld"><p class="q">Why are you coming?</p><div class="seg" id="why"><button aria-pressed="true">Pain</button><button aria-pressed="false">Refill</button><button aria-pressed="false">Check-up</button></div></div><div class="fld" data-w><p class="q" id="q2">Where does it hurt?</p><div class="seg" id="a2"><button aria-pressed="false">Head</button><button aria-pressed="true">Back</button><button aria-pressed="false">Knee</button></div></div><div class="cta" id="ct">Book a visit</div></div></div>
-<div class="fl un" aria-hidden="true"><div><h2>MedX</h2><p>One answer decides what the next question is, what it costs and who has to approve it.</p><p class="s">The wires are the rules engine I built.</p></div>
+<div class="fl un" aria-hidden="true"><div><h2>MedX</h2><p>One answer decides what the next question is, what it costs and who has to approve it.</p><p class="s">The wires stand in for the rules engine I built.</p></div>
 <div class="box" id="fB"><div class="fld"><p class="q note">reason</p><div class="seg"><span class="on">pain</span><span>refill</span><span>check-up</span></div></div><div class="fld" data-w><p class="q note" id="u2">ask only if pain</p><div class="seg" id="b2"><span>head</span><span>back</span><span>knee</span></div></div><div class="cta" id="cu">then a doctor confirms</div><svg class="w wires" id="wires"><path/><path/><path/><path/></svg></div></div></section>
 
 <section class="pair"><div class="fl top"><div><h2>Revixir</h2><p>A short list of papers and one obvious next step for each.</p><p class="s">Healthcare credentialing. Discontinued.</p></div>
 <div class="rows"><div><span><b>Dental license</b><small>Expires in 12 days</small></span><span class="act">Renew</span></div><div><span><b>Insurance</b><small>Missing</small></span><span class="act">Upload</span></div><div><span><b>Background check</b><small>Passed</small></span><span class="act">View</span></div></div></div>
 <div class="fl un" aria-hidden="true"><div><h2>Revixir</h2><p>Every row checks who is looking: admin, clinic or support. 420+ permissions, and none of them on show.</p><p class="s">Filled may act. Ring may look. Dashed sees nothing.</p></div>
-<div class="rows"><div><span><b>Dental license</b><small>admin, clinic, support</small></span><span class="see"><u class="y">A</u><u class="y">C</u><u>S</u></span></div><div><span><b>Insurance</b><small>support can only look</small></span><span class="see"><u>A</u><u class="y">C</u><u>S</u></span></div><div><span><b>Background check</b><small>hidden from support</small></span><span class="see"><u class="y">A</u><u>C</u><u class="n">S</u></span></div></div></div></section>
+<div class="rows"><div><span><b>Dental license</b><small>support can only look</small></span><span class="see"><u class="y">A</u><u class="y">C</u><u>S</u></span></div><div><span><b>Insurance</b><small>only the clinic can upload</small></span><span class="see"><u>A</u><u class="y">C</u><u>S</u></span></div><div><span><b>Background check</b><small>hidden from support</small></span><span class="see"><u class="y">A</u><u>C</u><u class="n">S</u></span></div></div></div></section>
 
 <section class="pair"><div class="fl top"><div><h2>SupplyTech</h2><p>Find a warehouse, see what's free, book it.</p><p class="s">Warehouse logistics. MVP.</p></div>
 <div class="box"><div class="wh"><span class="pic"><svg viewBox="0 0 44 44"><path d="M4 18 22 6l18 12v20H4z"/><path d="M13 38V25h18v13M13 31h18"/></svg></span><span><b>Borg El Arab warehouse</b>340 m² free</span></div><div class="fill"><i></i></div><div class="foot"><span>EGP 42 per m²</span><span>Book space</span></div></div></div>
-<div class="fl un" aria-hidden="true"><div><h2>SupplyTech</h2><p>The same screen, facing the other way. Arabic was in the plan, so nothing had to be turned around later.</p><p class="s">Everything mirrors, the bar included.</p></div>
+<div class="fl un" aria-hidden="true"><div><h2>SupplyTech</h2><p>The same screen, facing the other way, for everyone who reads it in Arabic.</p><p class="s">Everything mirrors, the bar included.</p></div>
 <div class="box" dir="rtl" lang="ar"><div class="wh"><span class="pic"><svg viewBox="0 0 44 44"><path d="M4 18 22 6l18 12v20H4z"/><path d="M13 38V25h18v13M13 31h18"/></svg></span><span><b>مستودع برج العرب</b>٣٤٠ م٢ متاحة</span></div><div class="fill"><i></i></div><div class="foot"><span>٤٢ ج.م للمتر</span><span>احجز مساحة</span></div></div></div></section>
 
 <section class="pair"><div class="fl one top"><p>What I chose. Look underneath for what it cost.</p><div class="cost"><p>One home for sign-in.</p><p>Shared forms and tables.</p><p>Reusable parts in an MVP.</p></div></div>
@@ -153,6 +155,7 @@ function wires(){const o=$('#fB').getBoundingClientRect(),c=e=>{const b=e.getBou
 $('#why').onclick=e=>{const b=e.target.closest('button');if(!b)return;const bs=[...b.parentElement.children];r=bs.indexOf(b);bs.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#fB .seg')[0].querySelectorAll('span').forEach((s,i)=>s.classList.toggle('on',i===r));
  $$('[data-w]').forEach(f=>f.classList.toggle('off',r!==0));$('#u2').textContent=r?'skipped':'ask only if pain';$('#ct').textContent=['Book a visit','Ask for a refill','Book a check-up'][r];$('#cu').textContent=['then a doctor confirms','then a pharmacist checks','then nobody has to approve'][r];wires()};
 $('#a2').onclick=e=>{const b=e.target.closest('button');if(b)[...b.parentElement.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
+const redo=()=>{tangle();wires();paint()},watch=new ResizeObserver(redo);watch.observe(under);watch.observe($('#fB'));document.fonts?.addEventListener?.('loadingdone',redo);
 rest();L.x=G.x;L.y=G.y;if(calm)L.r=G.r;go();tangle();wires();document.fonts?.ready.then(()=>{tangle();wires();paint()});
 }
 </script>
