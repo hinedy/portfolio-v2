@@ -24,14 +24,14 @@ a:hover{text-decoration-color:var(--hot)}
 h1,h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;letter-spacing:-.025em;line-height:.9;text-wrap:balance}
 h1{font-size:clamp(3.3rem,15.5vw,4.6rem)}
 h2{font-size:clamp(2.9rem,13vw,4rem)}
-.bar{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 20px;font-size:14px;font-weight:500;pointer-events:none}
+.bar{position:fixed;inset:0 0 auto;z-index:3;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 20px;font-size:14px;font-weight:500;pointer-events:none;background:linear-gradient(var(--bg) 60%,transparent)}
 .bar a{pointer-events:auto;text-decoration:none;padding:12px 0}
 .stage{position:sticky;top:0;height:56svh;z-index:2;background:var(--bg);border-bottom:1px solid var(--rule)}
 .stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
 .cap{position:absolute;left:20px;right:20px;bottom:10px;font:13px/1.35 "Space Mono",monospace;color:var(--mute);pointer-events:none;transition:opacity .2s}
 .cap b{color:var(--ink);font-weight:400}
 .step{padding:26px 20px 0;min-height:88svh}
-.step p{margin-top:16px;max-width:34em;color:var(--ink)}
+.step p{margin-top:22px;max-width:34em;color:var(--ink)}
 .step p.q{color:var(--mute)}
 .step ul{list-style:none;padding:0;margin-top:18px;border-top:1px solid var(--rule)}
 .step li{border-bottom:1px solid var(--rule)}
@@ -90,7 +90,7 @@ const portrait=lattice((x,y,i,j)=>{const a=tones[j>>1]?.[i]||0,b=tones[Math.min(
 function drawn(fn){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle=g.strokeStyle='#000';g.lineCap=g.lineJoin='round';fn(g);const d=g.getImageData(0,0,W,H).data;
  return lattice((x,y)=>{let s=0;for(let b=-1;b<=1;b++)for(let a=-1;a<=1;a++)s+=d[(clamp(y+b*2|0,0,H-1)*W+clamp(x+a*2|0,0,W-1))*4+3];return s/2295})}
 // 1: a small knot and a big plain square
-const knot=drawn(g=>{g.lineWidth=5;g.beginPath();for(let k=0;k<=900;k++){const t=k/900*Math.PI*2,R=62+34*Math.sin(t*7+1)+14*Math.sin(t*17);const x=128+R*Math.cos(t*5+Math.sin(t*3)),y=560+R*.95*Math.sin(t*4+Math.cos(t*2));k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();});
+const knot=drawn(g=>{g.lineWidth=5;g.beginPath();for(let k=0;k<=1600;k++){const t=k/1600*Math.PI*2,R=88+22*Math.sin(t*5+1);const x=128+R*.62*(Math.cos(t*7)+.62*Math.cos(t*11+1.3)),y=556+R*.62*(Math.sin(t*8+.4)+.62*Math.sin(t*13));k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();});
 knot.forEach(p=>p.k=1);
 const square=[];for(let j=0;j<44;j++)for(let i=0;i<44;i++)square.push({x:292+i*8.6,y:108+j*12.6,r:2.6});
 const bigsmall=[...knot,...square];
@@ -120,7 +120,7 @@ const scale=[...drawn(g=>{g.lineWidth=16;g.beginPath();g.moveTo(90,300);g.lineTo
 // 6: the wave
 const wave=[];for(let j=0;j<62;j++)for(let i=0;i<86;i++)wave.push({x:10+i*8+(j&1)*4,y:80+j*9.6,r:2,w:1});
 // 7: hello
-const hello=drawn(g=>{g.direction='rtl';g.textAlign='center';g.textBaseline='middle';let s=330;do{g.font=`700 ${s}px "Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif`;s-=8}while(g.measureText('أهلاً').width>600&&s>90);g.fillText('أهلاً',W/2,H*.46)});
+const hello=drawn(g=>{g.direction='rtl';g.textAlign='center';g.textBaseline='middle';let s=330;do{g.font=`700 ${s}px "Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif`;s-=8}while(g.measureText('أهلاً').width>600&&s>90);g.fillText('أهلاً',W/2,H*.52)});
 const F=[portrait,bigsmall,graph,field,lanes,scale,wave,hello];
 const CAPS=['<b>A few thousand dots.</b> Drag through them.','<b>Left: complicated. Right: big.</b> Drag to loosen the knot.','<b>Tap</b> to change one rule.','<b>Drag</b> the wall sideways.','<b>Hold</b> to let them through.','<b>Drag</b> sideways to weigh it.','<b>Drag</b> to raise a wave.','<b>أهلاً</b> is hello, from Alexandria.'];
 
