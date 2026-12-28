@@ -44,7 +44,7 @@ h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
 /* form */
 .box{border:1px solid var(--rule);padding:20px;display:grid;gap:20px;background:var(--bg);position:relative}
 .un .box{background:none;border-color:var(--ur)}
-.q{font-weight:600;margin-bottom:10px;font-size:16px}
+.fl .q{font-weight:600;margin-bottom:10px;font-size:16px;height:26px;line-height:26px;white-space:nowrap}.fl .q.note{font-size:14px;font-weight:400}
 .seg{display:flex;gap:8px}
 .seg>*{flex:1;min-height:48px;display:grid;place-items:center;border:1px solid var(--rule);font-weight:500;font-size:15px;transition:background .15s,color .15s}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -110,7 +110,7 @@ h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
 <div class="fl un" aria-hidden="true"><div><h2>SupplyTech</h2><p>The same screen, facing the other way, for everyone who reads it in Arabic.</p><p class="s">Everything mirrors, the bar included.</p></div>
 <div class="box" dir="rtl" lang="ar"><div class="wh"><span class="pic"><svg viewBox="0 0 44 44"><path d="M4 18 22 6l18 12v20H4z"/><path d="M13 38V25h18v13M13 31h18"/></svg></span><span><b>مستودع برج العرب</b>٣٤٠ م٢ متاحة</span></div><div class="fill"><i></i></div><div class="foot"><span>٤٢ ج.م للمتر</span><span>احجز مساحة</span></div></div></div></section>
 
-<section class="pair"><div class="fl one top"><p>What I chose. Look underneath for what it cost.</p><div class="cost"><p>One home for sign-in.</p><p>Shared forms and tables.</p><p>Reusable parts in an MVP.</p></div></div>
+<section class="pair"><div class="fl one top"><p>What I chose. The circle shows what it cost.</p><div class="cost"><p>One home for sign-in.</p><p>Shared forms and tables.</p><p>Reusable parts in an MVP.</p></div></div>
 <div class="fl one un" aria-hidden="true"><p>What it cost. I'd rather say it than have you find it.</p><div class="cost"><p>More planning up front.</p><p>A slower first module.</p><p>Extra setup, early.</p></div></div></section>
 
 <section class="pair" id="hello"><div class="fl one top"><div><h2>Want to solve another hard problem?</h2><p><a href="mailto:ahmedhinedy@gmail.com">ahmedhinedy@gmail.com</a></p><div class="links"><a href="https://github.com/hinedy">GitHub</a><a href="https://hinedy.vercel.app/blog">Writing</a><a href="https://image-wave-reveal.vercel.app/">image-wave-reveal, where this circle started</a></div></div></div>
@@ -121,21 +121,27 @@ h1{font-size:clamp(4rem,19vw,5.6rem)}h2{font-size:clamp(3rem,13.5vw,4.4rem)}
 {
 const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,touch=matchMedia('(hover:none)').matches||innerWidth<900;
-const lens=$('#lens'),knob=$('#knob'),all=$('#all'),pairs=$$('.pair').map(p=>[p,$$('.un',p)[0]]);
-let W=innerWidth,H=innerHeight,L={x:0,y:0,r:0},G={x:0,y:0,r:0},wide=false,raf=0;
-const base=()=>touch?Math.min(W*.37,170):Math.min(W*.13,200);
-function rest(){W=innerWidth;H=innerHeight;G.r=wide?Math.hypot(W,H):base();if(!G.x){G.x=touch?W*.56:W*.4;G.y=touch?H*.5:H*.52}G.x=Math.min(W-20,Math.max(20,G.x));G.y=Math.min(H-20,Math.max(20,G.y));go()}
+const lens=$('#lens');let drag=null;const knob=$('#knob'),all=$('#all'),pairs=$$('.pair').map(p=>[p,$$('.un',p)[0]]);
+let W=innerWidth,H=innerHeight,L={x:0,y:0,r:0},G={x:0,y:0,r:0},wide=false,raf=0,fresh=scrollY<10;
+const big=()=>Math.min(W*.4,190),small=()=>Math.min(W*.19,90),base=()=>Math.min(W*.13,200);
+/* on a phone the lens waits small in the corner, and opens above your thumb while you drag it */
+function rest(){W=innerWidth;H=innerHeight;G.r=wide?Math.hypot(W,H)*1.05:touch?(fresh?big():small()):base();
+ if(touch){G.x=fresh?W*.55:W-small()-30;G.y=fresh?H*.47:H-small()-52}else if(!G.x){G.x=W*.4;G.y=H*.52}go()}
 function paint(){lens.style.setProperty('--r',L.r+'px');lens.style.transform=`translate(${L.x}px,${L.y}px)`;for(const[p,u]of pairs){const b=p.getBoundingClientRect();if(b.bottom<L.y-L.r||b.top>L.y+L.r){if(u._on){u.style.setProperty('--r','0px');u._on=0}continue}u._on=1;u.style.setProperty('--r',L.r+'px');u.style.setProperty('--cx',L.x-b.left+'px');u.style.setProperty('--cy',L.y-b.top+'px')}}
 function step(){const k=calm?1:.24;let d=0;for(const a of['x','y','r']){const v=(G[a]-L[a])*k;L[a]+=v;d+=Math.abs(v)}paint();raf=d>.05?requestAnimationFrame(step):0}
 const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
-addEventListener('scroll',()=>{if(!raf)paint()},{passive:true});addEventListener('resize',()=>{rest();tangle();wires()});
+addEventListener('scroll',()=>{if(touch&&fresh&&scrollY>60){fresh=false;if(!drag&&!wide)rest()}if(!raf)paint()},{passive:true});addEventListener('resize',()=>{rest();level();tangle();wires();paint()});
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!wide&&!drag){G.x=e.clientX;G.y=e.clientY;go()}});
-let drag=null;
-knob.addEventListener('pointerdown',e=>{knob.setPointerCapture(e.pointerId);drag={dx:G.x-e.clientX,dy:G.y-e.clientY,x:e.clientX,y:e.clientY,m:0};e.preventDefault()});
-knob.addEventListener('pointermove',e=>{if(!drag)return;drag.m=Math.max(drag.m,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));G.x=e.clientX+drag.dx;G.y=e.clientY+drag.dy;go()});
-knob.addEventListener('pointerup',()=>{const tap=drag&&drag.m<6;drag=null;if(tap)open_()});knob.addEventListener('pointercancel',()=>drag=null);
+knob.addEventListener('pointerdown',e=>{knob.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:0};follow(e);e.preventDefault()});
+function follow(e){if(wide)return;const q=big();G.r=q;G.x=e.clientX-q*.7071;G.y=e.clientY-q*.7071;go()}
+knob.addEventListener('pointermove',e=>{if(!drag)return;drag.m=Math.max(drag.m,Math.hypot(e.clientX-drag.x,e.clientY-drag.y));follow(e)});
+knob.addEventListener('pointerup',()=>{const tap=drag&&drag.m<6;drag=null;fresh=false;tap?open_():rest()});knob.addEventListener('pointercancel',()=>{drag=null;rest()});
 function open_(){wide=!wide;all.setAttribute('aria-pressed',wide);all.textContent=wide?'Back on top':'See underneath';rest()}
 knob.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open_()}});all.onclick=open_;
+
+/* both floors must line up to the pixel, so matching blocks share the taller height */
+const twins=[];for(const[p,u]of pairs){const walk=(a,b)=>{[...a.children].forEach((x,i)=>{const y=b.children[i];if(!y||y.matches('svg.w')||x.matches('svg.w'))return;twins.push([x,y]);if(x.matches('.box,.wh,.fl>.cost'))walk(x,y)})};const w=u.querySelector(':scope>svg.w');if(w)u.append(w);walk(p.querySelector('.top'),u)}
+function level(){for(const[a,b]of twins)a.style.minHeight=b.style.minHeight='';const m=twins.map(([a,b])=>Math.max(a.offsetHeight,b.offsetHeight));twins.forEach(([a,b],i)=>{a.style.minHeight=b.style.minHeight=m[i]+'px'})}
 
 /* threads between the letters: most of them end up in one word */
 const under=$('.un .hl');under.innerHTML=under.textContent.split(' ').map(w=>`<span style="white-space:nowrap">${[...w].map(c=>`<b style="font-weight:inherit">${c}</b>`).join('')}</span>`).join(' ');
@@ -155,7 +161,7 @@ function wires(){const o=$('#fB').getBoundingClientRect(),c=e=>{const b=e.getBou
 $('#why').onclick=e=>{const b=e.target.closest('button');if(!b)return;const bs=[...b.parentElement.children];r=bs.indexOf(b);bs.forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#fB .seg')[0].querySelectorAll('span').forEach((s,i)=>s.classList.toggle('on',i===r));
  $$('[data-w]').forEach(f=>f.classList.toggle('off',r!==0));$('#u2').textContent=r?'skipped':'ask only if pain';$('#ct').textContent=['Book a visit','Ask for a refill','Book a check-up'][r];$('#cu').textContent=['then a doctor confirms','then a pharmacist checks','then nobody has to approve'][r];wires()};
 $('#a2').onclick=e=>{const b=e.target.closest('button');if(b)[...b.parentElement.children].forEach(x=>x.setAttribute('aria-pressed',x===b))};
-const redo=()=>{tangle();wires();paint()},watch=new ResizeObserver(redo);watch.observe(under);watch.observe($('#fB'));document.fonts?.addEventListener?.('loadingdone',redo);
+level();const redo=()=>{level();tangle();wires();paint()},watch=new ResizeObserver(redo);watch.observe(under);document.fonts?.addEventListener?.('loadingdone',redo);
 rest();L.x=G.x;L.y=G.y;if(calm)L.r=G.r;go();tangle();wires();document.fonts?.ready.then(()=>{tangle();wires();paint()});
 }
 </script>
